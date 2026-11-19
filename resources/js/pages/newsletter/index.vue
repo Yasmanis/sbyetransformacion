@@ -68,8 +68,25 @@
                         </q-item-section>
                     </q-item>
                 </template>
-                <template #add>&nbsp;</template>
-                <template #edit>&nbsp;</template>
+                <template #add="{ props }">
+                    <section-add-component
+                        :segment="props.segment"
+                        title="añadir años y news"
+                        topic-title="new"
+                        v-if="props.has_add"
+                    />
+                </template>
+                <template #edit="{ props }">
+                    <section-edit-component
+                        title="modificar años y news"
+                        topic-title="new"
+                        :segment="props.segment"
+                        :has_add="props.has_add"
+                        :has_edit="props.has_edit"
+                        :has_delete="props.has_delete"
+                        v-if="props.has_edit && files.length > 0"
+                    />
+                </template>
             </course-template>
         </q-page>
     </Layout>
@@ -78,11 +95,11 @@
 <script setup>
 import Layout from "../../layouts/AdminLayout.vue";
 import CourseTemplate from "../../components/others/CourseTemplate.vue";
-import QBtnComponent from "../../components/base/QBtnComponent.vue";
 import ArticlesListView from "../../components/others/ArticlesListView.vue";
 import ImageReproductor from "../../components/others/ImageReproductor.vue";
-import SelectField from "../../components/form/input/SelectField.vue";
-import { computed, onMounted, ref } from "vue";
+import SectionAddComponent from "../../components/modules/plattforms/SectionAddComponent.vue";
+import SectionEditComponent from "../../components/modules/plattforms/SectionEditComponent.vue";
+import { computed, ref } from "vue";
 import { usePage } from "@inertiajs/vue3";
 import { useQuasar } from "quasar";
 
@@ -131,9 +148,7 @@ const options = [
     },
 ];
 
-const screen = computed(() => {
-    return $q.screen;
-});
+const files = computed(() => page.props?.files || []);
 
 const pagesNumber = computed(() =>
     Math.ceil(articles.value.length / pagination.value.rowsPerPage),

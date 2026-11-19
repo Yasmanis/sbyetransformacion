@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Family;
+use App\Models\File;
 use App\Repositories\PublicationSubcategoryRepository;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
@@ -45,6 +46,12 @@ class PublicationSubcategoryController extends Controller
             if (isset($request->families_id)) {
                 $obj->families()->attach($request->families_id);
             }
+            $filesId = $request->input('files_id', []);
+            if (!empty($filesId)) {
+                File::whereIn('id', $filesId)->update([
+                    'subcategory_id' => $obj->id
+                ]);
+            }
             return redirect()->back()->with('success', 'subcategoria adicionada correctamente');
         }
         return $this->deny_access($request);
@@ -64,6 +71,16 @@ class PublicationSubcategoryController extends Controller
             } else {
                 $obj->families()->detach();
             }
+            $filesId = $request->input('files_id', []);
+
+            File::where('subcategory_id', $obj->id)
+                ->when(!empty($filesId), fn($q) => $q->whereNotIn('id', $filesId))
+                ->update(['subcategory_id' => null]);
+
+            if (!empty($filesId)) {
+                File::whereIn('id', $filesId)->update(['subcategory_id' => $obj->id]);
+            }
+
             return redirect()->back()->with('success', 'subcategoria modificada correctamente');
         }
         return $this->deny_access($request);

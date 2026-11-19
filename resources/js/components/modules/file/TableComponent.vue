@@ -196,6 +196,11 @@
                     }"
                     class="actions-def"
                 >
+                    <q-btn-component
+                        icon="mdi-eye-outline"
+                        tooltips="ver publicacion"
+                        @click="onHandleView(props.row)"
+                    />
                     <form-component
                         :object="props.row"
                         :title="current_module.singular_label"
@@ -228,6 +233,7 @@
                         "
                         v-if="has_edit"
                     />
+
                     <delete-component
                         :objects="[props.row]"
                         :url="current_module.base_url"
@@ -342,6 +348,7 @@
             </template>
         </q-table>
     </q-card>
+    <publication-view v-model="publicationView" :object="currentObject" />
 </template>
 
 <script setup>
@@ -359,6 +366,8 @@ import SharedLinkComponent from "../../others/SharedLinkComponent.vue";
 import SearchComponent from "../../table/actions/SearchComponent.vue";
 import FilterComponent from "../../table/actions/FilterComponent.vue";
 import QTooltipComponent from "../../base/QTooltipComponent.vue";
+import PublicationView from "./PublicationView.vue";
+
 import { router, usePage } from "@inertiajs/vue3";
 import { getActiveModule } from "../../../services/current_module";
 
@@ -392,7 +401,8 @@ const props = defineProps({
 });
 
 const $q = useQuasar();
-const { extractDate, formatDate } = useDate;
+const publicationView = ref(false);
+const currentObject = ref(null);
 
 const { toFormatDate } = useUtils();
 
@@ -464,6 +474,11 @@ onMounted(() => {
         .filter((c) => c.type !== "hidden" && !c.required)
         .map((c) => c.field);
 });
+
+const onHandleView = (row) => {
+    currentObject.value = row;
+    publicationView.value = true;
+};
 
 const onRefreshData = (prop, data) => {
     pagination.value[prop] =

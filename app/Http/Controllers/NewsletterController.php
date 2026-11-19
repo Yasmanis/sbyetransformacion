@@ -21,7 +21,8 @@ class NewsletterController extends LifeController
                 'module' => $module,
                 'course_percentage' => $user->getCoursePercentage($segment),
                 'private_messages' => $user->getPrivateMessages($request, 'received'),
-                'files' => $category?->files ?? []
+                'category' => $category,
+                'files' => $category->files()->with('childs')->wherePrincipal()->orderBy('fixed', 'DESC')->orderBy('order', 'ASC')->get()
             ]);
         }
         return $this->deny_access($request);

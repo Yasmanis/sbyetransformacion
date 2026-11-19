@@ -12,7 +12,7 @@ class Family extends Model
 
     protected $table = 'family';
 
-    protected $fillable = ['name', 'category_id'];
+    protected $fillable = ['name', 'description', 'category_id'];
 
     public function category()
     {

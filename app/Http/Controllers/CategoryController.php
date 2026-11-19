@@ -90,4 +90,9 @@ class CategoryController extends Controller
         }
         return $this->deny_access($request);
     }
+
+    public function files($id)
+    {
+        return response()->json(File::where('category_id', $id)->wherePrincipal()->get());
+    }
 }

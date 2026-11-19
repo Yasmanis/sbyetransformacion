@@ -13,12 +13,13 @@ class PublicationSubcategory extends Model
 
     protected $table = 'publication_subcategories';
 
-    protected $fillable = ['name', 'category_id'];
+    protected $fillable = ['name', 'description', 'category_id'];
 
     protected $appends = [
         'category_str',
         'families_str',
-        'families_id'
+        'families_id',
+        'files_id'
     ];
 
     public function articles()
@@ -49,6 +50,11 @@ class PublicationSubcategory extends Model
     public function getFamiliesIdAttribute()
     {
         return $this->families()->pluck('id');
+    }
+
+    public function getFilesIdAttribute()
+    {
+        return File::where('subcategory_id', $this->id)->get()->pluck('id');
     }
 
     public function scopeWhereCategory($query, $val)

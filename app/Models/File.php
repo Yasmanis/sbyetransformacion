@@ -27,6 +27,7 @@ class File extends Model
         'public_access',
         'public_date',
         'poster',
+        'poster_2',
         'link',
         'fixed',
         'principal',
@@ -41,7 +42,8 @@ class File extends Model
         'amazon_image',
         'order',
         'book_volume',
-        'fixed'
+        'fixed',
+        'description'
     ];
 
     protected $appends = [
@@ -172,16 +174,15 @@ class File extends Model
 
     public function deleteFileFromDisk()
     {
-        if (isset($this->poster)) {
-            Storage::delete('public/' . $this->poster);
-        }
+        $this->deletePosterFromDisk();
         Storage::delete('public/' . $this->path);
     }
 
-    public function deletePosterFromDisk()
+    public function deletePosterFromDisk($public = true)
     {
-        if (isset($this->poster)) {
-            Storage::delete('public/' . $this->poster);
+        $poster = $public ? $this->poster : $this->poster_2;
+        if (isset($poster)) {
+            Storage::delete('public/' . $poster);
         }
     }
 }

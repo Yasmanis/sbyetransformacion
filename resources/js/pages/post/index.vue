@@ -32,40 +32,109 @@
                     <q-card>
                         <q-card-section class="no-padding">
                             <q-list>
-                                <q-item>
+                                <q-item
+                                    clickable
+                                    :active="
+                                        !selectedFamily && !selectedSubcategory
+                                    "
+                                    active-class="text-primary"
+                                    @click="clearFilters"
+                                >
                                     <q-item-section>
                                         <q-item-label class="text-bold">
                                             subcategorias
                                         </q-item-label>
                                     </q-item-section>
                                 </q-item>
-                                <template
-                                    v-if="$page.props.subcategories?.length > 0"
+                            </q-list>
+
+                            <q-list
+                                v-if="
+                                    familyTree.families.length > 0 ||
+                                    familyTree.orphans.length > 0
+                                "
+                            >
+                                <q-expansion-item
+                                    v-for="fam in familyTree.families"
+                                    :key="`fam-${fam.id}`"
+                                    :default-opened="
+                                        selectedFamily?.id === fam.id
+                                    "
+                                    expand-separator
+                                    switch-toggle-side
+                                    group="somegroup"
                                 >
+                                    <template #header>
+                                        <q-item-section>
+                                            <q-item-label
+                                                class="text-bold text-uppercase"
+                                                :class="{
+                                                    'text-primary':
+                                                        selectedFamily?.id ===
+                                                        fam.id,
+                                                }"
+                                            >
+                                                {{ fam.name }}
+                                            </q-item-label>
+                                        </q-item-section>
+                                    </template>
+
                                     <q-item
-                                        v-for="c in $page.props.subcategories ||
-                                        []"
-                                        :key="`category-${c.id}`"
                                         clickable
                                         dense
-                                        :active="currentSucategory?.id === c.id"
-                                        @click="onClickSubcategory(c)"
+                                        :active="
+                                            selectedFamily?.id === fam.id &&
+                                            !selectedSubcategory
+                                        "
+                                        active-class="text-primary"
+                                        @click="selectFamily(fam)"
                                     >
                                         <q-item-section>
-                                            <q-item-label>
-                                                {{ c.name }}
+                                            <q-item-label class="text-italic">
+                                                todas
                                             </q-item-label>
                                         </q-item-section>
                                     </q-item>
-                                </template>
 
-                                <p
-                                    class="q-pa-md text-caption text-center"
-                                    v-else
+                                    <q-item
+                                        v-for="sub in fam.subcategories"
+                                        :key="`sub-${fam.id}-${sub.id}`"
+                                        clickable
+                                        dense
+                                        :active="
+                                            selectedSubcategory?.id === sub.id
+                                        "
+                                        active-class="text-primary"
+                                        @click="selectSubcategory(fam, sub)"
+                                    >
+                                        <q-item-section>
+                                            <q-item-label>
+                                                {{ sub.name }}
+                                            </q-item-label>
+                                        </q-item-section>
+                                    </q-item>
+                                </q-expansion-item>
+
+                                <q-item
+                                    v-for="sub in familyTree.orphans"
+                                    :key="`orphan-${sub.id}`"
+                                    clickable
+                                    dense
+                                    :active="selectedSubcategory?.id === sub.id"
+                                    active-class="text-primary"
+                                    @click="selectSubcategory(null, sub)"
                                 >
-                                    no existen subcategorias disponibles
-                                </p>
+                                    <q-item-section>
+                                        <q-item-label>
+                                            {{ sub.name }}
+                                        </q-item-label>
+                                    </q-item-section>
+                                </q-item>
                             </q-list>
+
+                            <p class="q-pa-md text-caption text-center" v-else>
+                                no existen subcategorias disponibles
+                            </p>
                         </q-card-section>
                     </q-card>
                 </template>
@@ -129,7 +198,14 @@
                         </q-item>
                     </template>
                     <p class="text-white text-center text-h6" v-else>
-                        aun no existen publicaciones de esta subcategoria
+                        aun no existen publicaciones de esta
+                        {{
+                            selectedSubcategory
+                                ? "subcategoria"
+                                : selectedFamily
+                                  ? "familia"
+                                  : "seleccion"
+                        }}
                     </p>
                 </template>
                 <template #current-info>
@@ -183,7 +259,9 @@ const currentFile = ref(null);
 const showVideo = ref(false);
 const currentVideo = ref(null);
 const showChat = ref(null);
-const currentSucategory = ref(null);
+
+const selectedFamily = ref(null);
+const selectedSubcategory = ref(null);
 
 const pagination = ref({
     sortBy: "desc",
@@ -193,35 +271,130 @@ const pagination = ref({
 });
 
 const options = [
-    {
-        label: "5",
-        value: 5,
-    },
-    {
-        label: "10",
-        value: 10,
-    },
-    {
-        label: "20",
-        value: 20,
-    },
-    {
-        label: "30",
-        value: 30,
-    },
-    {
-        label: "50",
-        value: 50,
-    },
-    {
-        label: "100",
-        value: 100,
-    },
-    {
-        label: "todas",
-        value: Number.MAX_VALUE,
-    },
+    { label: "5", value: 5 },
+    { label: "10", value: 10 },
+    { label: "20", value: 20 },
+    { label: "30", value: 30 },
+    { label: "50", value: 50 },
+    { label: "100", value: 100 },
+    { label: "todas", value: Number.MAX_VALUE },
 ];
+
+const files = computed(() => page.props?.files || []);
+
+const backendSubcategories = computed(() => page.props?.subcategories || []);
+
+const familyTree = computed(() => {
+    const familiesMap = new Map();
+    const orphanSubcategories = [];
+    const seenSubIds = new Set();
+
+    for (const sub of backendSubcategories.value) {
+        const families = sub.families ?? [];
+        if (families.length === 0) {
+            orphanSubcategories.push(sub);
+            seenSubIds.add(sub.id);
+            continue;
+        }
+        for (const fam of families) {
+            if (!familiesMap.has(fam.id)) {
+                familiesMap.set(fam.id, {
+                    family: {
+                        id: fam.id ?? null,
+                        name: fam.name ?? "",
+                        description: fam.description ?? fam.descripcion ?? null,
+                    },
+                    subcategories: new Map(),
+                });
+            }
+            familiesMap.get(fam.id).subcategories.set(sub.id, sub);
+            seenSubIds.add(sub.id);
+        }
+    }
+
+    for (const file of files.value) {
+        const sub = file.subcategory;
+        if (!sub) continue;
+        const families = sub.families ?? [];
+        if (families.length === 0) {
+            if (!seenSubIds.has(sub.id)) {
+                orphanSubcategories.push(sub);
+                seenSubIds.add(sub.id);
+            }
+            continue;
+        }
+        for (const fam of families) {
+            if (!familiesMap.has(fam.id)) {
+                familiesMap.set(fam.id, {
+                    family: {
+                        id: fam.id ?? null,
+                        name: fam.name ?? "",
+                        description: fam.description ?? fam.descripcion ?? null,
+                    },
+                    subcategories: new Map(),
+                });
+            }
+            if (!familiesMap.get(fam.id).subcategories.has(sub.id)) {
+                familiesMap.get(fam.id).subcategories.set(sub.id, sub);
+            }
+            seenSubIds.add(sub.id);
+        }
+    }
+
+    const families = [];
+    for (const { family, subcategories } of familiesMap.values()) {
+        families.push({
+            ...family,
+            subcategories: [...subcategories.values()].sort((a, b) => {
+                if (a.order != null && b.order != null)
+                    return a.order - b.order;
+                return String(a.name ?? "").localeCompare(
+                    String(b.name ?? ""),
+                    "es",
+                );
+            }),
+        });
+    }
+
+    families.sort((a, b) =>
+        String(a.name ?? "").localeCompare(String(b.name ?? ""), "es"),
+    );
+
+    orphanSubcategories.sort((a, b) =>
+        String(a.name ?? "").localeCompare(String(b.name ?? ""), "es"),
+    );
+
+    return { families, orphans: orphanSubcategories };
+});
+
+const allArticles = computed(() =>
+    files.value.filter((f) => !f.is_after).map((f) => getFormatArticle(f)),
+);
+
+const articles = computed(() => {
+    let list = allArticles.value;
+
+    if (selectedSubcategory.value) {
+        list = list.filter(
+            (l) => l.subcategory_id === selectedSubcategory.value.id,
+        );
+    } else if (selectedFamily.value) {
+        const famId = selectedFamily.value.id;
+        const famSubIds = new Set(
+            (selectedFamily.value.subcategories ?? []).map((s) => s.id),
+        );
+        list = list.filter((l) => {
+            if (famSubIds.has(l.subcategory_id)) return true;
+            const sub = l.subcategory;
+            const fams = sub?.families ?? [];
+            return fams.some((f) => f.id === famId);
+        });
+    }
+
+    return list;
+});
+
+const fixeds = computed(() => allArticles.value.filter((f) => f.fixed));
 
 const pagesNumber = computed(() =>
     Math.ceil(articles.value.length / pagination.value.rowsPerPage),
@@ -261,6 +434,14 @@ watch(
     },
 );
 
+watch(
+    () => [selectedFamily.value, selectedSubcategory.value],
+    () => {
+        pagination.value.page = 1;
+        refreshLightbox();
+    },
+);
+
 const refreshLightbox = () => {
     nextTick(() => {
         if (lightbox) {
@@ -274,28 +455,6 @@ const refreshLightbox = () => {
         }
     });
 };
-
-const files = computed(() => page.props?.files || []);
-
-const allArticles = computed(() =>
-    files.value
-        .filter((f) => !f.is_after)
-        .map((f) => {
-            return getFormatArticle(f);
-        }),
-);
-
-const articles = computed(() =>
-    currentSucategory.value
-        ? allArticles.value.filter(
-              (l) => l.subcategory_id === currentSucategory.value.id,
-          )
-        : allArticles.value,
-);
-
-const fixeds = computed(() => {
-    return allArticles.value.filter((f) => f.fixed);
-});
 
 const getFormatArticle = (f) => {
     let image = f.path;
@@ -317,11 +476,27 @@ const startVideo = (file) => {
     }
 };
 
-const onClickSubcategory = (s) => {
-    if (s.id === currentSucategory.value?.id) {
-        currentSucategory.value = null;
-    } else {
-        currentSucategory.value = s;
+const selectFamily = (fam) => {
+    if (selectedFamily.value?.id === fam.id && !selectedSubcategory.value) {
+        selectedFamily.value = null;
+        selectedSubcategory.value = null;
+        return;
     }
+    selectedFamily.value = fam;
+    selectedSubcategory.value = null;
+};
+
+const selectSubcategory = (fam, sub) => {
+    if (selectedSubcategory.value?.id === sub.id) {
+        selectedSubcategory.value = null;
+        return;
+    }
+    selectedFamily.value = fam ?? null;
+    selectedSubcategory.value = sub;
+};
+
+const clearFilters = () => {
+    selectedFamily.value = null;
+    selectedSubcategory.value = null;
 };
 </script>

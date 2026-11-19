@@ -1,6 +1,6 @@
 <template>
     <div
-        class="col text-center"
+        class="col text-center q-gutter-y-sm"
         :style="{
             border: `1px solid ${
                 Dark.isActive
@@ -9,7 +9,7 @@
             }`,
         }"
     >
-        <q-item-label caption v-if="label" @click="fileRef.pickFiles()"
+        <q-item-label v-if="label" @click="fileRef.pickFiles()"
             >{{ label }}
         </q-item-label>
         <q-img

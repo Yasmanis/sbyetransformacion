@@ -55,11 +55,12 @@ const props = defineProps({
     message: String,
 });
 
-const emit = defineEmits(["deleted"]);
+const emit = defineEmits(["deleting", "deleted"]);
 
 const confirm = ref(false);
 
 const handleDelete = async () => {
+    emit("deleting");
     if (props.axios) {
         Loading.show();
         axios

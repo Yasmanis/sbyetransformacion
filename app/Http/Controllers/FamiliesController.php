@@ -42,19 +42,15 @@ class FamiliesController extends Controller
         if (auth()->user()->hasUpdate('publicationsubcategory')) {
             $obj = null;
             $repository = new FamilyRepository();
-            if ($request->input('family_name')) {
+            if ($request->input('name')) {
                 $request->validate([
-                    'family_name' => [
+                    'name' => [
                         'required',
-                        Rule::unique('family', 'name')->where('category_id', $request->category_id)
+                        Rule::unique('family')->where('category_id', $request->category_id)
                     ],
-                ], [], [
-                    'family_name' => 'familia',
                 ]);
-                $obj = $repository->create([
-                    'name' => $request->input('family_name'),
-                    'category_id' => $request->category_id
-                ]);
+                $data = $request->only((new ($repository->model()))->getFillable());
+                $obj = $repository->create($data);
             } else {
                 $obj = $repository->getById($request->input('family_id'));
             }
@@ -82,7 +78,7 @@ class FamiliesController extends Controller
             } else {
                 $obj->subcategories()->detach();
             }
-            return redirect()->back()->with('success', 'subcategoria modificada correctamente');
+            return redirect()->back()->with('success', 'familia modificada correctamente');
         }
         return $this->deny_access($request);
     }
@@ -90,14 +86,14 @@ class FamiliesController extends Controller
     public function destroy(Request $request, $ids)
     {
         if (auth()->user()->hasDelete('publicationsubcategory')) {
-            $repository = new PublicationSubcategoryRepository();
+            $repository = new FamilyRepository();
             $ids = explode(',', $ids);
             if (count($ids) == 1) {
                 $repository->deleteById($ids[0]);
             } else {
                 $repository->deleteMultipleById($ids);
             }
-            return redirect()->back()->with('success', count($ids) == 1 ? 'subcategoria eliminada correctamente' : 'subcategorias eliminadas correctamente');
+            return redirect()->back()->with('success', count($ids) == 1 ? 'familia eliminada correctamente' : 'familias eliminadas correctamente');
         }
         return $this->deny_access($request);
     }

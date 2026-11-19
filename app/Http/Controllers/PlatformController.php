@@ -6,6 +6,7 @@ use App\Models\Category;
 use App\Models\SchoolSection;
 use App\Repositories\FileRepository;
 use App\Traits\FileSave;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 
 class PlatformController extends LifeController
@@ -41,7 +42,13 @@ class PlatformController extends LifeController
             $path = $request->file('poster')->store('files/poster', 'public');
             $data['poster'] = $path;
         }
+
+        if ($request->input('public_date', null)) {
+            $data['public_date'] = Carbon::createFromFormat('Y-m-d', $request->input('public_date'));
+        }
+
         $data['principal'] = $request->input('principal', 1) === 1 || $request->input('principal', '1') === '1';
+
         $obj = $repository->create($data);
         return $obj;
     }

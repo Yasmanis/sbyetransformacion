@@ -1,6 +1,5 @@
 <template>
     <div class="row" v-if="files.length > 0">
-        <!-- Botón newsletter -->
         <div class="col-xl-12 col-lg-12 col-sm-12 text-center">
             <q-btn
                 label="quiero recibir mi newsletter!"
@@ -16,28 +15,120 @@
             />
         </div>
 
-        <template v-if="isCategoryOnly">
+        <template v-for="group in visibleGroups" :key="groupKey(group)">
+            <div v-if="group.family" class="col-12 q-mt-lg q-mb-sm">
+                <div class="row items-center q-mb-sm">
+                    <div class="col">
+                        <h5 class="q-my-none text-lowercase text-primary">
+                            {{ group.family.name }}
+                        </h5>
+                    </div>
+                    <div class="col-auto">
+                        <q-btn
+                            v-if="group.subcategories.length > 0"
+                            :label="subcategoryButtonLabel(group)"
+                            color="primary"
+                            outline
+                            no-caps
+                            rounded
+                            size="sm"
+                            icon-right="expand_more"
+                            :aria-label="`filtrar por subcategoria en ${group.family.name}`"
+                        >
+                            <q-menu
+                                anchor="bottom right"
+                                self="top right"
+                                class="q-py-xs"
+                            >
+                                <q-list style="min-width: 220px" dense>
+                                    <q-item
+                                        clickable
+                                        v-close-popup
+                                        :active="
+                                            !selectedSubcategoryByFamily.get(
+                                                groupKey(group),
+                                            )
+                                        "
+                                        active-class="text-primary"
+                                        @click="
+                                            setSubcategoryFilter(group, null)
+                                        "
+                                    >
+                                        <q-item-section>
+                                            todas las subcategorias
+                                        </q-item-section>
+                                    </q-item>
+                                    <q-separator />
+                                    <q-item
+                                        v-for="sub in group.subcategories"
+                                        :key="`sub-${sub.id ?? 'none'}`"
+                                        clickable
+                                        v-close-popup
+                                        :active="
+                                            selectedSubcategoryByFamily.get(
+                                                groupKey(group),
+                                            ) === (sub.id ?? 'none')
+                                        "
+                                        active-class="text-primary"
+                                        @click="
+                                            setSubcategoryFilter(
+                                                group,
+                                                sub.id ?? 'none',
+                                            )
+                                        "
+                                    >
+                                        <q-item-section>
+                                            {{ sub.name }}
+                                        </q-item-section>
+                                    </q-item>
+                                </q-list>
+                            </q-menu>
+                        </q-btn>
+                    </div>
+                </div>
+                <div
+                    class="bg-primary"
+                    :class="{
+                        'q-mb-md': group.family.description,
+                    }"
+                    style="height: 1px"
+                ></div>
+
+                <span
+                    v-html="group.family.description"
+                    v-if="group.family.description"
+                ></span>
+            </div>
+
             <template
-                v-for="group in visibleGroups"
-                :key="`fam-${group.family.id ?? 'none'}`"
+                v-for="subGroup in group.filteredSubcategories"
+                :key="`subgrp-${groupKey(group)}-${subGroup.id ?? 'none'}`"
             >
-                <div class="col-12 q-mt-lg q-mb-sm">
-                    <div class="row items-center">
+                <div class="col-12 q-mt-md q-mb-xs">
+                    <div
+                        class="row items-center"
+                        :class="{
+                            'q-mb-md': subGroup.description,
+                        }"
+                    >
                         <div class="col">
-                            <h5 class="q-my-none text-lowercase text-primary">
-                                {{ group.family.name }}
-                            </h5>
+                            <h6 class="q-my-none text-lowercase">
+                                {{ subGroup.name }}
+                            </h6>
                         </div>
                         <div class="col-auto text-caption text-grey">
-                            {{ group.total }} elemento(s)
+                            {{ subGroup.files.length }} elemento(s)
                         </div>
                     </div>
-                    <div class="bg-primary" style="height: 1px"></div>
+                    <span
+                        v-if="subGroup.description"
+                        v-html="subGroup.description"
+                    ></span>
                 </div>
 
                 <q-intersection
-                    v-for="file in group.files"
-                    :key="`file-${group.family.id ?? 'none'}-${file.id}`"
+                    v-for="file in subGroup.files"
+                    :key="`file-${groupKey(group)}-${subGroup.id ?? 'none'}-${file.id}`"
                     :class="cls"
                     once
                     transition="scale"
@@ -45,18 +136,6 @@
                     <file-card :file="file" :category="category" />
                 </q-intersection>
             </template>
-        </template>
-
-        <template v-else>
-            <q-intersection
-                v-for="(file, index) in visibleFiles"
-                :key="`file-${index}`"
-                :class="cls"
-                once
-                transition="scale"
-            >
-                <file-card :file="file" :category="category" />
-            </q-intersection>
         </template>
 
         <div
@@ -78,6 +157,7 @@
 <script setup>
 import {
     ref,
+    reactive,
     onMounted,
     onBeforeUnmount,
     computed,
@@ -105,24 +185,140 @@ const page = usePage();
 
 const files = computed(() => page.props.files ?? []);
 
-const isCategoryOnly = computed(() => page.props.active_filter === "category");
+const mode = computed(() => {
+    const f = page.props.active_filter;
+    if (f === "family" || f === "subcategory") return f;
+    return "category";
+});
 
-const visibleFiles = computed(() => files.value.slice(0, visibleCount.value));
+const groupKey = (group) => `grp-${group.family?.id ?? "none"}`;
+
+const selectedSubcategoryByFamily = reactive(new Map());
+
+const setSubcategoryFilter = (group, subcategoryId) => {
+    selectedSubcategoryByFamily.set(groupKey(group), subcategoryId);
+    reloadLightbox();
+};
+
+const subcategoryButtonLabel = (group) => {
+    const selected = selectedSubcategoryByFamily.get(groupKey(group));
+    if (!selected) return `subcategorias (${group.subcategories.length})`;
+    const sub = group.subcategories.find((s) => (s.id ?? "none") === selected);
+    return sub ? sub.name : "subcategorias";
+};
+
+const getSubcategoryName = (sub) =>
+    sub?.name ?? sub?.nombre ?? "Sin subcategoría";
+const getSubcategoryDescription = (sub) =>
+    sub?.description ?? sub?.descripcion ?? null;
+
+const makeGroup = (family, groupFiles) => {
+    const group = {
+        family: family ?? null,
+        files: groupFiles,
+        subcategories: [],
+        filesBySubcategory: new Map(),
+        seenSubcategoryIds: new Set(),
+    };
+
+    for (const file of groupFiles) {
+        const sub = file.subcategory ?? null;
+        const subId = sub?.id ?? "none";
+
+        if (!group.filesBySubcategory.has(subId)) {
+            group.filesBySubcategory.set(subId, []);
+        }
+        group.filesBySubcategory.get(subId).push(file);
+
+        if (!group.seenSubcategoryIds.has(subId)) {
+            group.seenSubcategoryIds.add(subId);
+            group.subcategories.push({
+                id: subId,
+                name: getSubcategoryName(sub),
+                description: getSubcategoryDescription(sub),
+                order: sub?.order ?? null,
+            });
+        }
+    }
+
+    group.subcategories.sort((a, b) => {
+        if (a.id === "none") return 1;
+        if (b.id === "none") return -1;
+        if (a.order != null && b.order != null) return a.order - b.order;
+        return String(a.name).localeCompare(String(b.name), "es");
+    });
+
+    return group;
+};
 
 const groupedFiles = computed(() => {
-    if (!isCategoryOnly.value) return [];
+    const allFiles = files.value;
+    if (allFiles.length === 0) return [];
+
+    if (mode.value === "subcategory") {
+        const currentSub = page.props.current_subcategory ?? null;
+        const group = makeGroup(null, allFiles);
+
+        if (currentSub && group.subcategories.length === 0) {
+            const subId = currentSub.id ?? "none";
+            group.filesBySubcategory.set(subId, allFiles);
+            group.subcategories.push({
+                id: subId,
+                name: getSubcategoryName(currentSub),
+                description: getSubcategoryDescription(currentSub),
+                order: currentSub.order ?? null,
+            });
+        }
+
+        if (currentSub) {
+            for (const sub of group.subcategories) {
+                if (sub.id === (currentSub.id ?? "none")) {
+                    sub.name = getSubcategoryName(currentSub);
+                    sub.description = getSubcategoryDescription(currentSub);
+                }
+            }
+        }
+
+        return [group];
+    }
+
+    if (mode.value === "family") {
+        const currentFamily = page.props.current_family ?? null;
+        const family = currentFamily
+            ? {
+                  id: currentFamily.id ?? null,
+                  name: currentFamily.name ?? "",
+                  description:
+                      currentFamily.description ??
+                      currentFamily.descripcion ??
+                      null,
+              }
+            : null;
+        const group = makeGroup(family, allFiles);
+
+        const backendSubs = currentFamily?.subcategories ?? [];
+        for (const bs of backendSubs) {
+            const subId = bs.id ?? "none";
+            const existing = group.subcategories.find((s) => s.id === subId);
+            if (existing) {
+                existing.name = getSubcategoryName(bs);
+                existing.description = getSubcategoryDescription(bs);
+                existing.order = bs.order ?? existing.order;
+            }
+        }
+
+        return [group];
+    }
 
     const groups = new Map();
     const withoutFamily = [];
 
-    for (const file of files.value) {
+    for (const file of allFiles) {
         const families = file.subcategory?.families ?? [];
-
         if (families.length === 0) {
             withoutFamily.push(file);
             continue;
         }
-
         for (const fam of families) {
             if (!groups.has(fam.id)) {
                 groups.set(fam.id, { family: fam, files: [] });
@@ -131,30 +327,55 @@ const groupedFiles = computed(() => {
         }
     }
 
-    const result = [...groups.values()];
-    if (withoutFamily.length > 0) {
-        result.push({
-            family: { id: null, name: "Sin familia" },
-            files: withoutFamily,
-        });
+    const out = [];
+    for (const { family, files: famFiles } of groups.values()) {
+        out.push(makeGroup(family, famFiles));
     }
-    return result;
+    if (withoutFamily.length > 0) {
+        out.push(makeGroup({ id: null, name: "Sin familia" }, withoutFamily));
+    }
+    return out;
 });
 
 const visibleGroups = computed(() => {
-    if (!isCategoryOnly.value) return [];
     let remaining = visibleCount.value;
     const out = [];
+
     for (const g of groupedFiles.value) {
         if (remaining <= 0) break;
-        const take = g.files.slice(0, remaining);
+
+        const visibleFilesForFamily = g.files.slice(0, remaining);
+        const key = groupKey(g);
+        const selectedSub =
+            mode.value === "subcategory"
+                ? null
+                : (selectedSubcategoryByFamily.get(key) ?? null);
+
+        const filteredSubcategories = g.subcategories
+            .map((sub) => {
+                const subFiles = (
+                    g.filesBySubcategory.get(sub.id ?? "none") ?? []
+                ).filter((f) => visibleFilesForFamily.includes(f));
+                return { ...sub, files: subFiles };
+            })
+            .filter((sub) => {
+                if (selectedSub && (sub.id ?? "none") !== selectedSub) {
+                    return false;
+                }
+                return sub.files.length > 0;
+            });
+
         out.push({
             family: g.family,
-            files: take,
+            files: visibleFilesForFamily,
+            subcategories: g.subcategories,
+            filteredSubcategories,
             total: g.files.length,
         });
-        remaining -= take.length;
+
+        remaining -= visibleFilesForFamily.length;
     }
+
     return out;
 });
 
@@ -180,12 +401,10 @@ const setupObserver = () => {
 
 const reloadLightbox = () => {
     nextTick(() => {
-        // Destruir la instancia anterior para limpiar listeners viejos
         if (lightbox) {
             lightbox.destroy();
             lightbox = null;
         }
-        // Crear una nueva instancia que escanee el DOM actualizado
         lightbox = GLightbox({
             selector: ".glightbox",
             touchNavigation: true,
@@ -208,6 +427,10 @@ onBeforeUnmount(() => {
         observer.disconnect();
         observer = null;
     }
+    if (lightbox) {
+        lightbox.destroy();
+        lightbox = null;
+    }
 });
 
 watch(visibleCount, () => {
@@ -223,15 +446,22 @@ watch(
     () => files.value,
     () => {
         visibleCount.value = PAGE_SIZE;
+        selectedSubcategoryByFamily.clear();
         reloadLightbox();
         nextTick(() => setupObserver());
     },
 );
 
 watch(
-    () => props.category,
+    () => [
+        props.category,
+        page.props.active_filter,
+        page.props.current_family,
+        page.props.current_subcategory,
+    ],
     () => {
         visibleCount.value = PAGE_SIZE;
+        selectedSubcategoryByFamily.clear();
     },
 );
 

@@ -311,6 +311,7 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
 
     Route::resource('/admin/rols', RoleController::class);
     Route::resource('/admin/categories', CategoryController::class);
+    Route::get('/admin/categories/{id}/files', [CategoryController::class, 'files']);
     Route::resource('/admin/chats', ChatController::class)->only(['index', 'update', 'destroy']);
 
     Route::resource('/admin/testimony', TestimonyController::class)->except(['update']);

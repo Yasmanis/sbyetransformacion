@@ -53,7 +53,11 @@
                     </section>
                     <q-space />
                     <div class="col-auto">
-                        <slot name="add">
+                        <slot
+                            name="add"
+                            :module="current_module"
+                            :permissions="{ has_add, has_edit, has_delete }"
+                        >
                             <form-component
                                 :title="current_module.singular_label"
                                 :fields="createFields"
@@ -187,6 +191,9 @@
                                 :label="props.value ? 'Si' : 'No'"
                             />
                         </template>
+                        <template v-else-if="props.col.type === 'editor'">
+                            <text-truncate :text="props.value" />
+                        </template>
                         <template v-else>
                             <q-item-label lines="5">
                                 <span v-html="props.row[props.col.field]">
@@ -207,7 +214,12 @@
                     }"
                     class="actions-def"
                 >
-                    <slot name="edit" :props="props">
+                    <slot
+                        name="edit"
+                        :props="props"
+                        :module="current_module"
+                        :permissions="{ has_add, has_edit, has_delete }"
+                    >
                         <form-component
                             :object="props.row"
                             :title="current_module.singular_label"
@@ -298,6 +310,12 @@
                                                 :label="col.value ? 'Si' : 'No'"
                                             />
                                         </q-item-label>
+                                        <q-item-label
+                                            caption
+                                            v-else-if="col.type === 'editor'"
+                                        >
+                                            <text-truncate :text="col.value" />
+                                        </q-item-label>
                                         <q-item-label caption v-else>
                                             <span
                                                 v-html="
@@ -313,7 +331,15 @@
                                         <div
                                             class="q-pa-sm q-gutter-sm text-right"
                                         >
-                                            <slot name="edit" :props="props"
+                                            <slot
+                                                name="edit"
+                                                :props="props"
+                                                :module="current_module"
+                                                :permissions="{
+                                                    has_add,
+                                                    has_edit,
+                                                    has_delete,
+                                                }"
                                                 ><form-component
                                                     :object="props.row"
                                                     :title="
@@ -362,6 +388,7 @@ import BtnReloadComponent from "../btn/BtnReloadComponent.vue";
 import QBtnComponent from "../base/QBtnComponent.vue";
 import SearchComponent from "./actions/SearchComponent.vue";
 import FilterComponent from "./actions/FilterComponent.vue";
+import TextTruncate from "../others/TextTruncate.vue";
 import { router, usePage } from "@inertiajs/vue3";
 import { getActiveModule } from "../../services/current_module";
 
@@ -406,6 +433,7 @@ const props = defineProps({
         type: Function,
         default: () => false,
     },
+    clearSelected: Boolean,
 });
 
 const $q = useQuasar();
@@ -425,7 +453,10 @@ const pagination = ref({
     filters: null,
 });
 
-const selected = ref([]);
+const selected = defineModel("selected", {
+    type: Array,
+    default: [],
+});
 
 const visibleColumns = ref([]);
 
@@ -463,6 +494,15 @@ watch(
     {
         immediate: true,
         deep: true,
+    },
+);
+
+watch(
+    () => props.clearSelected,
+    (n) => {
+        if (n) {
+            selected.value = [];
+        }
     },
 );
 

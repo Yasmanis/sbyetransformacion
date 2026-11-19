@@ -409,7 +409,7 @@ watch(
     () => props.modelValue,
     (n, o) => {
         model.value = n ?? "";
-    }
+    },
 );
 
 watch(
@@ -417,7 +417,7 @@ watch(
     (n, o) => {
         if (n) editorInstance.value.enableReadOnlyMode("editor");
         else editorInstance.value.disableReadOnlyMode("editor");
-    }
+    },
 );
 
 const onReady = (editor) => {
@@ -453,7 +453,7 @@ const inserText = (e) => {
     editor.model.change((writer) => {
         writer.insertText(
             e,
-            editor.model.document.selection.getFirstPosition()
+            editor.model.document.selection.getFirstPosition(),
         );
     });
     editor.focus();
@@ -482,6 +482,26 @@ const errorMsg = computed(() => {
 :root {
     --ck-z-default: 9999 !important;
 }
+
+body.body--dark {
+    --ck-color-base-background: hsl(270, 1%, 29%);
+    --ck-color-text: hsl(0, 0%, 98%);
+    --ck-color-base-border: hsl(240, 4%, 24%);
+
+    /* 👇 Esta es la que falta para la barra de herramientas */
+    --ck-color-toolbar-background: hsl(270, 1%, 29%);
+    --ck-color-toolbar-border: hsl(240, 4%, 24%);
+
+    --ck-color-button-default-background: hsl(270, 1%, 29%);
+    --ck-color-button-default-hover-background: hsl(270, 1%, 22%);
+    --ck-color-button-on-background: hsl(255, 3%, 18%);
+
+    --ck-color-dropdown-panel-background: hsl(270, 1%, 29%);
+    --ck-color-dropdown-panel-border: hsl(300, 1%, 22%);
+
+    --ck-color-button-action-background: hsl(168, 76%, 42%);
+}
+
 .ck-read-only {
     border-color: transparent !important;
 }

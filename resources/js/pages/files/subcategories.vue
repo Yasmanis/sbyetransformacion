@@ -8,8 +8,19 @@
                 :createFields="fields"
                 :updateFields="fields"
                 :has_delete="true"
-                @change-selected="(val) => (selected = val)"
+                v-model:selected="selected"
             >
+                <template #add="{ module, permissions }">
+                    <form-component
+                        :title="module.singular_label"
+                        :fields="fields"
+                        :module="module"
+                        size="sm"
+                        @update-field="onUpdateField"
+                        @before-show="onBeforeShow()"
+                        v-if="fields.length > 0 && permissions.has_add"
+                    />
+                </template>
                 <template #body-cell-families_str="{ props }">
                     <ul class="guion-list">
                         <li
@@ -21,7 +32,10 @@
                     </ul>
                 </template>
                 <template #top-actions="{ props }">
-                    <form-family-component :subcategories="selected" />
+                    <form-family-component
+                        :subcategories="selected"
+                        @created="selected = []"
+                    />
                     <view-family-component />
                     <sort-elements-component
                         model="PublicationSubcategory"
@@ -42,6 +56,19 @@
                         </template>
                     </sort-elements-component>
                 </template>
+
+                <template #edit="{ props, module, permissions }">
+                    <form-component
+                        :object="props.row"
+                        title="editar subcategoria"
+                        :fields="fields"
+                        :module="module"
+                        size="sm"
+                        @before-show="onBeforeShow(props.row)"
+                        @update-field="onUpdateField"
+                        v-if="fields.length > 0 && permissions.has_edit"
+                    />
+                </template>
             </table-component>
         </q-page>
     </Layout>
@@ -55,7 +82,11 @@ import SelectField from "../../components/form/input/SelectField.vue";
 
 import FormFamilyComponent from "../../components/modules/publication_subcategory/FormFamilyComponent.vue";
 import ViewFamilyComponent from "../../components/modules/publication_subcategory/ViewFamilyComponent.vue";
+
+import FormComponent from "../../components/form/FormComponent.vue";
+
 import { ref } from "vue";
+import axios from "axios";
 
 defineOptions({
     name: "ListPage",
@@ -64,6 +95,7 @@ defineOptions({
 const selected = ref([]);
 
 const sortFilterColumns = ref({});
+const currentObject = ref(null);
 
 const name = {
     field: "name",
@@ -77,6 +109,15 @@ const name = {
         required: true,
         help: ["unico"],
     },
+};
+
+const description = {
+    field: "description",
+    name: "description",
+    label: "descripcion",
+    align: "left",
+    sortable: true,
+    type: "editor",
 };
 
 const categoryStr = {
@@ -144,6 +185,7 @@ const columns = [
     name,
     categoryStr,
     families,
+    description,
     {
         field: "actions",
         name: "actions",
@@ -153,7 +195,7 @@ const columns = [
     },
 ];
 
-const fields = [
+const fields = ref([
     name,
     {
         type: "dynamicselects",
@@ -184,9 +226,73 @@ const fields = [
             },
         ],
     },
-];
+    {
+        type: "tablefield",
+        name: "files_id",
+        label: "publicaciones",
+        columns: [
+            {
+                name: "name",
+                field: "name",
+                label: "nombre",
+                align: "left",
+            },
+            {
+                name: "subcategory_str",
+                field: "subcategory_str",
+                label: "subcategoria",
+                align: "left",
+            },
+        ],
+        rows: [],
+        loading: false,
+    },
+    description,
+]);
 
 const onChangeCategory = (name, val) => {
     sortFilterColumns.value[name] = val;
+};
+
+const onBeforeShow = (row = null) => {
+    currentObject.value = row;
+    const found = fields.value.find((f) => f.name === "files_id");
+    if (found) {
+        if (row) {
+            loadFiles(row.category_id);
+        } else {
+            found.rows = [];
+        }
+    }
+};
+
+const loadFiles = async (categoryId) => {
+    const found = fields.value.find((f) => f.name === "files_id");
+    if (found) {
+        found.loading = true;
+    }
+    await axios
+        .get(`/admin/categories/${categoryId}/files`)
+        .then(({ data }) => {
+            if (found) {
+                found.rows = data;
+            }
+        })
+        .catch(() => {
+            if (found) {
+                found.rows = [];
+            }
+        })
+        .finally(() => {
+            if (found) {
+                found.loading = false;
+            }
+        });
+};
+
+const onUpdateField = async (name, val) => {
+    if (name === "category_id") {
+        await loadFiles(val);
+    }
 };
 </script>

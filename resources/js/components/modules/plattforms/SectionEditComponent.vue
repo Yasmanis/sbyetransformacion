@@ -77,7 +77,7 @@
                         </q-item-section>
                         <q-item-section avatar v-if="has_edit">
                             <sort-elements-component
-                                :tooltips="`ordenar ${plural[topicTitle]}`"
+                                :tooltips="`ordenar ${plural[topicTitle] ?? topicTitle}`"
                                 :filter-columns="{
                                     section_id: s.id,
                                     principal: 1,
@@ -143,7 +143,7 @@
                         </q-item-section>
                         <q-item-section avatar v-if="has_edit">
                             <sort-elements-component
-                                tooltips="ordenar publicaciones"
+                                :tooltips="`ordenar ${plural[topicTitle] ?? topicTitle}`"
                                 :filter-columns="{
                                     section_id: null,
                                     category_id: $page.props.category.id,
@@ -413,6 +413,7 @@ const plural = ref({
     publicacion: "publicaciones",
     tema: "temas",
     articulo: "articulos",
+    new: "news",
 });
 
 const newTopic = (reset) => {
@@ -423,6 +424,7 @@ const newTopic = (reset) => {
         description: null,
         descriptionAdd: false,
         poster: null,
+        poster_2: null,
         resources: [],
         principalVideo: false,
         save: false,
@@ -436,6 +438,8 @@ const newTopic = (reset) => {
         category_id: page.props?.category?.id || null,
         subcategory_id: null,
         fixed: false,
+        link: null,
+        public_date: null,
     };
     if (reset) {
         itemsTopics.value = [topic];

@@ -62,6 +62,10 @@ class FileController extends Controller
                     $path = $request->file('poster')->store('files/poster', 'public');
                     $data['poster'] = $path;
                 }
+                if ($request->hasFile('poster_2')) {
+                    $path = $request->file('poster_2')->store('files/poster', 'public');
+                    $data['poster_2'] = $path;
+                }
             }
             $repository->create($data);
             return redirect()->back()->with('success', 'archivo adicionado correctamente');
@@ -95,6 +99,20 @@ class FileController extends Controller
                 $topic = $repository->getById($id);
                 if (isset($topic->poster)) {
                     Storage::delete('public/' . $topic->poster);
+                }
+            }
+
+            if ($request->hasFile('poster_2')) {
+                $properties = $this->getPropertiesFromFile($request->file('poster_2'));
+                $data['poster_2'] = $properties['path'];
+                $topic = $repository->getById($id);
+                if (isset($topic->poster_2)) {
+                    Storage::delete('public/' . $topic->poster_2);
+                }
+            } else if (!isset($request->poster_2)) {
+                $topic = $repository->getById($id);
+                if (isset($topic->poster_2)) {
+                    Storage::delete('public/' . $topic->poster_2);
                 }
             }
             $file = $repository->updateById($id, $data);
@@ -139,7 +157,6 @@ class FileController extends Controller
         if (auth()->user()->hasUpdate('file')) {
             $file = File::find($id);
             $has_poster = isset($file->poster);
-            $msg = 'portada agregada correctamente';
             if ($request->hasFile('poster')) {
                 if ($has_poster) {
                     $file->deletePosterFromDisk();
@@ -151,11 +168,23 @@ class FileController extends Controller
                 if ($has_poster) {
                     $file->poster = null;
                     $file->deletePosterFromDisk();
-                    $msg = 'portada eliminada correctamente';
+                }
+            }
+            $has_poster_2 = isset($file->has_poster_2);
+            if ($request->hasFile('poster_2')) {
+                if ($has_poster_2) {
+                    $file->deletePosterFromDisk(false);
+                }
+                $path = $request->file('poster_2')->store('files/poster', 'public');
+                $file->poster_2 = $path;
+            } else {
+                if ($has_poster_2) {
+                    $file->poster_2 = null;
+                    $file->deletePosterFromDisk(false);
                 }
             }
             $file->save();
-            return redirect()->back()->with('success', $msg);
+            return redirect()->back()->with('success', 'portada cambiada correctamente');
         }
         return $this->deny_access($request);
     }

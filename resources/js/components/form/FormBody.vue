@@ -205,6 +205,18 @@
                         @update="onUpdateCascade"
                         v-else-if="f.type === 'dynamicselects'"
                     />
+
+                    <table-field
+                        v-model="formData[f.name]"
+                        :label="f.label"
+                        :name="f.name"
+                        :columns="f.columns"
+                        :rows="f.rows"
+                        @update:model-value="
+                            (val) => emits('update-field', f.name, val)
+                        "
+                        v-else-if="f.type === 'tablefield'"
+                    />
                 </template>
             </div>
         </q-form>
@@ -251,10 +263,11 @@ import BtnCancelComponent from "../btn/BtnCancelComponent.vue";
 import BtnSaveComponent from "../btn/BtnSaveComponent.vue";
 import BtnSaveAndNewComponent from "../btn/BtnSaveAndNewComponent.vue";
 import DynamicCascadingSelects from "./input/DynamicCascadingSelects.vue";
+import TableField from "./input/TableField.vue";
 import { useForm } from "@inertiajs/vue3";
 import { errorValidation, success } from "../../helpers/notifications";
 import axios from "axios";
-import { Loading } from "quasar";
+import { Loading, uid } from "quasar";
 import { cloneDeep } from "lodash";
 import { formData, originalData } from "../../helpers/formData";
 
@@ -382,6 +395,12 @@ const setDefaultData = () => {
                     ? props.object[child.name]
                     : null;
             });
+        } else if (f.type === "tablefield") {
+            formData.value[f.name] = props.object
+                ? props.object[f.name]
+                : f.othersProps && f.othersProps.defaultValue
+                  ? f.othersProps.defaultValue
+                  : [];
         } else {
             formData.value[f.name] = props.object
                 ? props.object[f.name]
@@ -413,6 +432,7 @@ const onUpdateField = (name, val) => {
 const onUpdateCascade = (attr) => {
     Object.keys(attr).forEach((key) => {
         formData.value[key] = attr[key].value;
+        emits("update-field", key, attr[key].value);
     });
 };
 

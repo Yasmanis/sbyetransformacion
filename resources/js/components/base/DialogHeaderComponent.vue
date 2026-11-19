@@ -1,6 +1,8 @@
 <template>
     <q-toolbar :class="cls" ref="draggableRef">
-        <q-icon :name="icon" :size="iconSize"></q-icon>
+        <slot name="icon">
+            <q-icon :name="icon" :size="iconSize"></q-icon>
+        </slot>
         <q-toolbar-title style="padding-left: 7px" class="text-lowercase">
             {{ title }}</q-toolbar-title
         >

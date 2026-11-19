@@ -33,34 +33,50 @@
                             required: true,
                         }"
                         @update="onChangeFamily"
-                        v-if="hasFamilies && !newFam"
+                        v-if="(hasFamilies && !newFam) || deleting"
                     >
-                        <template #after>
-                            <btn-edit-component
-                                @click="onAlternateFam"
-                                v-if="formData.family_id"
+                        <template #after v-if="formData.family_id">
+                            <btn-edit-component @click="onAlternateFam" />
+
+                            <delete-component
+                                url="/admin/families"
+                                :objects="[
+                                    {
+                                        id: formData.family_id,
+                                    },
+                                ]"
+                                @deleting="deleting = true"
+                                @deleted="onDeleteFamily"
                             />
                         </template>
                     </select-field>
 
-                    <text-field
-                        name="name"
-                        label="familia"
-                        :model-value="formData.name"
-                        :othersProps="{
-                            required: true,
-                        }"
-                        @update="(name, val) => (formData[name] = val)"
-                        v-else
-                    >
-                        <template #after>
-                            <q-btn-component
-                                tooltips="volver"
-                                icon="mdi-keyboard-backspace"
-                                @click="onAlternateFam"
-                            />
-                        </template>
-                    </text-field>
+                    <template v-else>
+                        <text-field
+                            name="name"
+                            label="familia"
+                            :model-value="formData.name"
+                            :othersProps="{
+                                required: true,
+                            }"
+                            @update="(name, val) => (formData[name] = val)"
+                        >
+                            <template #after>
+                                <q-btn-component
+                                    tooltips="volver"
+                                    icon="mdi-keyboard-backspace"
+                                    @click="onAlternateFam"
+                                />
+                            </template>
+                        </text-field>
+
+                        <editor-field
+                            name="description"
+                            label="descripcion"
+                            :model-value="formData.description"
+                            @update="(name, val) => (formData[name] = val)"
+                        />
+                    </template>
                     <checkbox-group-field
                         name="subcategories"
                         :model-value="formData.subcategories"
@@ -97,8 +113,10 @@ import QBtnComponent from "../../base/QBtnComponent.vue";
 import BtnCancelComponent from "../../btn/BtnCancelComponent.vue";
 import CheckboxGroupField from "../../form/input/CheckboxGroupField.vue";
 import TextField from "../../form/input/TextField.vue";
+import EditorField from "../../form/input/EditorField.vue";
 import SelectField from "../../form/input/SelectField.vue";
 import BtnEditComponent from "../../btn/BtnEditComponent.vue";
+import DeleteComponent from "../../table/actions/DeleteComponent.vue";
 import { useForm, usePage } from "@inertiajs/vue3";
 import { errorValidation } from "../../../helpers/notifications.js";
 
@@ -120,12 +138,15 @@ const emits = defineEmits(["reload-sections"]);
 const showDialog = ref(false);
 const newFam = ref(false);
 
+const deleting = ref(false);
+
 const allSubcategories = ref([]);
 
 const formData = ref({
     category_id: null,
     family_id: null,
     name: null,
+    description: null,
     subcategories: [],
 });
 
@@ -159,10 +180,11 @@ const onChangeFamily = (name, val, full) => {
                 allSubcategories.value.push(s);
             }
         });
-        const { id, name, category_id } = selectedFam.value;
+        const { id, name, category_id, description } = selectedFam.value;
         formData.value.category_id = category_id;
         formData.value.family_id = id;
         formData.value.name = name;
+        formData.value.description = description;
     }
     formData.value.subcategories = allSubcategories.value.map((s) => s.id);
 };
@@ -175,6 +197,7 @@ const onAlternateFam = () => {
             null;
     } else {
         formData.value.name = selectedFam.value.name;
+        formData.value.description = selectedFam.value.description;
     }
 };
 
@@ -182,6 +205,7 @@ const onHide = () => {
     formData.value = {
         family_id: null,
         name: null,
+        description: null,
         subcategories: [],
     };
 };
@@ -199,5 +223,10 @@ const save = async () => {
             showDialog.value = false;
         },
     });
+};
+
+const onDeleteFamily = () => {
+    deleting.value = false;
+    showDialog.value = false;
 };
 </script>

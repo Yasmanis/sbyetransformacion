@@ -26,8 +26,8 @@ class PostController extends PlatformController
                 'sections' => $this->getSections($module),
                 'module' => $module,
                 'category' => $category,
-                'subcategories' => $category->subcategories,
-                'files' => $category->files()->with('childs')->wherePrincipal()->orderBy('fixed', 'DESC')->orderBy('order', 'ASC')->get()
+                'subcategories' => $category->subcategories()->with('families')->get(),
+                'files' => $category->files()->with('childs', 'subcategory.families')->wherePrincipal()->orderBy('fixed', 'DESC')->orderBy('order', 'ASC')->get()
             ]);
         }
         return $this->deny_access($request);

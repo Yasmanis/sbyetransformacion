@@ -52,6 +52,9 @@
                 }`"
             />
         </q-item>
+        <p class="q-mt-md" v-if="showName">
+            {{ file.name }}
+        </p>
     </template>
 
     <template v-else>
@@ -174,6 +177,7 @@ defineOptions({ name: "FileCard" });
 defineProps({
     file: { type: Object, required: true },
     category: { type: Object, default: null },
+    showName: Boolean,
 });
 
 const defaultsCategories = ["post", "posts", "newsletter", "newsletters"];

@@ -24,12 +24,25 @@
                     <image-field
                         name="poster"
                         :ratio="16 / 9"
+                        :label="isInTheMedia ? 'poster publico' : null"
                         :modelValue="
                             object.poster
                                 ? `${page.props.public_path}storage/${object.poster}`
                                 : null
                         "
                         @change="onChangePoster"
+                    />
+                    <image-field
+                        name="poster_2"
+                        label="poster privado"
+                        :ratio="16 / 9"
+                        :modelValue="
+                            object.poster_2
+                                ? `${page.props.public_path}storage/${object.poster_2}`
+                                : null
+                        "
+                        @change="onChangePoster"
+                        v-if="isInTheMedia"
                     />
                 </q-form>
             </q-card-section>
@@ -47,7 +60,7 @@ defineOptions({
     name: "FormComponent",
 });
 
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import DialogHeaderComponent from "../../base/DialogHeaderComponent.vue";
 import QBtnComponent from "../../base/QBtnComponent.vue";
 import BtnSaveComponent from "../../btn/BtnSaveComponent.vue";
@@ -85,9 +98,14 @@ const setDefault = ref(false);
 
 const form = useForm({
     poster: null,
+    poster_2: null,
 });
 
 const page = usePage();
+
+const isInTheMedia = computed(
+    () => props.object?.category_str?.toLowerCase() === "en los medios",
+);
 
 const onHide = () => {
     setDefault.value = !setDefault.value;
@@ -95,7 +113,7 @@ const onHide = () => {
 };
 
 const onChangePoster = (name, image) => {
-    form.poster = image;
+    form[name] = image;
 };
 
 const save = async () => {

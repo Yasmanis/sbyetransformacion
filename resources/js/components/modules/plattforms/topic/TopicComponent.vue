@@ -30,10 +30,20 @@
             }
         "
     />
-    <div class="row q-my-md q-ml-none">
-        <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12" style="padding: 0px">
+    <div class="row q-my-md q-ml-sm">
+        <div
+            class="col-xs-12"
+            :class="{
+                'col-sm-6 q-pa-md': isInTheMedia,
+                'col-sm-4': !isInTheMedia,
+            }"
+            :style="{
+                padding: isInTheMedia ? '20px' : '0px',
+            }"
+        >
             <image-field
                 name="poster"
+                :label="isInTheMedia ? 'poster publico' : null"
                 :modelValue="
                     formData.poster
                         ? `${$page.props.public_path}storage/${formData.poster}`
@@ -41,12 +51,37 @@
                 "
                 @change="
                     (name, img) => {
-                        formData.poster = img;
+                        formData[name] = img;
                     }
                 "
             />
         </div>
-        <div class="col-lg-8 col-md-8 col-sm-12 col-xs-12">
+        <div
+            class="col-xs-12 col-sm-6"
+            style="padding: 20px"
+            v-if="isInTheMedia"
+        >
+            <image-field
+                name="poster_2"
+                label="poster privado"
+                :modelValue="
+                    formData.poster_2
+                        ? `${$page.props.public_path}storage/${formData.poster_2}`
+                        : null
+                "
+                @change="
+                    (name, img) => {
+                        formData[name] = img;
+                    }
+                "
+            />
+        </div>
+        <div
+            class="col-xs-12"
+            :class="{
+                'col-sm-8': !isInTheMedia,
+            }"
+        >
             <div
                 class="row"
                 :class="screen.xs || screen.sm ? 'q-mt-sm' : 'q-ml-md'"
@@ -100,6 +135,26 @@
                         @update="(name, val) => (formData[name] = val)"
                     />
                 </div>
+                <text-field
+                    name="link"
+                    label="link"
+                    :othersProps="{
+                        type: 'url',
+                    }"
+                    :model-value="formData.link"
+                    @update="(name, val) => (formData[name] = val)"
+                    v-if="isInTheMedia"
+                />
+
+                <date-field
+                    name="public_date"
+                    label="fecha publicacion"
+                    v-model="formData.public_date"
+                    v-if="
+                        $page.props.category?.name?.toLowerCase() ===
+                        'newsletters'
+                    "
+                />
                 <q-list
                     dense
                     class="full-width"
@@ -193,6 +248,38 @@
         @update="(name, val) => (formData[name] = val)"
     />
 
+    <div>
+        <checkbox-field
+            v-model="addDescription"
+            label="añadir descripcion"
+            name="add_description"
+            class="q-my-sm"
+            :modelValue="addDescription"
+            @update="
+                (name, val) => {
+                    addDescription = val;
+                    formData.description = null;
+                }
+            "
+        />
+
+        <editor-field
+            v-model="formData.description"
+            name="description"
+            :rows="3"
+            :modelValue="formData.description"
+            :othersProps="{
+                required: true,
+            }"
+            @update="
+                (name, val) => {
+                    formData.description = val;
+                }
+            "
+            v-if="addDescription"
+        />
+    </div>
+
     <confirm-component
         :show="confirm"
         @ok="removeAttachment"
@@ -211,6 +298,8 @@ import { onBeforeMount, ref, watch, computed } from "vue";
 import NameComponent from "./NameComponent.vue";
 import ImageField from "../../../form/input/ImageField.vue";
 import FileField from "../../../form/input/FileField.vue";
+import TextField from "../../../form/input/TextField.vue";
+import DateField from "../../../form/input/DateField.vue";
 import UploaderField from "../../../form/input/UploaderField.vue";
 import BtnDeleteComponent from "../../../btn/BtnDeleteComponent.vue";
 import BtnEditComponent from "../../../btn/BtnEditComponent.vue";
@@ -218,9 +307,10 @@ import BtnAddComponent from "../../../btn/BtnAddComponent.vue";
 import ConfirmComponent from "../../../base/ConfirmComponent.vue";
 import SelectField from "../../../form/input/SelectField.vue";
 import CheckboxField from "../../../form/input/CheckboxField.vue";
+import EditorField from "../../../form/input/EditorField.vue";
 import axios from "axios";
 import { useQuasar } from "quasar";
-import { useForm } from "@inertiajs/vue3";
+import { useForm, usePage } from "@inertiajs/vue3";
 
 defineOptions({
     name: "TopicComponent",
@@ -263,6 +353,7 @@ const props = defineProps({
 });
 
 const $q = useQuasar();
+const $page = usePage();
 
 const emits = defineEmits([
     "add",
@@ -292,10 +383,13 @@ onBeforeMount(() => {
         name,
         description,
         poster,
+        poster_2,
         section_id,
         category_id,
         subcategory_id,
         fixed,
+        link,
+        public_date,
     } = props.topic;
     let resources = props.topic.childs || [];
     ppalVideo.value = props.topic?.id ? props.topic : null;
@@ -304,12 +398,15 @@ onBeforeMount(() => {
         name,
         description,
         poster,
+        poster_2,
         section_id,
         category_id,
         subcategory_id,
         principalVideo: false,
         principal: 1,
         fixed,
+        link,
+        public_date,
     };
 
     addDescription.value =
@@ -333,6 +430,10 @@ watch(
 const screen = computed(() => {
     return $q.screen;
 });
+
+const isInTheMedia = computed(
+    () => $page.props.category?.name?.toLowerCase() === "en los medios",
+);
 
 const onRemove = () => {
     emits("remove");
@@ -373,15 +474,27 @@ const store = async () => {
 };
 
 const update = async () => {
-    let { name, description, poster, file, subcategory_id, fixed } =
-        formData.value;
+    let {
+        name,
+        description,
+        poster,
+        poster_2,
+        file,
+        subcategory_id,
+        fixed,
+        link,
+        public_date,
+    } = formData.value;
     const send = useForm({
         name,
         description,
         poster,
+        poster_2,
         file,
         subcategory_id,
         fixed,
+        link,
+        public_date,
         _method: "put",
         excludeFlash: totalFiles.value > 0 || formData.value.principalVideo,
     });

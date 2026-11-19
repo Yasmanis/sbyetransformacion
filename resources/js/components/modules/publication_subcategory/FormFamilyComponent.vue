@@ -1,10 +1,32 @@
 <template>
     <q-btn-component
-        icon="mdi-format-list-checks"
+        size="11px"
+        :color="Dark.isActive ? 'white' : 'black'"
         tooltips="agrupar en familias"
         :disable="!allSameCategory"
         @click="showDialog = true"
-    />
+    >
+        <q-icon>
+            <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 512 512"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="50"
+            >
+                <rect x="16" y="16" width="128" height="128" rx="8" />
+                <rect x="192" y="16" width="128" height="128" rx="8" />
+                <rect x="368" y="16" width="128" height="128" rx="8" />
+                <line x1="80" y1="176" x2="80" y2="272" />
+                <polyline points="48,240 80,272 112,240" />
+                <line x1="256" y1="176" x2="256" y2="272" />
+                <polyline points="224,240 256,272 288,240" />
+                <line x1="432" y1="176" x2="432" y2="272" />
+                <polyline points="400,240 432,272 464,240" />
+                <rect x="16" y="320" width="480" height="176" rx="8" />
+            </svg>
+        </q-icon>
+    </q-btn-component>
 
     <q-dialog
         v-model="showDialog"
@@ -15,13 +37,59 @@
     >
         <q-card style="width: 800px">
             <dialog-header-component
-                icon="mdi-format-list-checks"
                 title="agrupar en familias"
                 closable
                 @close="showDialog = false"
-            />
+            >
+                <template #icon>
+                    <q-icon>
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 512 512"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="50"
+                        >
+                            <rect
+                                x="16"
+                                y="16"
+                                width="128"
+                                height="128"
+                                rx="8"
+                            />
+                            <rect
+                                x="192"
+                                y="16"
+                                width="128"
+                                height="128"
+                                rx="8"
+                            />
+                            <rect
+                                x="368"
+                                y="16"
+                                width="128"
+                                height="128"
+                                rx="8"
+                            />
+                            <line x1="80" y1="176" x2="80" y2="272" />
+                            <polyline points="48,240 80,272 112,240" />
+                            <line x1="256" y1="176" x2="256" y2="272" />
+                            <polyline points="224,240 256,272 288,240" />
+                            <line x1="432" y1="176" x2="432" y2="272" />
+                            <polyline points="400,240 432,272 464,240" />
+                            <rect
+                                x="16"
+                                y="320"
+                                width="480"
+                                height="176"
+                                rx="8"
+                            />
+                        </svg>
+                    </q-icon>
+                </template>
+            </dialog-header-component>
             <q-card-section class="col q-pt-none">
-                <q-form ref="formRef" greedy>
+                <q-form ref="formRef" greedy class="q-gutter-y-sm q-mt-sm">
                     <checkbox-group-field
                         name="subcategories"
                         :model-value="formData.subcategories"
@@ -55,24 +123,32 @@
                         </template>
                     </select-field>
 
-                    <text-field
-                        name="family_name"
-                        label="familia"
-                        :model-value="formData.family_name"
-                        :othersProps="{
-                            required: true,
-                        }"
-                        @update="(name, val) => (formData[name] = val)"
-                        v-else
-                    >
-                        <template #after>
-                            <q-btn-component
-                                tooltips="volver"
-                                icon="mdi-keyboard-backspace"
-                                @click="onAlternateFam"
-                            />
-                        </template>
-                    </text-field>
+                    <template v-else>
+                        <text-field
+                            name="name"
+                            label="familia"
+                            :model-value="formData.name"
+                            :othersProps="{
+                                required: true,
+                            }"
+                            @update="(name, val) => (formData[name] = val)"
+                        >
+                            <template #after v-if="hasFamilies">
+                                <q-btn-component
+                                    tooltips="volver"
+                                    icon="mdi-keyboard-backspace"
+                                    @click="onAlternateFam"
+                                />
+                            </template>
+                        </text-field>
+
+                        <editor-field
+                            name="description"
+                            label="descripcion"
+                            :model-value="formData.description"
+                            @update="(name, val) => (formData[name] = val)"
+                        />
+                    </template>
                 </q-form>
             </q-card-section>
             <q-separator />
@@ -96,11 +172,12 @@ import QBtnComponent from "../../base/QBtnComponent.vue";
 import BtnCancelComponent from "../../btn/BtnCancelComponent.vue";
 import CheckboxGroupField from "../../form/input/CheckboxGroupField.vue";
 import TextField from "../../form/input/TextField.vue";
+import EditorField from "../../form/input/EditorField.vue";
 import SelectField from "../../form/input/SelectField.vue";
-import DynamicCascadingSelects from "../../form/input/DynamicCascadingSelects.vue";
 import BtnAddComponent from "../../btn/BtnAddComponent.vue";
 import { useForm, usePage } from "@inertiajs/vue3";
 import { errorValidation } from "../../../helpers/notifications.js";
+import { Dark } from "quasar";
 
 defineOptions({
     name: "SectionAddComponent",
@@ -116,7 +193,7 @@ const props = defineProps({
 const formRef = ref(null);
 const page = usePage();
 
-const emits = defineEmits(["reload-sections"]);
+const emits = defineEmits(["created"]);
 const showDialog = ref(false);
 const newFam = ref(false);
 
@@ -125,7 +202,8 @@ const allSubcategories = ref([]);
 const formData = ref({
     category_id: null,
     family_id: null,
-    family_name: null,
+    name: null,
+    description: null,
     subcategories: [],
 });
 
@@ -144,6 +222,7 @@ const onBeforeShowDialog = () => {
     allSubcategories.value = [...props.subcategories];
     formData.value.subcategories = props.subcategories.map((s) => s.id);
     formData.value.category_id = props.subcategories[0].category_id;
+    newFam.value = false;
 };
 
 const onChangeFamily = (name, val, full) => {
@@ -160,13 +239,15 @@ const onChangeFamily = (name, val, full) => {
 const onAlternateFam = () => {
     newFam.value = !newFam.value;
     formData.value.family_id = null;
-    formData.value.family_name = null;
+    formData.value.name = null;
+    formData.value.description = null;
 };
 
 const onHide = () => {
     formData.value = {
         family_id: null,
-        family_name: null,
+        name: null,
+        description: null,
         subcategories: [],
     };
 };

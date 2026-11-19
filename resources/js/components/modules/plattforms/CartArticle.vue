@@ -27,7 +27,7 @@
             <b>publicacion: </b>
             {{
                 article.public_date
-                    ? date.formatDate(article.public_date, "DD/MM/YYYY")
+                    ? formatDateOnly(article.public_date, "DD/MM/YYYY")
                     : "-"
             }}</q-item-label
         >
@@ -43,8 +43,8 @@
 
 <script setup>
 import { usePage } from "@inertiajs/vue3";
-import { date } from "quasar";
 import ImageReproductor from "../../others/ImageReproductor.vue";
+import { formatDateOnly } from "../../../helpers/formData.js";
 
 defineOptions({
     name: "CartArticle",

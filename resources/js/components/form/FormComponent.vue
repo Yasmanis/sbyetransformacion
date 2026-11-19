@@ -8,7 +8,8 @@
         allow-focus-outside
         :position="position"
         :full-hight="fullHeight"
-        @show="setDefault = !setDefault"
+        @before-show="onBeforeShow"
+        @show="onShow"
         @hide="onHide"
     >
         <q-card class="scroll">
@@ -18,18 +19,23 @@
                 closable
                 @close="onBeforeClose"
             />
-            <form-body
-                :object="currentObject"
-                :fields="fields"
-                :module="module"
-                :post-on-update="postOnUpdate"
-                :new-on-create="newOnCreate"
-                :axios-request="axiosRequest"
-                :is-field-disabled="isFieldDisabled"
-                @created="onCreated"
-                @updated="onUpdated"
-                @cancel="showDialog = false"
-            />
+            <slot name="body">
+                <form-body
+                    :object="currentObject"
+                    :fields="fields"
+                    :module="module"
+                    :post-on-update="postOnUpdate"
+                    :new-on-create="newOnCreate"
+                    :axios-request="axiosRequest"
+                    :is-field-disabled="isFieldDisabled"
+                    @created="onCreated"
+                    @updated="onUpdated"
+                    @cancel="showDialog = false"
+                    @update-field="
+                        (name, val) => emits('update-field', name, val)
+                    "
+                />
+            </slot>
         </q-card>
     </q-dialog>
 
@@ -64,6 +70,7 @@ import { usePage } from "@inertiajs/vue3";
 import { Dark } from "quasar";
 import { formData, originalData } from "../../helpers/formData";
 import { isEqual } from "lodash";
+import { normalizeMenuBarConfig } from "ckeditor5";
 
 const props = defineProps({
     module: {
@@ -120,7 +127,14 @@ const props = defineProps({
     },
 });
 
-const emits = defineEmits(["created", "updated"]);
+const emits = defineEmits([
+    "created",
+    "updated",
+    "update-field",
+    "before-show",
+    "show",
+    "hide",
+]);
 
 const fullTitle = ref(null);
 const icon = ref(null);
@@ -184,9 +198,19 @@ const onBeforeClose = () => {
     }
 };
 
+const onBeforeShow = () => {
+    emits("before-show");
+};
+
+const onShow = () => {
+    setDefault.value = !setDefault.value;
+    emits("show");
+};
+
 const onHide = () => {
     setDefault.value = !setDefault.value;
     page.props.errors = {};
+    emits("hide");
 };
 
 const onCreated = (object, close) => {

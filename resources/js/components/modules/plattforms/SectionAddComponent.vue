@@ -19,7 +19,10 @@
                 closable
                 @close="showDialog = false"
             />
-            <q-card-section class="col q-pt-none">
+            <q-card-section
+                class="col q-pt-none scroll"
+                style="max-height: 60vh"
+            >
                 <q-form class="q-gutter-sm q-mt-sm" ref="form" greedy>
                     <section-form-component
                         :save="saveSection"
@@ -127,6 +130,7 @@ const newTopic = (reset) => {
         description: null,
         descriptionAdd: false,
         poster: null,
+        poster_2: null,
         resources: [],
         principalVideo: false,
         save: false,
@@ -136,6 +140,8 @@ const newTopic = (reset) => {
         category_id: page.props?.category?.id || null,
         subcategory_id: null,
         fixed: false,
+        link: null,
+        public_date: null,
     };
     if (reset) {
         itemsTopics.value = [topic];
