@@ -1,5 +1,14 @@
 <template>
     <template v-if="defaultsCategories.includes(category?.name?.toLowerCase())">
+        <image-reproductor
+            :src="
+                file.poster
+                    ? `${$page.props.public_path}storage/${file.poster}`
+                    : null
+            "
+            @play="showDialog = true"
+            v-if="'video' === file.file_type"
+        />
         <video-player
             :src="`${$page.props.public_path}storage/${file.path}`"
             :poster="
@@ -10,7 +19,7 @@
             controls
             :volume="0.6"
             aspectRatio="1:1"
-            v-if="['video', 'audio'].includes(file.file_type)"
+            v-else-if="['video', 'audio'].includes(file.file_type)"
         />
         <q-item
             tag="a"
@@ -66,6 +75,14 @@
                 class="q-pa-none"
                 style="border-bottom: 1px solid #70707057; padding: 2px"
             >
+                <image-reproductor
+                    :src="
+                        file.poster
+                            ? `${$page.props.public_path}storage/${file.poster}`
+                            : null
+                    "
+                    v-if="'video' === file.file_type"
+                />
                 <video-player
                     :src="`${$page.props.public_path}storage/${file.path}`"
                     :poster="
@@ -79,7 +96,7 @@
                     class="rounded-top"
                     :class="file.poster ? 'bg-white' : ''"
                     @play="onPlayVideo"
-                    v-if="['video', 'audio'].includes(file.file_type)"
+                    v-else-if="['video', 'audio'].includes(file.file_type)"
                 />
                 <q-img
                     :src="`${$page.props.public_path}storage/${file.path}`"
@@ -150,7 +167,7 @@
                 />
             </q-card-section>
             <q-card-section class="q-pa-sm q-pa-none text-center">
-                <span v-html="file.message"></span>
+                <text-truncate :text="file.message" />
             </q-card-section>
             <q-card-section class="text-center">
                 <q-item-label v-if="file.anonimous">
@@ -165,12 +182,56 @@
             </q-card-section>
         </q-card>
     </template>
+
+    <q-dialog v-model="showDialog" persistent v-if="'video' === file.file_type">
+        <q-card>
+            <dialog-header-component
+                icon="mdi-video"
+                :title="file.name"
+                closable
+                @close="showDialog = false"
+            />
+            <q-card-section class="col q-pa-none">
+                <div
+                    class="col-sm-12 col-md-12 text-center q-ma-md"
+                    v-if="file.description"
+                >
+                    <span v-html="file.description"></span>
+                </div>
+                <div class="col-sm-12 col-md-12 text-center q-ma-md">
+                    <video
+                        width="320"
+                        height="240"
+                        autoplay
+                        style="background-color: black"
+                        :src="`${$page.props.public_path}storage/${file.path}`"
+                        :poster="
+                            file.poster
+                                ? `${$page.props.public_path}storage/${file.poster}`
+                                : null
+                        "
+                        controls
+                    ></video>
+                </div>
+            </q-card-section>
+            <q-separator />
+            <q-card-actions align="right">
+                <btn-cancel-component @click="showDialog = false" />
+            </q-card-actions>
+        </q-card>
+    </q-dialog>
 </template>
 
 <script setup>
+import TextTruncate from "../others/TextTruncate.vue";
+import ImageReproductor from "../others/ImageReproductor.vue";
+import DialogHeaderComponent from "../base/DialogHeaderComponent.vue";
+import BtnCancelComponent from "../btn/BtnCancelComponent.vue";
+
 import { VideoPlayer } from "@videojs-player/vue";
 import "video.js/dist/video-js.css";
 import { openURL } from "quasar";
+import { ref } from "vue";
 
 defineOptions({ name: "FileCard" });
 
@@ -181,6 +242,8 @@ defineProps({
 });
 
 const defaultsCategories = ["post", "posts", "newsletter", "newsletters"];
+
+const showDialog = ref(false);
 
 const open = (url) => {
     openURL(url, undefined);

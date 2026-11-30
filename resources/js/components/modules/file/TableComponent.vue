@@ -52,6 +52,10 @@
                             @save="onRequest"
                             v-if="has_add"
                         />
+                        <form-subcategory-component
+                            :files="selected"
+                            v-if="has_edit"
+                        />
                         <btn-reload-component @click="onRequest" />
                         <visible-columns-component
                             :columns="columns"
@@ -160,6 +164,9 @@
                             :icon="props.value ? 'check' : 'error'"
                             :label="props.value ? 'Si' : 'No'"
                         />
+                    </template>
+                    <template v-else-if="props.col.type === 'editor'">
+                        <text-truncate :text="props.value" />
                     </template>
                     <template v-else-if="props.col.type === 'textarea'">
                         <span v-if="props.row[props.col.field].length <= 20">
@@ -292,6 +299,12 @@
                                             :label="col.value ? 'Si' : 'No'"
                                         />
                                     </q-item-label>
+                                    <q-item-label
+                                        caption
+                                        v-else-if="col.type === 'editor'"
+                                    >
+                                        <text-truncate :text="col.value" />
+                                    </q-item-label>
                                     <q-item-label caption v-else>{{
                                         col.value ? col.value : "..."
                                     }}</q-item-label>
@@ -367,6 +380,8 @@ import SearchComponent from "../../table/actions/SearchComponent.vue";
 import FilterComponent from "../../table/actions/FilterComponent.vue";
 import QTooltipComponent from "../../base/QTooltipComponent.vue";
 import PublicationView from "./PublicationView.vue";
+import TextTruncate from "../../others/TextTruncate.vue";
+import FormSubcategoryComponent from "./FormSubcategoryComponent.vue";
 
 import { router, usePage } from "@inertiajs/vue3";
 import { getActiveModule } from "../../../services/current_module";

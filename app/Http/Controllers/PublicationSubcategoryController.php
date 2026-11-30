@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Family;
 use App\Models\File;
+use App\Models\PublicationSubcategory;
 use App\Repositories\PublicationSubcategoryRepository;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 class PublicationSubcategoryController extends Controller
@@ -23,7 +25,7 @@ class PublicationSubcategoryController extends Controller
                 $sortDirection = 'ASC';
             }
             $repository->orderBy($sortBy, $sortDirection);
-            $families = Family::with('subcategories')->get();
+            $families = Family::with('subcategories')->orderBy('order', 'ASC')->get();
             return $this->data_index($repository, $request, ['*'], [
                 'families' => $families
             ]);
@@ -99,5 +101,34 @@ class PublicationSubcategoryController extends Controller
             return redirect()->back()->with('success', count($ids) == 1 ? 'subcategoria eliminada correctamente' : 'subcategorias eliminadas correctamente');
         }
         return $this->deny_access($request);
+    }
+
+    public function files($id)
+    {
+        return response()->json(File::where('subcategory_id', $id)->get());
+    }
+
+    public function addFiles(Request $request, $id)
+    {
+        $validated = $request->validate([
+            'files'   => ['array'],
+            'files.*' => ['integer', 'exists:file,id'],
+        ]);
+
+        $fileIds = $validated['files'] ?? [];
+
+        DB::transaction(function () use ($fileIds, $id) {
+            File::where('subcategory_id', $id)
+                ->whereNotIn('id', $fileIds)
+                ->update(['subcategory_id' => null]);
+
+            if (!empty($fileIds)) {
+                File::whereIn('id', $fileIds)
+                    ->update(['subcategory_id' => $id]);
+            }
+        });
+
+        return redirect()->back()
+            ->with('success', 'Archivos añadidos a la subcategoría correctamente');
     }
 }

@@ -21,6 +21,6 @@ class Family extends Model
 
     public function subcategories(): BelongsToMany
     {
-        return $this->belongsToMany(PublicationSubcategory::class, 'family_subcategories', 'family_id', 'subcategory_id');
+        return $this->belongsToMany(PublicationSubcategory::class, 'family_subcategories', 'family_id', 'subcategory_id')->orderBy('publication_subcategories.order', 'ASC');
     }
 }

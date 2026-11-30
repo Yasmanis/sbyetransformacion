@@ -41,7 +41,6 @@ use App\Http\Controllers\ProductOffersController;
 use App\Http\Controllers\ProductSubcategoryController;
 use App\Http\Controllers\ProductSubcategoryDiscountController;
 use App\Http\Controllers\ProductSubcategoryOffersController;
-use App\Http\Controllers\PublicationCategoryController;
 use App\Http\Controllers\PublicationsController;
 use App\Http\Controllers\PublicationSubcategoryController;
 use App\Http\Controllers\PushMessageController;
@@ -63,7 +62,6 @@ use App\Models\Configuration;
 use App\Models\File;
 use App\Models\Landing;
 use App\Models\ProductSubcategory;
-use App\Models\PublicationSubcategory;
 use App\Models\Testimony;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -424,6 +422,8 @@ Route::middleware(['auth', 'auth.session'])->group(function () {
     Route::resource('/admin/tikets-reply', TiketReplyController::class)->only(['store']);
 
     Route::resource('/admin/publication-subcategories', PublicationSubcategoryController::class);
+    Route::get('/admin/publication-subcategories/{id}/files', [PublicationSubcategoryController::class, 'files']);
+    Route::post('/admin/publication-subcategories/{id}/add-files', [PublicationSubcategoryController::class, 'addFiles']);
     Route::resource('/admin/families', FamiliesController::class);
     Route::get('/admin/families/subcategories/{familyId}', [FamiliesController::class, 'getSubcategoriesFromFamily']);
 

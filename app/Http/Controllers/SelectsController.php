@@ -34,7 +34,7 @@ class SelectsController extends Controller
     public function families($categoryId)
     {
         return response()->json([
-            'options' => Family::with('subcategories')->where('category_id', $categoryId)->get()
+            'options' => Family::with('subcategories')->where('category_id', $categoryId)->orderBy('order', 'ASC')->get()
         ]);
     }
 
@@ -132,14 +132,14 @@ class SelectsController extends Controller
     public function publicationsSubcategories(Request $request)
     {
         return response()->json([
-            'options' => PublicationSubcategory::select('id as value', 'name as label')->where('category_id', $request->category_id)->orderBy('name', 'ASC')->withCasts(['value' => 'integer'])->get()
+            'options' => PublicationSubcategory::select('id', 'id as value', 'name as label')->where('category_id', $request->category_id)->orderBy('name', 'ASC')->withCasts(['value' => 'integer'])->get()
         ]);
     }
 
     public function publicationSubcategories($categoryId)
     {
         return response()->json([
-            'options' => PublicationSubcategory::select('id as value', 'name as label')->where('category_id', $categoryId)->orderBy('name', 'ASC')->withCasts(['value' => 'integer'])->get()
+            'options' => PublicationSubcategory::select('id', 'id as value', 'name as label')->where('category_id', $categoryId)->orderBy('name', 'ASC')->withCasts(['value' => 'integer'])->get()
         ]);
     }
 

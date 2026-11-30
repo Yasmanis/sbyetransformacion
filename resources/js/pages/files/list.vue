@@ -6,8 +6,8 @@
                 :searchFields="searchFields"
                 :filterFields="filterFields"
                 :updateFields="fields"
-                :has_delete="false"
-            ></table-component>
+            >
+            </table-component>
         </q-page>
     </Layout>
 </template>
@@ -51,6 +51,9 @@ const cascading = {
             type: "select",
             scope: "whereCategory",
             rules: ["required"],
+            othersProps: {
+                required: true,
+            },
         },
         {
             name: "subcategory_id",
@@ -146,6 +149,15 @@ const fileChange = {
     },
 };
 
+const description = {
+    field: "description",
+    name: "description",
+    label: "descripcion",
+    type: "editor",
+    sortable: true,
+    align: "left",
+};
+
 const searchFields = [name];
 
 const columns = [
@@ -156,6 +168,7 @@ const columns = [
     subcategory,
     public_access,
     public_date,
+    description,
     {
         field: "actions",
         name: "actions",
@@ -184,10 +197,43 @@ const fields = [
     },
     public_date,
     fileChange,
+    description,
 ];
 
 const filterFields = [
-    cascading,
+    {
+        type: "dynamicselects",
+        fields: [
+            {
+                name: "category_id",
+                label: "categoria",
+                dependsOn: [],
+                url: "/categories",
+                method: "get",
+                options: [],
+                value: null,
+                loading: false,
+                disabled: false,
+                resets: ["subcategory_id"],
+                type: "select",
+                scope: "whereCategory",
+            },
+            {
+                name: "subcategory_id",
+                label: "subcategoria",
+                dependsOn: ["category_id"],
+                url: "/publications-categories",
+                method: "post",
+                options: [],
+                value: null,
+                loading: false,
+                disabled: true,
+                resets: [],
+                type: "select",
+                scope: "whereSubcategory",
+            },
+        ],
+    },
     {
         field: "type_scope",
         name: "type_scope",

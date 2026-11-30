@@ -32,6 +32,11 @@ class PublicationSubcategory extends Model
         return $this->belongsToMany(Family::class, 'family_subcategories', 'subcategory_id');
     }
 
+    public function files()
+    {
+        return $this->hasMany(File::class, 'subcategory_id');
+    }
+
     public function category()
     {
         return $this->belongsTo(Category::class, 'category_id');

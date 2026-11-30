@@ -85,7 +85,7 @@ class File extends Model
 
     public function subcategory()
     {
-        return $this->belongsTo(PublicationSubcategory::class, 'subcategory_id');
+        return $this->belongsTo(PublicationSubcategory::class, 'subcategory_id')->orderBy('order', 'ASC');
     }
 
     public function section()

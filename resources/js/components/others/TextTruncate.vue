@@ -23,7 +23,7 @@
 import { ref, onMounted, onBeforeUnmount, nextTick } from "vue";
 
 const props = defineProps({
-    text: { type: String, required: true },
+    text: String,
     textMore: {
         type: String,
         default: "ver mas",

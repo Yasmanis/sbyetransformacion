@@ -67,7 +67,6 @@
                                     <template #header>
                                         <q-item-section>
                                             <q-item-label
-                                                class="text-bold text-uppercase"
                                                 :class="{
                                                     'text-primary':
                                                         selectedFamily?.id ===

@@ -19,7 +19,11 @@
                 title="familias"
                 closable
                 @close="showDialog = false"
-            />
+            >
+                <template #actions>
+                    <sort-elements-component model="Family" />
+                </template>
+            </dialog-header-component>
             <q-card-section class="col q-pt-none">
                 <q-form ref="formRef" greedy class="q-gutter-y-md">
                     <select-field
@@ -117,6 +121,9 @@ import EditorField from "../../form/input/EditorField.vue";
 import SelectField from "../../form/input/SelectField.vue";
 import BtnEditComponent from "../../btn/BtnEditComponent.vue";
 import DeleteComponent from "../../table/actions/DeleteComponent.vue";
+
+import SortElementsComponent from "../../others/SortElementsComponent.vue";
+
 import { useForm, usePage } from "@inertiajs/vue3";
 import { errorValidation } from "../../../helpers/notifications.js";
 

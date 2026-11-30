@@ -16,8 +16,8 @@
                     :modelValue="formData[f.name]"
                     v-if="isFieldDisabled(object, f.name)"
                 />
-                <template v-else
-                    ><text-field
+                <template v-else>
+                    <text-field
                         v-model="formData[f.name]"
                         :label="f.label"
                         :name="f.name"

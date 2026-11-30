@@ -23,13 +23,11 @@
                         <div class="text-subtitle1" v-if="a.title">
                             {{ a.title }}
                         </div>
-                        <div
-                            class="text-body1"
-                            style="font-size: 15px"
+
+                        <text-truncate
+                            :text="a.description"
                             v-if="a.description"
-                        >
-                            {{ a.description }}
-                        </div>
+                        />
                     </q-card-section>
                 </q-card-section>
             </template>
@@ -39,7 +37,7 @@
 </template>
 <script setup>
 import { computed } from "vue";
-import { usePage } from "@inertiajs/vue3";
+import TextTruncate from "./TextTruncate.vue";
 import { useQuasar } from "quasar";
 import ImageReproductor from "./ImageReproductor.vue";
 

@@ -34,6 +34,7 @@
         "pusher-js": "^8.4.0-rc2",
         "quasar": "^2.16.11",
         "sweetalert2": "^11.15.10",
+        "swiper": "^14.5.0",
         "video.js": "^7.21.6",
         "vue-cal": "^5.0.1-rc.46",
         "vue-gates": "^2.1.2",

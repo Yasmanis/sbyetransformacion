@@ -47,7 +47,7 @@ class Category extends Model
 
     public function families()
     {
-        return $this->hasMany(Family::class, 'category_id');
+        return $this->hasMany(Family::class, 'category_id')->orderBy('order', 'ASC');
     }
 
     public function scopePublicAccess($query)

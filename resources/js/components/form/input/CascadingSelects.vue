@@ -4,9 +4,7 @@
             <select-field
                 :label="select.label"
                 :name="select.name"
-                :othersProps="{
-                    required: select.rules?.includes('required'),
-                }"
+                :othersProps="select.othersProps"
                 :filterable="true"
                 :options="select.options"
                 :model-value="select.value"

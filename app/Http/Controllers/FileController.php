@@ -95,7 +95,7 @@ class FileController extends Controller
                 if (isset($topic->poster)) {
                     Storage::delete('public/' . $topic->poster);
                 }
-            } else if (!isset($request->poster)) {
+            } else if ($request->has('poster') && !isset($request->poster)) {
                 $topic = $repository->getById($id);
                 if (isset($topic->poster)) {
                     Storage::delete('public/' . $topic->poster);

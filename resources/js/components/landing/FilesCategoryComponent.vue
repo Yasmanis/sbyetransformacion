@@ -16,6 +16,7 @@
         </div>
 
         <template v-for="group in visibleGroups" :key="groupKey(group)">
+            <!-- Solo mostrar encabezado de familia si existe una familia real -->
             <div v-if="group.family" class="col-12 q-mt-lg q-mb-sm">
                 <div class="row items-center q-mb-sm">
                     <div class="col">
@@ -24,8 +25,9 @@
                         </h5>
                     </div>
                     <div class="col-auto">
+                        <!-- Solo mostrar el desplegable si hay subcategorías REALES -->
                         <q-btn
-                            v-if="group.subcategories.length > 0"
+                            v-if="hasRealSubcategories(group)"
                             :label="subcategoryButtonLabel(group)"
                             color="primary"
                             outline
@@ -60,7 +62,7 @@
                                     </q-item>
                                     <q-separator />
                                     <q-item
-                                        v-for="sub in group.subcategories"
+                                        v-for="sub in realSubcategories(group)"
                                         :key="`sub-${sub.id ?? 'none'}`"
                                         clickable
                                         v-close-popup
@@ -104,7 +106,11 @@
                 v-for="subGroup in group.filteredSubcategories"
                 :key="`subgrp-${groupKey(group)}-${subGroup.id ?? 'none'}`"
             >
-                <div class="col-12 q-mt-md q-mb-xs">
+                <!-- No renderizar encabezado "Sin subcategoría" si no hay subcategorías reales -->
+                <div
+                    v-if="shouldRenderSubcategoryHeader(group, subGroup)"
+                    class="col-12 q-mt-md q-mb-xs"
+                >
                     <div
                         class="row items-center"
                         :class="{
@@ -125,26 +131,13 @@
                         v-html="subGroup.description"
                     ></span>
                 </div>
-
-                <q-intersection
-                    v-for="file in subGroup.files"
-                    :key="`file-${groupKey(group)}-${subGroup.id ?? 'none'}-${file.id}`"
-                    :class="cls"
-                    once
-                    transition="scale"
-                >
-                    <file-card :file="file" :category="category" />
-                </q-intersection>
+                <files-carousel
+                    :files="subGroup.files"
+                    :category="category"
+                    :per-view="3"
+                />
             </template>
         </template>
-
-        <div
-            v-if="hasMore"
-            ref="sentinel"
-            class="col-12 flex flex-center q-pa-lg"
-        >
-            <q-spinner color="primary" size="2em" />
-        </div>
     </div>
 
     <div class="row text-center q-mb-md" v-if="files.length === 0">
@@ -156,7 +149,6 @@
 
 <script setup>
 import {
-    ref,
     reactive,
     onMounted,
     onBeforeUnmount,
@@ -167,7 +159,7 @@ import {
 import GLightbox from "glightbox";
 import "glightbox/dist/css/glightbox.min.css";
 import { usePage } from "@inertiajs/vue3";
-import FileCard from "./FileCard.vue";
+import FilesCarousel from "./FilesCarousel.vue";
 
 defineOptions({ name: "FilesCategoryComponent" });
 
@@ -175,10 +167,6 @@ const props = defineProps({
     category: Object,
 });
 
-const PAGE_SIZE = 12;
-const visibleCount = ref(PAGE_SIZE);
-const sentinel = ref(null);
-let observer = null;
 let lightbox = null;
 
 const page = usePage();
@@ -200,11 +188,26 @@ const setSubcategoryFilter = (group, subcategoryId) => {
     reloadLightbox();
 };
 
+const hasRealSubcategories = (group) =>
+    group.subcategories.some((s) => s.id !== "none");
+
+const realSubcategories = (group) =>
+    group.subcategories.filter((s) => s.id !== "none");
+
 const subcategoryButtonLabel = (group) => {
     const selected = selectedSubcategoryByFamily.get(groupKey(group));
-    if (!selected) return `subcategorias (${group.subcategories.length})`;
+    if (!selected) {
+        return `subcategorias (${realSubcategories(group).length})`;
+    }
     const sub = group.subcategories.find((s) => (s.id ?? "none") === selected);
     return sub ? sub.name : "subcategorias";
+};
+
+const shouldRenderSubcategoryHeader = (group, subGroup) => {
+    if (subGroup.id === "none") {
+        return hasRealSubcategories(group);
+    }
+    return true;
 };
 
 const getSubcategoryName = (sub) =>
@@ -310,6 +313,7 @@ const groupedFiles = computed(() => {
         return [group];
     }
 
+    // Modo category: agrupar por familia y ordenar por `order` ascendente
     const groups = new Map();
     const withoutFamily = [];
 
@@ -327,24 +331,40 @@ const groupedFiles = computed(() => {
         }
     }
 
+    // Ordenar familias por `order` ascendente; sin order al final por nombre
+    const sortedFamilies = [...groups.values()].sort((a, b) => {
+        const orderA = a.family?.order != null ? Number(a.family.order) : null;
+        const orderB = b.family?.order != null ? Number(b.family.order) : null;
+
+        if (orderA == null && orderB == null) {
+            return String(a.family?.name ?? "").localeCompare(
+                String(b.family?.name ?? ""),
+                "es",
+            );
+        }
+        if (orderA == null) return 1;
+        if (orderB == null) return -1;
+        return orderA - orderB;
+    });
+
     const out = [];
-    for (const { family, files: famFiles } of groups.values()) {
+    for (const { family, files: famFiles } of sortedFamilies) {
         out.push(makeGroup(family, famFiles));
     }
+
+    // Los archivos sin familia se muestran al final, sin encabezado de familia
     if (withoutFamily.length > 0) {
-        out.push(makeGroup({ id: null, name: "Sin familia" }, withoutFamily));
+        out.push(makeGroup(null, withoutFamily));
     }
+
     return out;
 });
 
 const visibleGroups = computed(() => {
-    let remaining = visibleCount.value;
     const out = [];
 
     for (const g of groupedFiles.value) {
-        if (remaining <= 0) break;
-
-        const visibleFilesForFamily = g.files.slice(0, remaining);
+        const visibleFilesForFamily = g.files;
         const key = groupKey(g);
         const selectedSub =
             mode.value === "subcategory"
@@ -372,32 +392,10 @@ const visibleGroups = computed(() => {
             filteredSubcategories,
             total: g.files.length,
         });
-
-        remaining -= visibleFilesForFamily.length;
     }
 
     return out;
 });
-
-const hasMore = computed(() => visibleCount.value < files.value.length);
-
-const loadMore = () => {
-    if (!hasMore.value) return;
-    const remaining = files.value.length - visibleCount.value;
-    visibleCount.value += Math.min(PAGE_SIZE, remaining);
-};
-
-const setupObserver = () => {
-    if (observer) observer.disconnect();
-    if (!sentinel.value) return;
-    observer = new IntersectionObserver(
-        (entries) => {
-            if (entries[0].isIntersecting) loadMore();
-        },
-        { rootMargin: "300px 0px", threshold: 0 },
-    );
-    observer.observe(sentinel.value);
-};
 
 const reloadLightbox = () => {
     nextTick(() => {
@@ -419,36 +417,20 @@ onMounted(() => {
         touchNavigation: true,
         loop: false,
     });
-    nextTick(() => setupObserver());
 });
 
 onBeforeUnmount(() => {
-    if (observer) {
-        observer.disconnect();
-        observer = null;
-    }
     if (lightbox) {
         lightbox.destroy();
         lightbox = null;
     }
 });
 
-watch(visibleCount, () => {
-    reloadLightbox();
-    nextTick(() => setupObserver());
-});
-
-watch(sentinel, (el) => {
-    if (el) nextTick(() => setupObserver());
-});
-
 watch(
     () => files.value,
     () => {
-        visibleCount.value = PAGE_SIZE;
         selectedSubcategoryByFamily.clear();
         reloadLightbox();
-        nextTick(() => setupObserver());
     },
 );
 
@@ -460,18 +442,7 @@ watch(
         page.props.current_subcategory,
     ],
     () => {
-        visibleCount.value = PAGE_SIZE;
         selectedSubcategoryByFamily.clear();
     },
 );
-
-const cls = computed(() => {
-    const name = props.category?.name?.toLowerCase();
-    if (!name) return null;
-    if (name === "post" || name === "posts")
-        return "col-lg-4 col-md-4 col-sm-6 col-xs-12 q-pa-sm";
-    if (name === "newsletter" || name === "newsletters")
-        return "col-lg-3 col-md-3 col-sm-4 col-xs-12 q-pa-sm text-center";
-    return "col-lg-6 col-md-6 col-sm-6 col-xs-12";
-});
 </script>

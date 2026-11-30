@@ -122,6 +122,14 @@
                             @update="onUpdateField"
                         />
                     </div>
+
+                    <div class="form-field">
+                        <editor-field
+                            label="descripcion"
+                            name="description"
+                            @update="onUpdateField"
+                        />
+                    </div>
                 </q-form>
             </q-card-section>
             <q-separator />
@@ -150,6 +158,7 @@ import UploaderField from "../../form/input/UploaderField.vue";
 import CheckboxField from "../../form/input/CheckboxField.vue";
 import FileField from "../../form/input/FileField.vue";
 import TextField from "../../form/input/TextField.vue";
+import EditorField from "../../form/input/EditorField.vue";
 import DependsSelectField from "../../form/input/DependsSelectField.vue";
 import CascadingSelects from "../../form/input/CascadingSelects.vue";
 import { useForm, usePage } from "@inertiajs/vue3";
@@ -223,6 +232,10 @@ const formFields = ref([
         name: "link",
         value: null,
     },
+    {
+        name: "description",
+        value: null,
+    },
 ]);
 
 const form = ref(null);
@@ -248,7 +261,9 @@ const cascading = ref({
             resets: ["subcategory_id"],
             type: "select",
             scope: "whereCategory",
-            rules: ["required"],
+            othersProps: {
+                required: true,
+            },
         },
         {
             name: "subcategory_id",
@@ -263,7 +278,6 @@ const cascading = ref({
             resets: [],
             type: "select",
             scope: "whereSubcategory",
-            rules: ["required"],
         },
     ],
 });
@@ -316,6 +330,10 @@ const initForm = () => {
         },
         {
             name: "link",
+            value: null,
+        },
+        {
+            name: "description",
             value: null,
         },
     ];
