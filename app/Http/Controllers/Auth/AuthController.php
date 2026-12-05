@@ -351,4 +351,36 @@ class AuthController extends Controller
 
         return back()->with(['success' => 'registro de aviso editorial correctamente']);
     }
+
+    public function config(Request $request)
+    {
+        $user = auth()->user();
+
+        if ($user) {
+            $key = $request->input('key');
+            $value = $request->input('value');
+
+            if ($key === 'locale' && !in_array($value, ['es', 'en'], true)) {
+                return redirect()->back();
+            }
+
+            $config = $user->configuration ?? [];
+
+            if ($value) {
+                $config[$key] = $value;
+            } else {
+                unset($config[$key]);
+            }
+
+            $user->configuration = $config;
+            $user->save();
+        }
+
+        // El selector de idioma no debe mostrar el aviso de "guardado".
+        if ($request->boolean('silent')) {
+            return redirect()->back()->with('exclude_flash', true);
+        }
+
+        return redirect()->back()->with('success', 'Configuración guardada correctamente');
+    }
 }

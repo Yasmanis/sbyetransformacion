@@ -22,7 +22,7 @@
 
                 <q-btn-component
                     icon="reply_all"
-                    tooltips="volver a la web"
+                    :tooltips="$t('layout.back_to_web')"
                     color="white"
                     class="q-mr-sm"
                 >
@@ -38,7 +38,9 @@
                                 :key="`index-item-${indexItem}`"
                                 :href="l.url"
                             >
-                                <q-item-section>{{ l.title }}</q-item-section>
+                                <q-item-section>{{
+                                    $t(l.titleKey)
+                                }}</q-item-section>
                             </q-item>
                         </q-list>
                     </q-menu>
@@ -46,10 +48,12 @@
 
                 <notifications-list-component />
 
+                <lang-switcher />
+
                 <q-btn-component
                     color="white"
                     class="q-mr-sm"
-                    tooltips="gestion de tu perfil"
+                    :tooltips="$t('layout.profile_management')"
                 >
                     <q-avatar size="md" class="shadow-4"
                         ><img
@@ -110,7 +114,7 @@
                                             /> </q-item-section
                                         ><q-item-section>
                                             <q-item-label>
-                                                perfil
+                                                {{ $t("menu.profile") }}
                                             </q-item-label>
                                         </q-item-section>
                                     </q-item>
@@ -124,7 +128,7 @@
                                             /> </q-item-section
                                         ><q-item-section>
                                             <q-item-label>
-                                                cambiar contraseña
+                                                {{ $t("menu.change_password") }}
                                             </q-item-label>
                                         </q-item-section>
                                     </q-item>
@@ -139,7 +143,7 @@
                                         </q-item-section>
                                         <q-item-section>
                                             <q-item-label>
-                                                darme baja
+                                                {{ $t("menu.delete_account") }}
                                             </q-item-label>
                                         </q-item-section>
                                     </q-item>
@@ -194,9 +198,9 @@
         <q-footer>
             <q-toolbar :class="Dark.isActive ? 'bg-dark' : ''">
                 <q-toolbar-title>
-                    <span class="text-body1 text-white"
-                        >©2024 maria garriga dominguez
-                    </span></q-toolbar-title
+                    <span class="text-body1 text-white">{{
+                        $t("layout.copyright")
+                    }}</span></q-toolbar-title
                 >
                 <q-btn-component
                     size="sm"
@@ -250,14 +254,14 @@
         <q-card class="scroll">
             <dialog-header-component
                 icon="mdi-account-key-outline"
-                title="cambiar mi contraseña"
+                :title="$t('password.change_title')"
                 closable
                 @close="showPasswordDialog = false"
             />
             <q-card-section class="col q-pt-none">
                 <q-form class="q-gutter-sm q-mt-sm" ref="formPassword" greedy>
                     <password-field
-                        label="nueva contraseña"
+                        :label="$t('password.new')"
                         name="password"
                         :othersProps="{ required: true }"
                         oldPassword
@@ -281,10 +285,10 @@
     <private-area-msg-component />
 
     <confirm-component
-        title="confirmar baja del sistema"
-        :message="messageLock"
+        :title="$t('account.delete_title')"
+        :message="$t('account.delete_message')"
         :show="showAccountLock"
-        question="seguro que deseas darte de baja?"
+        :question="$t('account.delete_question')"
         width="600px"
         @hide="showAccountLock = false"
         @ok="closeAccount"
@@ -306,8 +310,12 @@ import BtnCancelComponent from "../components/btn/BtnCancelComponent.vue";
 import PrivateAreaMsgComponent from "../components/modules/pushmessage/PrivateAreaMsgComponent.vue";
 import QTooltipComponent from "../components/base/QTooltipComponent.vue";
 import ConfirmComponent from "../components/base/ConfirmComponent.vue";
+
+import LangSwitcher from "../components/auth/LangSwitcher.vue";
+
 import { Dark, useQuasar } from "quasar";
 import { usePage, useForm, router } from "@inertiajs/vue3";
+import { trans } from "laravel-vue-i18n";
 import { errorValidation } from "../helpers/notifications";
 
 defineOptions({
@@ -325,9 +333,6 @@ const formDataPassword = useForm({
 });
 const formPassword = ref(null);
 
-const messageLock =
-    '<p class="text-center;">al confirmar la baja, tu cuenta quedara desactivada de forma inmediata. tus datos se conservaran durante un plazo maximo de 90 dias para permitir la recuperacion de la cuenta en caso de error. transcurrido dicho plazo seran eliminados definitivamente</p><p class="text-center;">los comentarios, mensajes y testimonios que hayas compartido dentro de la comunidad podran mantenerse para preservar el sentido y la continuidad de las conversaciones, pero quedaran desvinculados de tu identidad y apareceran como "anonimo"</p><p class="text-center;">si consideras que alguna publicacion, comentario o testimonio podria permitir identificarte, puedes solicitar su eliminacion definitiva a traves del formulario de contacto o escribiendo a <a href="mailto:info@sbyetransformacion.com">info@sbyetransformacion.com</a></p><p class="text-center;">gracias por haber compartido este tiempo con nosotros ♥️</p>';
-
 function toggleLeftDrawer() {
     leftDrawerOpen.value = !leftDrawerOpen.value;
     mini.value = !leftDrawerOpen.value;
@@ -335,27 +340,27 @@ function toggleLeftDrawer() {
 
 const links = ref([
     {
-        title: "sbye transformacion",
+        titleKey: "nav.home",
         url: "/",
     },
     {
-        title: "maria",
+        titleKey: "nav.maria",
         url: "/maria",
     },
     {
-        title: "consulta individual",
+        titleKey: "nav.consultation",
         url: "/consulta_individual",
     },
     {
-        title: "publicaciones",
+        titleKey: "nav.publications",
         url: "/publicaciones",
     },
     {
-        title: "tienda",
+        titleKey: "nav.store",
         url: "/tienda",
     },
     {
-        title: "contactame",
+        titleKey: "nav.contact",
         url: "/contactame",
     },
 ]);
@@ -396,24 +401,26 @@ const changePassword = () => {
 };
 
 const closeAccount = () => {
+    const deleteWord = trans("account.delete_word");
+
     $q.dialog({
-        message: "escriba la palabra <b>BAJA</b> para continuar",
+        message: trans("account.delete_prompt", { word: deleteWord }),
         html: true,
         prompt: {
             model: "",
-            isValid: (val) => val === "BAJA",
+            isValid: (val) => val === deleteWord,
             type: "text",
             dense: true,
             color: "primary",
         },
         cancel: {
-            label: "cancelar",
+            label: trans("common.cancel"),
             noCaps: true,
             flat: true,
             color: "primary",
         },
         ok: {
-            label: "continuar",
+            label: trans("common.continue"),
             noCaps: true,
             flat: true,
             color: Dark.isActive ? "white" : "dark",

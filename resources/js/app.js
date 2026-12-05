@@ -20,8 +20,13 @@ import {
     date,
 } from "quasar";
 import quasarIconSet from "quasar/icon-set/svg-mdi-v6";
-import lang from "quasar/lang/es";
 import { createApp, h } from "vue";
+import {
+    getQuasarLang,
+    getStoredLocale,
+    normalizeLocale,
+    persistLocale,
+} from "./plugins/locale";
 import permissions from "./plugins/permissions";
 import VueGates from "vue-gates";
 import { ZiggyVue } from "ziggy-js";
@@ -31,6 +36,8 @@ import Echo from "laravel-echo";
 import Pusher from "pusher-js";
 import Swal from "sweetalert2";
 import axios from "axios";
+
+import { i18nVue } from "laravel-vue-i18n";
 
 createInertiaApp({
     title: (title) => "SBYE-transformacion",
@@ -42,8 +49,20 @@ createInertiaApp({
         ),
 
     setup({ el, App, props, plugin }) {
-        createApp({ render: () => h(App, props) })
-            .use(plugin)
+        const app = createApp({ render: () => h(App, props) });
+
+        // El idioma del usuario autenticado manda; para invitados se usa
+        // la cookie/localStorage y, por último, el idioma compartido por Laravel.
+        const serverLocale = props.initialPage.props?.locale;
+        const userLocale =
+            props.initialPage.props?.auth?.user?.configuration?.locale;
+        const locale = normalizeLocale(
+            userLocale || getStoredLocale() || serverLocale || "es",
+        );
+
+        persistLocale(locale);
+
+        app.use(plugin)
             .use(VueGates)
             .use(permissions)
             .use(ZiggyVue)
@@ -57,9 +76,21 @@ createInertiaApp({
                     AppFullscreen,
                 },
                 iconSet: quasarIconSet,
-                lang: lang,
-            })
-            .mount(el);
+                lang: getQuasarLang(locale),
+            });
+
+        app.use(i18nVue, {
+            lang: locale,
+            fallbackLang: "en",
+            fallbackMissingTranslations: true,
+            resolve: async (lang) => {
+                const langs = import.meta.glob("../../lang/*.json");
+                return await langs[`../../lang/${lang}.json`]();
+            },
+        });
+
+        app.mount(el);
+
         setTimeout(() => {
             document.getElementById("app").removeAttribute("data-page");
         }, 0);

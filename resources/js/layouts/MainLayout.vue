@@ -23,7 +23,7 @@
                             no-caps
                             :flat="link.flat"
                             :color="link.color"
-                            :label="link.label"
+                            :label="$t(link.labelKey)"
                             :rounded="link.rounded"
                             @click="router.get(link.url)"
                         >
@@ -50,13 +50,14 @@
                                     @click="router.get(link.url)"
                                 >
                                     <q-item-section>{{
-                                        link.label
+                                        $t(link.labelKey)
                                     }}</q-item-section>
                                 </q-item>
                             </q-list>
                         </q-btn-dropdown>
                     </div>
                 </div>
+                <lang-switcher class="q-ml-sm" />
             </q-toolbar>
             <q-item class="bg-primary text-white" v-if="title">
                 <q-item-section>
@@ -229,11 +230,20 @@
 </template>
 <script setup>
 import QBtnComponent from "../components/base/QBtnComponent.vue";
+import LangSwitcher from "../components/auth/LangSwitcher.vue";
 import LegalContracting from "../components/others/LegalContracting.vue";
 import { router } from "@inertiajs/vue3";
-import { ref, computed, onBeforeMount, onMounted } from "vue";
+import {
+    ref,
+    computed,
+    nextTick,
+    onBeforeMount,
+    onMounted,
+    watch,
+} from "vue";
 import { Link, usePage } from "@inertiajs/vue3";
 import { Screen, useQuasar } from "quasar";
+import { currentLocale, trans } from "laravel-vue-i18n";
 import axios from "axios";
 
 defineOptions({
@@ -273,88 +283,103 @@ onBeforeMount(async () => {
     });
 });
 
-onMounted(() => {
+const measureLinks = () => {
     const dummy = document.createElement("div");
     dummy.style.cssText =
         "visibility:hidden; position:absolute; display:flex; white-space:nowrap;";
     document.body.appendChild(dummy);
 
-    links.forEach((link) => {
+    buttonWidths.length = 0;
+
+    links.value.forEach((link) => {
         const el = document.createElement("button");
         el.className = "q-btn q-btn--flat q-btn--no-uppercase q-py-none";
-        el.innerHTML = `<span class="q-btn__content">${link.label}</span>`;
+        el.innerHTML = `<span class="q-btn__content">${trans(
+            link.labelKey,
+        )}</span>`;
         dummy.appendChild(el);
         buttonWidths.push(el.offsetWidth + 8);
     });
+
     document.body.removeChild(dummy);
-    setTimeout(() => {
-        const initialWidth = document.querySelector(".justify-end").offsetWidth;
-        calculateVisible({ width: initialWidth });
-    }, 100);
+
+    const container = document.querySelector(".justify-end");
+    const initialWidth = container ? container.offsetWidth : 0;
+    calculateVisible({ width: initialWidth });
+};
+
+onMounted(() => {
+    setTimeout(measureLinks, 100);
+});
+
+watch(currentLocale, () => {
+    nextTick(() => setTimeout(measureLinks, 50));
 });
 
 const authenticated = computed(() => {
     return page.props.auth;
 });
 
-const links = [
+const links = computed(() => [
     {
-        label: "sbye transformacion",
+        labelKey: "nav.home",
         url: "/",
         flat: true,
         rounded: false,
     },
     {
-        label: "maria",
+        labelKey: "nav.maria",
         url: "/maria",
         flat: true,
         rounded: false,
     },
     {
-        label: "mi enfoque",
+        labelKey: "nav.approach",
         url: "/mi_enfoque",
         flat: true,
         rounded: false,
     },
     {
-        label: "consulta individual",
+        labelKey: "nav.consultation",
         url: "/consulta_individual",
         flat: true,
         rounded: false,
     },
     {
-        label: "publicaciones",
+        labelKey: "nav.publications",
         url: "/publicaciones",
         flat: true,
         rounded: false,
     },
     {
-        label: "tienda",
+        labelKey: "nav.store",
         url: "/tienda",
         flat: true,
         rounded: false,
     },
     {
-        label: "contactame",
+        labelKey: "nav.contact",
         url: "/contactame",
         flat: true,
         rounded: false,
     },
     {
-        label: "area privada",
+        labelKey: "nav.private_area",
         url: authenticated.value ? "/admin" : "/login",
         color: "black",
         flat: false,
         rounded: true,
         icon: "fa fa-long-arrow-right",
     },
-];
+]);
 
-const visibleCount = ref(links.length);
+const visibleCount = ref(8);
 const buttonWidths = [];
 
-const visibleLinks = computed(() => links.slice(0, visibleCount.value));
-const hiddenLinks = computed(() => links.slice(visibleCount.value));
+const visibleLinks = computed(() =>
+    links.value.slice(0, visibleCount.value),
+);
+const hiddenLinks = computed(() => links.value.slice(visibleCount.value));
 
 const calculateVisible = (size) => {
     const containerWidth = size.width;
@@ -368,9 +393,10 @@ const calculateVisible = (size) => {
         count++;
     }
 
-    if (count === links.length - 1) {
+    if (count === links.value.length - 1) {
         const totalWithoutDropdown = totalWidthNeeded;
-        if (totalWithoutDropdown <= containerWidth) count = links.length;
+        if (totalWithoutDropdown <= containerWidth)
+            count = links.value.length;
     }
 
     visibleCount.value = count;

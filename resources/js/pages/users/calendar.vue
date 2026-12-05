@@ -60,12 +60,13 @@ import "vue-cal/style";
 
 import { router } from "@inertiajs/vue3";
 import { computed, defineComponent, ref } from "vue";
+import { currentLocale } from "laravel-vue-i18n";
 
 defineOptions({
     name: "Calendar",
 });
 
-const config = {
+const config = computed(() => ({
     view: "month",
     views: {
         day: {},
@@ -82,8 +83,8 @@ const config = {
     allDayEvents: true,
     weekNumbers: true,
     time: true,
-    locale: "es",
-};
+    locale: currentLocale.value,
+}));
 
 const mode = ref("month");
 const calendar = ref(null);

@@ -222,6 +222,12 @@ Route::post('/buyer-register', [AuthController::class, 'buyerRegister']);
 Route::post('/forgot-password', [AuthController::class, 'sendResetLinkEmail'])->middleware('guest')->name('password.reset');
 Route::post('/reset-password', [AuthController::class, 'resetPassword'])->middleware('guest');
 
+Route::prefix('/auth')->group(
+    function () {
+        Route::post('/config', [AuthController::class, 'config']);
+    }
+);
+
 Route::get('/shared-file/{id}/{only_file?}', function ($id, $only = null) {
     $id = base64_decode($id);
     $file = File::find($id);

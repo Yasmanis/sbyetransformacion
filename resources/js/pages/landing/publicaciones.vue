@@ -1,18 +1,16 @@
 <template>
     <Head>
-        <title>
-            Reflexiones, conferencias y testimonios | Sbye Transformación
-        </title>
+        <title>{{ $t("publicaciones.meta.title") }}</title>
         <meta
             name="description"
-            content="Explora las publicaciones de María Garriga Domínguez sobre consciencia, liberación emocional y vida en plenitud. Encuentra inspiración en testimonios, conferencias y mensajes de transformación."
+            :content="$t('publicaciones.meta.description')"
         />
         <meta
             name="keywords"
-            content="reflexiones, conferencias, testimonios, liberación emocional, María Garriga Domínguez"
+            :content="$t('publicaciones.meta.keywords')"
         />
     </Head>
-    <Layout title="publicaciones">
+    <Layout :title="$t('publicaciones.layout_title')">
         <div
             class="row container q-mt-xl"
             :style="{ 'padding-top': screen.xs || screen.sm ? '40px' : '' }"
@@ -40,7 +38,7 @@
                 <q-btn
                     rounded
                     color="black"
-                    label="contactame"
+                    :label="$t('publicaciones.contact_btn')"
                     no-caps
                     href="/contactame"
                     v-if="currentCategory?.name === 'para prensa y medios'"
@@ -69,7 +67,9 @@
                         v-if="recent_files.length > 0"
                     >
                         <q-card-section class="q-pb-none">
-                            <p class="q-my-sm text-uppercase">mas recientes</p>
+                            <p class="q-my-sm text-uppercase">
+                                {{ $t("publicaciones.recent") }}
+                            </p>
                             <div style="border-bottom: 2px solid #407492"></div>
                             <q-list>
                                 <q-item
@@ -117,7 +117,9 @@
 
                     <q-card class="my-card rounded shadow-4 full-width q-my-lg">
                         <q-card-section class="q-pb-none">
-                            <p class="q-my-sm text-uppercase">redes sociales</p>
+                            <p class="q-my-sm text-uppercase">
+                                {{ $t("publicaciones.social") }}
+                            </p>
                             <div style="border-bottom: 2px solid #407492"></div>
                             <div class="row">
                                 <div
@@ -208,35 +210,21 @@
             >
                 <div class="col-md-6">
                     <h6 class="q-my-none text-white">
-                        DESCUBRE LAS CLAVES PARA VIVIR EN PLENITUD
+                        {{ $t("publicaciones.newsletter.title") }}
                     </h6>
                     <p class="q-mx-sm q-mt-md text-justify">
-                        📩 suscribete a mi newsletter exclusiva y accede a
-                        reflexiones profundas, enseñanzas ineditas y
-                        herramientas practicas para liberarte emocionalmente y
-                        conectar con tu plenitud
+                        {{ $t("publicaciones.newsletter.intro") }}
                     </p>
+                    <p
+                        class="q-mx-sm q-mt-md"
+                        v-html="$t('publicaciones.newsletter.receive')"
+                    ></p>
+                    <p
+                        class="q-mx-sm q-mt-md"
+                        v-html="$t('publicaciones.newsletter.gift')"
+                    ></p>
                     <p class="q-mx-sm q-mt-md">
-                        <b>que recibiras?</b><br />
-                        nuevas perspectivas sobre los temas de mi libro<i>
-                            liberacion emocional</i
-                        ><br />
-                        mensajes y enseñanzas que no comparto en redes<br />
-                        claves esenciales para vivir en plenitud y reconocer la
-                        intervencion de dios en tu vida
-                    </p>
-                    <p class="q-mx-sm q-mt-md">
-                        <b>regalo por suscripcion</b><br />
-                        🎁 un <b>test rapido</b> para identificar tus enemigos
-                        del aprendizaje<br />
-                        🎁 una <b>guia en PDF</b> con estrategias para liberar
-                        tu mente y aprender sin miedo<br />
-                        🎁 acceso exclusivo a
-                        <b>contenido inedito de mi libro</b>
-                        <i> liberacion emocional</i>
-                    </p>
-                    <p class="q-mx-sm q-mt-md">
-                        unete ahora y empieza tu camino hacia la plenitud!
+                        {{ $t("publicaciones.newsletter.cta") }}
                     </p>
                 </div>
                 <div class="col-md-6">

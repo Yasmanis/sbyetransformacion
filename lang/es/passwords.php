@@ -13,9 +13,9 @@ return [
     |
     */
 
-    'reset' => 'su contraseña ha sido reseteada correctamente!',
-    'sent' => 'se le ha enviado un token al correo proporcionado para restablecer su contraseña!',
-    'throttled' => 'Please wait before retrying.',
-    'token' => 'el token proporcionado es incorrecto',
-    'user' => "no se ha encontrado un usuario con el email proporcionado",
+    'reset' => 'Tu contraseña ha sido restablecida correctamente.',
+    'sent' => 'Te hemos enviado un enlace para restablecer tu contraseña.',
+    'throttled' => 'Por favor, espera antes de volver a intentarlo.',
+    'token' => 'El token de restablecimiento de contraseña no es válido.',
+    'user' => 'No hemos encontrado ningún usuario con ese correo electrónico.',
 ];

@@ -1,18 +1,16 @@
 <template>
     <Head>
-        <title>
-            Contáctame | Sbye Transformación – María Garriga Domínguez
-        </title>
+        <title>{{ $t("contacto.meta.title") }}</title>
         <meta
             name="description"
-            content="¿Quieres más información sobre el libro, los cursos, las consultas o las conferencias? Ponte en contacto directamente con María Garriga Domínguez."
+            :content="$t('contacto.meta.description')"
         />
         <meta
             name="keywords"
-            content="contacto, maria garriga domínguez, sbye transformación, consultas, conferencias"
+            :content="$t('contacto.meta.keywords')"
         />
     </Head>
-    <Layout title="contactame">
+    <Layout :title="$t('contacto.layout_title')">
         <div class="row container bg-primary items-center q-pa-md">
             <div class="col-xs-12 col-sm-12 col-lg-5 col-md-5 text-center">
                 <img
@@ -22,17 +20,14 @@
             </div>
             <div class="col-xs-12 col-sm-12 col-lg-7 col-md-7">
                 <h6 class="text-lowercase text-white q-mb-md">
-                    registro para acceder a la zona privada del libro
+                    {{ $t("contacto.heading") }}
                 </h6>
                 <div class="column self-center">
                     <p class="text-white">
-                        rellena este formulario para validar tu compra y acceder
-                        a los recursos privados del libro: videos, audios,
-                        plantillas, el libro narrado en video y contenido extra
-                        que iremos ampliando
+                        {{ $t("contacto.intro") }}
                     </p>
                     <p class="text-white">
-                        te responderemos por email en un plazo maximo de 24h
+                        {{ $t("contacto.response") }}
                     </p>
 
                     <q-form ref="formRef" class="custom-check" greedy>
@@ -46,14 +41,17 @@
                                 <q-input
                                     v-model="form.name"
                                     name="name"
-                                    placeholder="nombre"
+                                    :placeholder="$t('contacto.form.name')"
                                     required
                                     dense
                                     rounded
                                     outlined
                                     bg-color="white"
                                     :class="!screen.xs ? 'q-mr-xs' : ''"
-                                    :rules="[(val) => !!val || 'requerido']"
+                                    :rules="[
+                                        (val) =>
+                                            !!val || $t('contacto.form.required'),
+                                    ]"
                                     :readonly="user !== null"
                                     :disable="user !== null"
                                     hide-bottom-space
@@ -72,14 +70,17 @@
                                     v-model="form.surname"
                                     type="text"
                                     name="surname"
-                                    placeholder="apellidos"
+                                    :placeholder="$t('contacto.form.surname')"
                                     required
                                     dense
                                     rounded
                                     outlined
                                     bg-color="white"
                                     :class="!screen.xs ? 'q-ml-xs' : ''"
-                                    :rules="[(val) => !!val || 'requerido']"
+                                    :rules="[
+                                        (val) =>
+                                            !!val || $t('contacto.form.required'),
+                                    ]"
                                     :readonly="user !== null"
                                     :disable="user !== null"
                                     hide-bottom-space
@@ -96,17 +97,18 @@
                                 <q-input
                                     v-model="form.email"
                                     name="email"
-                                    placeholder="email"
+                                    :placeholder="$t('contacto.form.email')"
                                     required
                                     dense
                                     rounded
                                     outlined
                                     bg-color="white"
                                     :rules="[
-                                        (val) => !!val || 'requerido',
+                                        (val) =>
+                                            !!val || $t('contacto.form.required'),
                                         (val, rules) =>
                                             !!rules.email(val) ||
-                                            'email no valido',
+                                            $t('contacto.form.invalid_email'),
                                     ]"
                                     :readonly="user !== null"
                                     :disable="user !== null"
@@ -125,13 +127,16 @@
                                     v-model="form.msg_title"
                                     type="text"
                                     name="msg_title"
-                                    placeholder="titulo del mensaje"
+                                    :placeholder="$t('contacto.form.msg_title')"
                                     required
                                     dense
                                     rounded
                                     outlined
                                     bg-color="white"
-                                    :rules="[(val) => !!val || 'requerido']"
+                                    :rules="[
+                                        (val) =>
+                                            !!val || $t('contacto.form.required'),
+                                    ]"
                                     hide-bottom-space
                                 />
                             </div>
@@ -145,14 +150,17 @@
                                 <q-input
                                     type="textarea"
                                     v-model="form.message"
-                                    placeholder="mensaje"
+                                    :placeholder="$t('contacto.form.message')"
                                     name="message"
                                     required
                                     dense
                                     rounded
                                     outlined
                                     bg-color="white"
-                                    :rules="[(val) => !!val || 'requerido']"
+                                    :rules="[
+                                        (val) =>
+                                            !!val || $t('contacto.form.required'),
+                                    ]"
                                     hide-bottom-space
                                 >
                                 </q-input>
@@ -178,8 +186,7 @@
                                     checked-icon="mdi-circle"
                                     unchecked-icon="mdi-circle-outline"
                                     dense
-                                    label="contacto para que me deis de alta en el
-                                                area privada"
+                                    :label="$t('contacto.form.private_area_label')"
                                 />
                                 <div v-if="contactPrivateArea">
                                     <p
@@ -189,7 +196,7 @@
                                             margin-bottom: -10px !important;
                                         "
                                     >
-                                        para validar tu compra necesitamos
+                                        {{ $t("contacto.form.validate_purchase") }}
                                     </p>
                                     <ul
                                         style="
@@ -197,8 +204,20 @@
                                             margin-bottom: 0;
                                         "
                                     >
-                                        <li>la fecha de compra</li>
-                                        <li>el ticket o factura de amazon</li>
+                                        <li>
+                                            {{
+                                                $t(
+                                                    "contacto.form.purchase_date",
+                                                )
+                                            }}
+                                        </li>
+                                        <li>
+                                            {{
+                                                $t(
+                                                    "contacto.form.amazon_ticket",
+                                                )
+                                            }}
+                                        </li>
                                     </ul>
                                 </div>
                             </div>
@@ -218,24 +237,7 @@
                                                 font-size: 13px;
                                             "
                                         >
-                                            <p>
-                                                vete al area de pedidos de
-                                                amazon a visualizar el pedido de
-                                                tu libro, ahi tendras la fecha
-                                                de compra y el numero de pedido.
-                                                si no lo has comprado tu y, por
-                                                ejemplo, ha sido un regalo, pide
-                                                el ticket regalo para ver estos
-                                                datos. y si no consigues ver los
-                                                datos que te pedimos adjuntanos
-                                                una foto del ticket y lo
-                                                miraremos por ti. en este caso
-                                                cubre con
-                                                <b class="text-black"
-                                                    >no lo se</b
-                                                >
-                                                los campos requeridos
-                                            </p>
+                                            <p v-html="$t('contacto.tooltip')"></p>
                                         </q-tooltip>
                                     </q-icon>
                                 </div>
@@ -253,7 +255,9 @@
                                     v-model="form.book_date"
                                     :type="book_date"
                                     name="book_date"
-                                    placeholder="fecha de compra del libro"
+                                    :placeholder="
+                                        $t('contacto.form.book_date')
+                                    "
                                     required
                                     dense
                                     rounded
@@ -261,7 +265,10 @@
                                     bg-color="white"
                                     @focus="onFocusDate"
                                     @blur="onBlurDate"
-                                    :rules="[(val) => !!val || 'requerido']"
+                                    :rules="[
+                                        (val) =>
+                                            !!val || $t('contacto.form.required'),
+                                    ]"
                                     hide-bottom-space
                                 />
                             </div>
@@ -281,11 +288,18 @@
                                     dense
                                     rounded
                                     outlined
-                                    :label="form.ticket ? null : 'ticket'"
+                                    :label="
+                                        form.ticket
+                                            ? null
+                                            : $t('contacto.form.ticket')
+                                    "
                                     bg-color="white"
                                     :input-style="{ 'margin-top': '-10px' }"
                                     required
-                                    :rules="[(val) => !!val || 'requerido']"
+                                    :rules="[
+                                        (val) =>
+                                            !!val || $t('contacto.form.required'),
+                                    ]"
                                     hide-bottom-space
                                     accept="image/*, .pdf"
                                     @rejected="onRejected"
@@ -308,7 +322,7 @@
                                     class="text-white checkbox-white"
                                     checked-icon="mdi-circle"
                                     unchecked-icon="mdi-circle-outline"
-                                    label="la persona que aparece en el ticket no soy yo"
+                                    :label="$t('contacto.form.not_me')"
                                     dense
                                 />
                             </div>
@@ -325,13 +339,18 @@
                                     v-model="form.other_people"
                                     type="text"
                                     name="other_people"
-                                    placeholder="indica el nombre de la persona que aparece en el pedido"
+                                    :placeholder="
+                                        $t('contacto.form.other_people')
+                                    "
                                     dense
                                     rounded
                                     outlined
                                     bg-color="white"
                                     required
-                                    :rules="[(val) => !!val || 'requerido']"
+                                    :rules="[
+                                        (val) =>
+                                            !!val || $t('contacto.form.required'),
+                                    ]"
                                     hide-bottom-space
                                 />
                             </div>
@@ -345,21 +364,37 @@
                                     unchecked-icon="mdi-circle-outline"
                                     dense
                                 >
-                                    he leido y acepto las
+                                    {{ $t("contacto.form.agree_prefix") }}
                                     <span style="text-decoration: underline">
                                         <legal-contracting
-                                            title="condiciones generales"
-                                            text="condiciones generales"
+                                            :title="
+                                                $t(
+                                                    'contacto.form.legal_conditions',
+                                                )
+                                            "
+                                            :text="
+                                                $t(
+                                                    'contacto.form.legal_conditions',
+                                                )
+                                            "
                                             key-name="legal"
                                             :show-tip="false"
                                         />
                                     </span>
 
-                                    y la
+                                    {{ $t("contacto.form.and") }}
                                     <span style="text-decoration: underline">
                                         <legal-contracting
-                                            title="politica de privacidad"
-                                            text="politica de privacidad"
+                                            :title="
+                                                $t(
+                                                    'contacto.form.privacy_policy',
+                                                )
+                                            "
+                                            :text="
+                                                $t(
+                                                    'contacto.form.privacy_policy',
+                                                )
+                                            "
                                             key-name="private"
                                             :show-tip="false"
                                         />
@@ -386,14 +421,17 @@
                                             padding="0"
                                             @click="form.attachments = null"
                                         >
-                                            <q-tooltip
-                                                >quitar todos los
-                                                adjuntos</q-tooltip
-                                            >
+                                            <q-tooltip>{{
+                                                $t(
+                                                    "contacto.form.remove_all",
+                                                )
+                                            }}</q-tooltip>
                                         </q-btn>
                                     </q-item-section>
                                     <q-item-section class="text-white">
-                                        <q-item-label>adjuntos</q-item-label>
+                                        <q-item-label>{{
+                                            $t("contacto.form.attachments")
+                                        }}</q-item-label>
                                     </q-item-section>
                                 </q-item>
                                 <q-separator color="white"></q-separator>
@@ -417,9 +455,11 @@
                                                 fileRef.removeAtIndex(index)
                                             "
                                         >
-                                            <q-tooltip
-                                                >quitar adjunto</q-tooltip
-                                            >
+                                            <q-tooltip>{{
+                                                $t(
+                                                    "contacto.form.remove_one",
+                                                )
+                                            }}</q-tooltip>
                                         </q-btn>
                                     </q-item-section>
                                     <q-item-section class="text-white">
@@ -437,13 +477,12 @@
                             class="hidden"
                         />
                         <p class="text-white q-mt-md">
-                            tras enviar el formulario confirmaremos tus datos y
-                            te enviaremos tu acceso en unas horas
+                            {{ $t("contacto.form.confirm") }}
                         </p>
                         <q-btn
                             rounded
                             color="black"
-                            label="enviar"
+                            :label="$t('contacto.form.submit')"
                             no-caps
                             :disabled="sending"
                             :loading="sending"
@@ -467,6 +506,7 @@ import Layout from "../../layouts/MainLayout.vue";
 import { ref, watch, computed, onMounted } from "vue";
 import { useForm, usePage, Link, Head } from "@inertiajs/vue3";
 import { useQuasar } from "quasar";
+import { trans } from "laravel-vue-i18n";
 import { error, errorValidation } from "../../helpers/notifications.js";
 import LegalContracting from "../../components/others/LegalContracting.vue";
 import ConfirmComponent from "../../components/base/ConfirmComponent.vue";
@@ -540,7 +580,7 @@ const onBlurDate = () => {
 };
 
 const onRejected = () => {
-    error("fichero no admitido, solo se permiten imagenes y documentos pdf");
+    error(trans("contacto.errors.file_type"));
 };
 
 const showExplorerTicket = () => {
@@ -552,9 +592,7 @@ const onSubmit = () => {
     formRef.value.validate().then((success) => {
         if (success) {
             if (!form.privated) {
-                error(
-                    "debe aceptar las condiciones generales y la politica de privacidad",
-                );
+                error(trans("contacto.errors.legal"));
             } else {
                 sending.value = true;
                 form.post("/contacts/store", {

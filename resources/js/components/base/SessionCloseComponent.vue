@@ -3,9 +3,11 @@
         <q-item-section avatar>
             <q-icon name="mdi-logout" />
         </q-item-section>
-        <q-item-section class="text-lowercase">Salir</q-item-section>
+        <q-item-section class="text-lowercase">{{
+            $t("session.logout")
+        }}</q-item-section>
         <q-tooltip-component
-            title="Salir"
+            :title="$t('session.logout')"
             anchor="center right"
             self="center left"
             class="text-lowercase bg-primary"
@@ -16,7 +18,7 @@
         <q-card style="width: 400px">
             <dialog-header-component
                 icon="mdi-logout"
-                title="cerrar sesion"
+                :title="$t('session.close_title')"
                 closable
                 :separator="false"
                 @close="showDialog = false"
@@ -28,13 +30,15 @@
                     size="160px"
                     style=""
                 />
-                <p style="font-size: 20px">estas seguro?</p>
-                <p>confirma para cerrar la sesion</p>
+                <p style="font-size: 20px">
+                    {{ $t("session.confirm_question") }}
+                </p>
+                <p>{{ $t("session.confirm_message") }}</p>
             </q-card-section>
             <q-card-actions align="center">
                 <q-btn-component
                     @click="logout"
-                    tooltips="confirmar"
+                    :tooltips="$t('common.confirm')"
                     icon="mdi-checkbox-marked-circle-outline"
                 />
             </q-card-actions>

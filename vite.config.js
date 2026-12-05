@@ -3,6 +3,7 @@ import laravel from "laravel-vite-plugin";
 import vue from "@vitejs/plugin-vue";
 import { quasar, transformAssetUrls } from "@quasar/vite-plugin";
 import path from "path";
+import i18n from "laravel-vue-i18n/vite";
 
 export default defineConfig({
     resolve: {
@@ -26,5 +27,8 @@ export default defineConfig({
         quasar({
             sassVariables: "resources/css/quasar-variables.sass",
         }),
+        // Genera lang/php_*.json a partir de lang/{es,en}/*.php.
+        // El idioma por defecto se lee de la carpeta "lang".
+        i18n(),
     ],
 });

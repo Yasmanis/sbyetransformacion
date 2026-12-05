@@ -3,8 +3,7 @@
         <q-page padding>
             <div class="row bg-red q-pa-md text-h5 text-white q-my-sm">
                 <div class="col text-center">
-                    esta pagina no funciona correctamente dado que está en
-                    desarrollo
+                    {{ $t("tienda.warning") }}
                 </div>
             </div>
             <q-tabs
@@ -14,9 +13,21 @@
                 align="left"
                 class="text-white"
             >
-                <q-tab name="payments" icon="mdi-cart" label="mis compras" />
-                <q-tab name="wishes" icon="mdi-cart-heart" label="mis deseos" />
-                <q-tab name="store" icon="mdi-cart-variant" label="tienda" />
+                <q-tab
+                    name="payments"
+                    icon="mdi-cart"
+                    :label="$t('tienda.tab.payments')"
+                />
+                <q-tab
+                    name="wishes"
+                    icon="mdi-cart-heart"
+                    :label="$t('tienda.tab.wishes')"
+                />
+                <q-tab
+                    name="store"
+                    icon="mdi-cart-variant"
+                    :label="$t('tienda.tab.store')"
+                />
                 <q-space />
                 <template v-if="tab === 'payments'">
                     <filter-component
@@ -25,7 +36,7 @@
                         @refresh-data="onChangeFilters"
                     />
                     <q-btn-component
-                        tooltips="limpiar todo"
+                        :tooltips="$t('tienda.clear_all')"
                         icon="mdi-eraser"
                         color="white"
                         @click="router.get('/admin/shopping')"
@@ -48,7 +59,9 @@
                     <payments-users @sales-again="(p) => onNewSale(p)" />
                 </q-tab-panel>
 
-                <q-tab-panel name="wishes"> panel mis deseos </q-tab-panel>
+                <q-tab-panel name="wishes">
+                    {{ $t("tienda.wishes_panel") }}
+                </q-tab-panel>
 
                 <q-tab-panel name="store">
                     <shopping-component />
@@ -65,6 +78,7 @@ import Layout from "../../layouts/AdminLayout.vue";
 import ShoppingComponent from "../../components/modules/shopping/ShoppingComponent.vue";
 import PaymentsUsers from "../../components/modules/shopping/PaymentsUsers.vue";
 import { router, usePage } from "@inertiajs/vue3";
+import { trans } from "laravel-vue-i18n";
 import FilterComponent from "../../components/table/actions/FilterComponent.vue";
 import QBtnComponent from "../../components/base/QBtnComponent.vue";
 import CarComponent from "../../components/modules/shopping/components/CarComponent.vue";
@@ -82,7 +96,7 @@ const filterFields = [
     {
         field: "created_at",
         name: "created_at",
-        label: "fecha",
+        label: trans("tienda.filter.date"),
         type: "date",
     },
 ];

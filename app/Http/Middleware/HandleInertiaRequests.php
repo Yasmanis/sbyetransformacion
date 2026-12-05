@@ -38,6 +38,7 @@ class HandleInertiaRequests extends Middleware
         //dd($request);
         return array_merge(parent::share($request), [
             'csrf_token' => csrf_token(),
+            'locale' => app()->getLocale(),
             'auth' => function () {
                 $user = auth()->user();
                 return $user ? [

@@ -12,6 +12,8 @@ class EncryptCookies extends Middleware
      * @var array<int, string>
      */
     protected $except = [
-        //
+        // Idioma elegido por el usuario. La escribe el frontend y debe
+        // poder leerla SetLocale sin pasar por el descifrado de Laravel.
+        'locale',
     ];
 }
