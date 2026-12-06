@@ -9,24 +9,42 @@
                     <q-list dense
                         ><q-item class="bg-primary text-white">
                             <q-item-section>
-                                1. SELECCIONA LA FORMA DE ENTREGA
+                                {{ $t("tienda.comp.select_delivery") }}
                             </q-item-section> </q-item
                         ><q-item class="bg-primary text-white q-mt-md">
                             <q-item-section>
-                                2. DIRECCION DE ENVIO
+                                {{ $t("tienda.comp.shipping_address") }}
                             </q-item-section>
                         </q-item>
                         <q-item style="padding: 10px 0px">
                             <q-item-section>
                                 <q-item-label>
-                                    nombre apellido apellido
+                                    {{
+                                        $t(
+                                            "tienda.comp.address_placeholder_name",
+                                        )
+                                    }}
                                 </q-item-label>
                                 <q-item-label>
-                                    direccion completa
+                                    {{
+                                        $t(
+                                            "tienda.comp.address_placeholder_street",
+                                        )
+                                    }}
                                 </q-item-label>
-                                <q-item-label> pueblo – ciudad </q-item-label>
                                 <q-item-label>
-                                    cp – provincia (pais)
+                                    {{
+                                        $t(
+                                            "tienda.comp.address_placeholder_city",
+                                        )
+                                    }}
+                                </q-item-label>
+                                <q-item-label>
+                                    {{
+                                        $t(
+                                            "tienda.comp.address_placeholder_zip",
+                                        )
+                                    }}
                                 </q-item-label>
                             </q-item-section>
                         </q-item>
@@ -34,7 +52,7 @@
                             <q-item-section>
                                 <checkbox-field
                                     name="change_address"
-                                    label="direccion nueva para este envio"
+                                    :label="$t('tienda.comp.new_address')"
                                 />
                             </q-item-section>
                             <q-item-section avatar>
@@ -43,7 +61,7 @@
                         </q-item>
                         <q-item class="bg-primary text-white q-mt-md">
                             <q-item-section>
-                                3. OBSERVACIONES PARA EL TRANSPORTISTA
+                                {{ $t("tienda.comp.observations") }}
                             </q-item-section>
                         </q-item>
                         <q-item style="padding: 10px 0px">
@@ -63,7 +81,9 @@
                 <q-card-section class="q-pa-none">
                     <q-list dense>
                         <q-item class="bg-primary text-white">
-                            <q-item-section> subtotal: </q-item-section>
+                            <q-item-section>
+                                {{ $t("tienda.comp.subtotal") }}
+                            </q-item-section>
                             <q-item-section avatar>
                                 {{ subtotalAmount }} €
                             </q-item-section>
@@ -71,10 +91,9 @@
                         <q-item>
                             <q-item-section>
                                 <q-item-label caption
-                                    ><i
-                                        >estas realizando una compra 100%
-                                        segura</i
-                                    ></q-item-label
+                                    ><i>{{
+                                        $t("tienda.comp.secure_purchase")
+                                    }}</i></q-item-label
                                 >
                             </q-item-section>
                         </q-item>

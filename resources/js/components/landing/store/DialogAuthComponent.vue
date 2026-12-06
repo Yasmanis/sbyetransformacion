@@ -1,6 +1,6 @@
 <template>
     <q-btn
-        label="entrar"
+        :label="$t('tienda.comp.enter')"
         outline
         no-caps
         color="primary"
@@ -10,7 +10,7 @@
     />
 
     <q-btn
-        label="entrar"
+        :label="$t('tienda.comp.enter')"
         outline
         no-caps
         color="primary"
@@ -23,7 +23,7 @@
         <q-card class="bg-primary" style="width: 800px; max-width: 80vw">
             <dialog-header-component
                 icon="mdi-key"
-                title="ACCESO A SBYETRANSFORMACION APP PARA FORMALIZAR TU COMPRA"
+                :title="$t('tienda.comp.access_title')"
                 closable
                 class="text-white"
                 @close="showDialog = false"

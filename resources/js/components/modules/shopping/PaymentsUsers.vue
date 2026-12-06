@@ -74,7 +74,7 @@
             <q-item style="padding: 0">
                 <q-item-section>
                     <q-item-label class="text-bold"
-                        >mis compras activas</q-item-label
+                        >{{ $t("tienda.comp.active_purchases") }}</q-item-label
                     >
                 </q-item-section>
                 <q-item-section avatar>
@@ -96,11 +96,13 @@
                     />
                 </div>
             </div>
-            <div class="row" v-else>no existen compras</div>
+            <div class="row" v-else>
+                {{ $t("tienda.comp.no_purchases") }}
+            </div>
         </q-card-section>
         <q-card-section>
             <q-item-label class="text-bold q-pb-md"
-                >historico de compras</q-item-label
+                >{{ $t("tienda.comp.purchase_history") }}</q-item-label
             >
             <div class="row" v-if="payments.length > 0">
                 <div
@@ -114,7 +116,9 @@
                     />
                 </div>
             </div>
-            <div class="row" v-else>no existen compras</div>
+            <div class="row" v-else>
+                {{ $t("tienda.comp.no_purchases") }}
+            </div>
         </q-card-section>
     </q-card>
 </template>

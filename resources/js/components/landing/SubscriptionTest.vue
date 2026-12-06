@@ -8,7 +8,9 @@
             />
             <q-card-section class="q-pt-none" style="margin-top: -15px">
                 <div v-if="showResults">
-                    <p class="text-bold">resultados: que te impide aprender?</p>
+                    <p class="text-bold">
+                        {{ $t("publicaciones.comp.test.results_title") }}
+                    </p>
                     <template
                         v-for="(r, result) in results"
                         :key="`result-${result}`"
@@ -16,19 +18,15 @@
                         <span v-html="answers[r]"></span>
                     </template>
                     <p class="text-bold text-justify">
-                        📩 hemos analizado tus respuestas. descubre como superar
-                        tus bloqueos descargando la guia exclusiva que recibiras
-                        por email
+                        {{ $t("publicaciones.comp.test.analyzed") }}
                     </p>
                 </div>
                 <q-form ref="formRef" v-else>
                     <p class="text-bold">
-                        TEST: DESCUBRE QUE TE IMPIDE APRENDER Y CRECER
+                        {{ $t("publicaciones.comp.test.title") }}
                     </p>
                     <p class="text-justify">
-                        responde estas preguntas con sinceridad y descubre que
-                        bloqueos pueden estar frenando tu evolucion personal.
-                        marca la respuesta que mejor refleje tu situacion
+                        {{ $t("publicaciones.comp.test.intro") }}
                     </p>
                     <ol class="q-pb-none q-mb-none">
                         <li
@@ -44,7 +42,9 @@
                                 :rules="[
                                     (val) =>
                                         !!val ||
-                                        'Por favor, selecciona una opción',
+                                        $t(
+                                            'publicaciones.comp.test.select_option',
+                                        ),
                                 ]"
                             />
                         </li>
@@ -55,7 +55,7 @@
                 <q-btn
                     no-caps
                     color="black"
-                    label="ver resultados!"
+                    :label="$t('publicaciones.comp.test.see_results')"
                     padding="8px 25px"
                     @click="showResultsIfCorrect"
                     v-if="!showResults"
@@ -64,7 +64,7 @@
                 <q-btn
                     no-caps
                     color="black"
-                    label="cerrar!"
+                    :label="$t('publicaciones.comp.test.close')"
                     padding="8px 25px"
                     @click="showDialog = false"
                     v-if="showResults"
@@ -77,6 +77,7 @@
 
 <script setup>
 import { onMounted, ref, watch } from "vue";
+import { trans } from "laravel-vue-i18n";
 import DialogHeaderComponent from "../base/DialogHeaderComponent.vue";
 import { error } from "../../helpers/notifications";
 defineOptions({
@@ -104,119 +105,119 @@ const model = ref({
 const showResults = ref(false);
 const results = ref([]);
 const answers = ref({
-    a: "<b>mentalidad de crecimiento</b><br> <p class='text-justify'>felicidades! tienes una actitud positiva hacia el aprendizaje y estas abierto a mejorar. sigue cultivando esta mentalidad</p>",
-    b: "<b>autoexigencia bloqueante</b><br> <p class='text-justify'>felicidades! te esfuerzas, pero a veces te presionas demasiado. recuerda que aprender es un proceso y esta bien no hacerlo perfecto desde el inicio</p>",
-    c: "<b>miedo al fracaso</b><br> <p class='text-justify'>el temor a equivocarte te frena. trabaja en aceptar que el error es parte natural del aprendizaje</p>",
-    d: "<b>creencias limitantes</b><br> <p class='text-justify'>sientes que no eres capaz de aprender y eso te detiene. es importante desafiar estas creencias y abrirte a nuevas experiencias</p>",
+    a: trans("publicaciones.comp.test.result_a"),
+    b: trans("publicaciones.comp.test.result_b"),
+    c: trans("publicaciones.comp.test.result_c"),
+    d: trans("publicaciones.comp.test.result_d"),
 });
 
 const questions = [
     {
-        title: "cuando te enfrentas a un nuevo aprendizaje...",
+        title: trans("publicaciones.comp.test.q1"),
         key: "question_1",
         answers: [
             {
-                label: "a) me emociono y lo afronto con curiosidad",
+                label: trans("publicaciones.comp.test.q1a"),
                 value: "a",
             },
             {
-                label: "b) me cuesta, pero lo intento con esfuerzo",
+                label: trans("publicaciones.comp.test.q1b"),
                 value: "b",
             },
             {
-                label: "c) me frustro rapidamente si no entiendo algo de inmediato",
+                label: trans("publicaciones.comp.test.q1c"),
                 value: "c",
             },
             {
-                label: "d) siento que no vale la pena intentarlo, seguramente no sere bueno en ello",
+                label: trans("publicaciones.comp.test.q1d"),
                 value: "d",
             },
         ],
     },
     {
-        title: "cuando alguien me corrige o señala un error...",
+        title: trans("publicaciones.comp.test.q2"),
         key: "question_2",
         answers: [
             {
-                label: "a) aprecio la critica y trato de mejorar",
+                label: trans("publicaciones.comp.test.q2a"),
                 value: "a",
             },
             {
-                label: "b) me siento incomodo, pero lo considero",
+                label: trans("publicaciones.comp.test.q2b"),
                 value: "b",
             },
             {
-                label: "c) me molesta y tiendo a justificarme",
+                label: trans("publicaciones.comp.test.q2c"),
                 value: "c",
             },
             {
-                label: "d) me lo tomo como un ataque y me desmotivo",
+                label: trans("publicaciones.comp.test.q2d"),
                 value: "d",
             },
         ],
     },
     {
-        title: "que papel juega el miedo en tu proceso de aprendizaje?",
+        title: trans("publicaciones.comp.test.q3"),
         key: "question_3",
         answers: [
             {
-                label: "a) no me afecta, lo veo como parte del proceso",
+                label: trans("publicaciones.comp.test.q3a"),
                 value: "a",
             },
             {
-                label: "b) a veces me limita, pero trato de enfrentarlo",
+                label: trans("publicaciones.comp.test.q3b"),
                 value: "b",
             },
             {
-                label: "c) me paraliza y evito situaciones donde pueda fracasar",
+                label: trans("publicaciones.comp.test.q3c"),
                 value: "c",
             },
             {
-                label: "d) evito aprender cosas nuevas por temor al ridiculo o al fracaso",
+                label: trans("publicaciones.comp.test.q3d"),
                 value: "d",
             },
         ],
     },
     {
-        title: "como te hablas a ti mismo cuando te equivocas?",
+        title: trans("publicaciones.comp.test.q4"),
         key: "question_4",
         answers: [
             {
-                label: "a) esta bien, así aprendo",
+                label: trans("publicaciones.comp.test.q4a"),
                 value: "a",
             },
             {
-                label: "b) deberia haberlo hecho mejor, pero puedo intentarlo otra vez",
+                label: trans("publicaciones.comp.test.q4b"),
                 value: "b",
             },
             {
-                label: "c) soy un desastre, nunca lo lograre",
+                label: trans("publicaciones.comp.test.q4c"),
                 value: "c",
             },
             {
-                label: "d) siempre fallo, no soy capaz de cambiar",
+                label: trans("publicaciones.comp.test.q4d"),
                 value: "d",
             },
         ],
     },
     {
-        title: "cuando te comparas con otros que saben mas que tu...",
+        title: trans("publicaciones.comp.test.q5"),
         key: "question_5",
         answers: [
             {
-                label: "a) me inspiro y aprendo de ellos",
+                label: trans("publicaciones.comp.test.q5a"),
                 value: "a",
             },
             {
-                label: "b) me siento inseguro, pero trato de mejorar",
+                label: trans("publicaciones.comp.test.q5b"),
                 value: "b",
             },
             {
-                label: "c) me desanimo y pienso que nunca sere como ellos",
+                label: trans("publicaciones.comp.test.q5c"),
                 value: "c",
             },
             {
-                label: "d) siento envidia y evito el tema",
+                label: trans("publicaciones.comp.test.q5d"),
                 value: "d",
             },
         ],
@@ -287,7 +288,7 @@ const showResultsIfCorrect = () => {
     if (correct) {
         showResults.value = true;
     } else {
-        error("por favor responda todas las preguntas para continuar");
+        error(trans("publicaciones.comp.test.err_incomplete"));
     }
 };
 </script>

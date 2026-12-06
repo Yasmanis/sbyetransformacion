@@ -15,7 +15,7 @@
                 <my-wishes-component
                     color="white"
                     only-btn
-                    tooltips="mis deseos"
+                    :tooltips="$t('tienda.comp.wishes')"
                 />
             </div>
 
@@ -58,7 +58,7 @@
         <template v-if="!Screen.xs">
             <q-item-section avatar>
                 <select-field
-                    label="categoria"
+                    :label="$t('tienda.comp.category')"
                     name="category"
                     :model-value="category"
                     :options="allCategories"
@@ -67,7 +67,7 @@
             </q-item-section>
             <q-item-section avatar>
                 <select-field
-                    label="subcategoria"
+                    :label="$t('tienda.comp.subcategory')"
                     name="subcategory"
                     :model-value="subcategory"
                     :options="
@@ -91,7 +91,7 @@
             </q-item-section>
             <q-item-section avatar>
                 <text-field
-                    label="buscar por producto"
+                    :label="$t('tienda.comp.search_product')"
                     name="search"
                     @update="(name, val) => (query = val)"
                 >
@@ -118,7 +118,7 @@
                 <q-item>
                     <q-item-section>
                         <select-field
-                            label="categoria"
+                            :label="$t('tienda.comp.category')"
                             name="category"
                             :filterable="false"
                             :model-value="category"
@@ -130,7 +130,7 @@
                 <q-item>
                     <q-item-section>
                         <select-field
-                            label="subcategoria"
+                            :label="$t('tienda.comp.subcategory')"
                             name="subcategory"
                             :filterable="false"
                             :model-value="subcategory"
@@ -157,7 +157,7 @@
                 <q-item>
                     <q-item-section>
                         <text-field
-                            label="buscar por producto"
+                            :label="$t('tienda.comp.search_product')"
                             name="search"
                             @update="(name, val) => (query = val)"
                         >
@@ -368,7 +368,7 @@
                 </template>
             </template>
             <q-item-label class="text-center text-h5 q-mt-xl" v-else>
-                no existen productos
+                {{ $t("tienda.comp.no_products") }}
             </q-item-label>
         </div>
         <div

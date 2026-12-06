@@ -4,7 +4,7 @@
             filteredBy && filteredBy.length > 0 ? 'animated pulse infinite' : ''
         "
         :color="color"
-        tooltips="filtrar"
+        :tooltips="$t('tienda.comp.filter')"
         icon="filter_alt"
         @click="showDialog = true"
     >
@@ -26,7 +26,7 @@
         <q-card style="width: 320px">
             <dialog-header-component
                 icon="filter_alt"
-                title="filtrar"
+                :title="$t('tienda.comp.filter')"
                 closable
                 @close="showDialog = false"
             />
@@ -111,12 +111,17 @@
             <q-card-actions align="right">
                 <q-btn
                     flat
-                    label="limpiar"
+                    :label="$t('tienda.comp.clear')"
                     color="brown"
                     @click="clear"
                     v-if="currentFilters.length > 0"
                 />
-                <q-btn flat label="cerrar" color="red" v-close-popup />
+                <q-btn
+                    flat
+                    :label="$t('tienda.comp.close')"
+                    color="red"
+                    v-close-popup
+                />
             </q-card-actions>
         </q-card>
     </q-dialog>

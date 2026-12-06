@@ -36,7 +36,7 @@
                             <div class="text-right q-pa-xs q-gutter-xs">
                                 <q-btn-component
                                     icon="mdi-basket-plus-outline"
-                                    tooltips="volver a comprar"
+                                    :tooltips="$t('tienda.comp.buy_again')"
                                     @click="emits('sales-again')"
                                 />
                             </div>
@@ -55,10 +55,9 @@
             <q-img :src="`${$page.props.public_path}images/logo/2.png`" />
         </q-card-section>
         <q-card-section class="q-pa-md">
-            <q-item-label lines="3" class="text-center text-bold"
-                >el nivel intermedio dentro de la metodologia
-                sbyetransformacion</q-item-label
-            >
+            <q-item-label lines="3" class="text-center text-bold">{{
+                $t("tienda.comp.intermediate_level")
+            }}</q-item-label>
         </q-card-section>
         <q-card-section class="q-pa-none">
             <full-sale-information />

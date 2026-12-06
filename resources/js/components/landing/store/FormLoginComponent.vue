@@ -1,26 +1,29 @@
 <template>
     <p class="text-center text-white">
-        YA SOY CLIENTE EN SBYETRANSFORMACION APP
+        {{ $t("tienda.comp.already_client") }}
     </p>
     <q-form ref="formLogin" greedy class="q-gutter-md">
         <q-card flat>
             <q-card-section class="q-gutter-sm">
                 <text-field
-                    label="email"
+                    :label="$t('tienda.comp.form.email_lower')"
                     name="email"
                     :model-value="form.email"
                     type="email"
                     :error="errors.email !== undefined"
                     :error-message="errors.email"
                     :rules="[
-                        (val) => !!val || 'el correo es requerido',
-                        (val, rules) => rules.email(val) || 'correo no valido',
+                        (val) =>
+                            !!val || $t('tienda.comp.form.email_required'),
+                        (val, rules) =>
+                            rules.email(val) ||
+                            $t('tienda.comp.form.invalid_email'),
                     ]"
                     @keydown.enter.prevent="authenticate"
                     @update="onUpdate"
                 />
                 <text-field
-                    label="contraseña"
+                    :label="$t('tienda.comp.form.password')"
                     name="password"
                     type="password"
                     :model-value="form.password"
@@ -29,7 +32,7 @@
                     :rules="[
                         (val) =>
                             (val && val.length > 0) ||
-                            'la contraseña es requerido',
+                            $t('tienda.comp.form.password_required'),
                     ]"
                     @keydown.enter.prevent="authenticate"
                     @update="onUpdate"
@@ -38,7 +41,7 @@
                 <checkbox-field
                     name="rememberme"
                     :model-value="form.rememberme"
-                    label="recordar contraseña"
+                    :label="$t('tienda.comp.form.remember_password')"
                     class="q-pl-none q-ml-none q-mt-md"
                     @update="onUpdate"
                     v-if="!lostPassword"
@@ -47,9 +50,10 @@
             <q-card-section class="text-center">
                 <q-btn
                     :label="
-                        lostPassword ? 'CAMBIO DE CONTRASEÑA' : 'INICIAR SESION'
+                        lostPassword
+                            ? $t('tienda.comp.form.password_change')
+                            : $t('tienda.comp.form.login')
                     "
-                    label="INICIAR SESION"
                     color="black"
                     @click="authenticate"
                 />
@@ -60,8 +64,8 @@
                     @click="lostPassword = !lostPassword"
                     >{{
                         lostPassword
-                            ? "volver al login"
-                            : "he olvidado mi contraseña"
+                            ? $t("tienda.comp.form.back_to_login")
+                            : $t("tienda.comp.form.forgot_password")
                     }}</q-item-label
                 >
             </q-card-section>

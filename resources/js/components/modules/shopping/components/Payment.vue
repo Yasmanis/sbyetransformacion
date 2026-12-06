@@ -9,7 +9,7 @@
                     <q-list dense
                         ><q-item class="bg-primary text-white">
                             <q-item-section>
-                                1. SELECCIONA EL METODO DE PAGO
+                                {{ $t("tienda.comp.select_payment_method") }}
                             </q-item-section>
                         </q-item>
                         <q-item
@@ -46,7 +46,7 @@
                                     {{ method.name }}
                                 </q-item-label>
                                 <q-item-label v-if="method.id !== 0">
-                                    tarjeta de credito que termina en ••••
+                                    {{ $t("tienda.comp.card_ending") }}
                                     {{ method.number.split(" ")[3] }}
                                 </q-item-label>
                                 <q-item-label
@@ -57,13 +57,13 @@
                                         name="mdi-alert-outline"
                                         size="md"
                                     />
-                                    tu medio de pago ha expirado
+                                    {{ $t("tienda.comp.payment_expired") }}
                                 </q-item-label>
                             </q-item-section>
                         </q-item>
 
                         <current-billing-information
-                            text="2. DIRECCION DE FACTURACION"
+                            :text="$t('tienda.comp.billing_address_step')"
                             bgClass="bg-primary q-mt-md"
                             textClass="text-white"
                             :current="currentBillingInformation"
@@ -83,7 +83,9 @@
                 <q-card-section class="q-pa-none">
                     <q-list dense>
                         <q-item class="bg-primary text-white">
-                            <q-item-section> subtotal: </q-item-section>
+                            <q-item-section>
+                                {{ $t("tienda.comp.subtotal") }}
+                            </q-item-section>
                             <q-item-section avatar>
                                 {{ subtotalAmount }} €
                             </q-item-section>
@@ -91,10 +93,9 @@
                         <q-item>
                             <q-item-section>
                                 <q-item-label caption
-                                    ><i
-                                        >estas realizando una compra 100%
-                                        segura</i
-                                    ></q-item-label
+                                    ><i>{{
+                                        $t("tienda.comp.secure_purchase")
+                                    }}</i></q-item-label
                                 >
                             </q-item-section>
                         </q-item>

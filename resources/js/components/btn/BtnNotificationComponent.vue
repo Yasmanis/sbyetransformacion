@@ -18,6 +18,7 @@
 <script setup>
 import QBtnComponent from "../base/QBtnComponent.vue";
 import { Dark } from "quasar";
+import { trans } from "laravel-vue-i18n";
 defineOptions({
     name: "BtnNotificationComponent",
 });
@@ -25,7 +26,7 @@ defineOptions({
 const props = defineProps({
     tooltips: {
         type: String,
-        default: "gestion de avisos",
+        default: trans("componentes.notifications"),
     },
     size: {
         type: String,

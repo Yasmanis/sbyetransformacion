@@ -12,7 +12,11 @@
                 no-caps
                 color="primary"
                 size="sm"
-                :label="isExpanded ? textLess : textMore"
+                :label="
+                    isExpanded
+                        ? textLess || $t('componentes.see_less')
+                        : textMore || $t('componentes.see_more')
+                "
                 @click="isExpanded = !isExpanded"
             />
         </div>
@@ -26,11 +30,9 @@ const props = defineProps({
     text: String,
     textMore: {
         type: String,
-        default: "ver mas",
     },
     textLess: {
         type: String,
-        default: "ver menos",
     },
 });
 

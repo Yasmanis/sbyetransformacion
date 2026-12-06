@@ -1,6 +1,6 @@
 <template>
     <q-btn-component
-        label="toda la informacion"
+        :label="$t('tienda.comp.all_info')"
         class="full-width"
         :flat="false"
         :round="false"
@@ -14,14 +14,14 @@
         @click="showInformation"
         v-else
     >
-        ver toda la informacion
+        {{ $t("tienda.comp.see_all_info") }}
     </q-item-label>
 
     <q-dialog v-model="showDialog" @hide="onHide">
         <q-card style="width: 1000px; max-width: 90vw">
             <dialog-header-component
                 icon="mdi-information-outline"
-                title="INFORMACION DEL PRODUCTO"
+                :title="$t('tienda.comp.product_info')"
                 closable
                 @close="showDialog = false"
             />
@@ -71,7 +71,7 @@
                             </q-item>
                             <q-item style="padding: 0">
                                 <q-item-section avatar class="text-bold">
-                                    precio:
+                                    {{ $t("tienda.comp.price") }}
                                 </q-item-section>
                                 <q-item-section
                                     avatar
@@ -98,7 +98,7 @@
                                 <q-item-section></q-item-section>
                                 <q-item-section avatar v-if="!currentOffer">
                                     <q-btn
-                                        label="comprar"
+                                        :label="$t('tienda.comp.buy')"
                                         :color="
                                             Dark.isActive ? 'primary' : 'black'
                                         "
@@ -122,7 +122,9 @@
                                     avatar
                                     style="width: 50px !important"
                                 >
-                                    <span class="rotate-270">oferta</span>
+                                    <span class="rotate-270">{{
+                                        $t("tienda.comp.offer")
+                                    }}</span>
                                 </q-item-section>
                                 <q-item-section>
                                     <offers-component
@@ -146,7 +148,7 @@
                                     <span
                                         class="rotate-270"
                                         style="margin-left: -15px"
-                                        >descuento</span
+                                        >{{ $t("tienda.comp.discount") }}</span
                                     >
                                 </q-item-section>
                                 <q-item-section>
@@ -166,9 +168,9 @@
                             style="min-width: 160px"
                         ></q-item-section>
                         <q-item-section>
-                            <q-item-label class="text-bold"
-                                >opinion de usuarios</q-item-label
-                            >
+                            <q-item-label class="text-bold">{{
+                                $t("tienda.comp.user_reviews")
+                            }}</q-item-label>
                         </q-item-section>
                     </q-item>
                     <q-item style="padding-top: 0px">
@@ -180,16 +182,22 @@
                                         avatar
                                         class="q-pr-md bg-grey-2 q-pa-sm"
                                     >
-                                        <q-item-label class="q-mt-sm"
-                                            >nombre</q-item-label
-                                        >
-                                        <q-item-label>pais</q-item-label>
+                                        <q-item-label class="q-mt-sm">{{
+                                            $t("tienda.comp.review.name")
+                                        }}</q-item-label>
+                                        <q-item-label>{{
+                                            $t("tienda.comp.review.country")
+                                        }}</q-item-label>
                                         <q-item-label
                                             ><q-icon
                                                 name="check"
                                                 color="primary"
                                                 size="sm"
-                                            />comprador verificado</q-item-label
+                                            />{{
+                                                $t(
+                                                    "tienda.comp.review.verified",
+                                                )
+                                            }}</q-item-label
                                         >
                                     </q-item-section>
                                     <q-item-section class="q-pa-sm">
@@ -201,34 +209,52 @@
                                                 icon-selected="star"
                                                 style="margin-top: -3px"
                                             />
-                                            <b class="q-ml-sm -q-mt-xs"
-                                                >titulo opinion</b
-                                            >
+                                            <b class="q-ml-sm -q-mt-xs">{{
+                                                $t("tienda.comp.review.title")
+                                            }}</b>
                                         </q-item-label>
                                         <q-item-label>
-                                            opinion primera linea
+                                            {{
+                                                $t("tienda.comp.review.line1")
+                                            }}
                                         </q-item-label>
                                         <q-item-label>
-                                            opinion segunda línea
+                                            {{
+                                                $t("tienda.comp.review.line2")
+                                            }}
                                         </q-item-label>
                                         <q-item-label>
-                                            opinion tercera linea
+                                            {{
+                                                $t("tienda.comp.review.line3")
+                                            }}
                                         </q-item-label>
                                         <q-item-label style="margin-top: -5px">
                                             <q-item dense style="padding: 0">
                                                 <q-item-section avatar>
-                                                    te parece util esta opinion?
+                                                    {{
+                                                        $t(
+                                                            "tienda.comp.review.helpful",
+                                                        )
+                                                    }}
                                                 </q-item-section>
                                                 <q-item-section avatar>
                                                     <q-btn
-                                                        label="si"
+                                                        :label="
+                                                            $t(
+                                                                'tienda.comp.review.yes',
+                                                            )
+                                                        "
                                                         color="black"
                                                         no-caps
                                                     />
                                                 </q-item-section>
                                                 <q-item-section avatar>
                                                     <q-btn
-                                                        label="no"
+                                                        :label="
+                                                            $t(
+                                                                'tienda.comp.review.no',
+                                                            )
+                                                        "
                                                         color="black"
                                                         no-caps
                                                     />

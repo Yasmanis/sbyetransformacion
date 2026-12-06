@@ -5,8 +5,10 @@
         v-if="showTitle"
     >
         <span v-html="text"></span>
-        <q-tooltip-component :title="`click para ver ${title}`" v-if="showTip"
-    /></span>
+        <q-tooltip-component
+            :title="`${$t('componentes.legal_tip')} ${title}`"
+            v-if="showTip"
+        /></span>
     <q-dialog v-model="showDialog" persistent @hide="emits('hide')">
         <q-card style="width: 900px; max-width: 1000vw">
             <dialog-header-component
@@ -32,6 +34,7 @@ import DialogHeaderComponent from "../base/DialogHeaderComponent.vue";
 import BtnCancelComponent from "../btn/BtnCancelComponent.vue";
 import QTooltipComponent from "../base/QTooltipComponent.vue";
 import axios from "axios";
+import { trans } from "laravel-vue-i18n";
 
 defineOptions({
     name: "LegalContracting",
@@ -40,11 +43,11 @@ defineOptions({
 const props = defineProps({
     title: {
         type: String,
-        default: "terminos legales de contratacion",
+        default: trans("componentes.legal_title"),
     },
     text: {
         type: String,
-        default: "terminos legales",
+        default: trans("componentes.legal_text"),
     },
     keyName: {
         type: String,

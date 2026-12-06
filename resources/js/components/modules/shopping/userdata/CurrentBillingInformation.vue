@@ -42,7 +42,7 @@
         </q-item>
         <q-item>
             <q-item-section>
-                <q-item-label> pueblo – ciudad </q-item-label>
+                <q-item-label> {{ $t("tienda.comp.address_placeholder_city") }} </q-item-label>
             </q-item-section>
         </q-item>
         <q-item>
@@ -81,6 +81,7 @@
 import { ref, computed } from "vue";
 import { usePage } from "@inertiajs/vue3";
 import ListBillingInformation from "./ListBillingInformation.vue";
+import { trans } from "laravel-vue-i18n";
 
 defineOptions({
     name: "CurrentBillingInformation",
@@ -91,7 +92,7 @@ const props = defineProps({
     predetermined: Boolean,
     text: {
         type: String,
-        default: "DATOS FACTURACION",
+        default: trans("tienda.comp.billing_data"),
     },
     bgClass: {
         type: String,

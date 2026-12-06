@@ -6,28 +6,19 @@
         >
             <q-card-section>
                 <p class="text-white" style="font-size: 18px">
-                    <b>quieres compartir tu experiencia?</b>
+                    <b>{{ $t("publicaciones.comp.testimony.question") }}</b>
                 </p>
                 <p class="text-white">
-                    si has leido la obra, has participado en alguna de mis
-                    actividades o has realizado un proceso conmigo, compartir tu
-                    experiencia es tambien una manera de devolver algo de lo
-                    recibido y de ayudar a otras personas a acercarse a este
-                    trabajo desde la experiencia de quienes ya lo han vivido
+                    {{ $t("publicaciones.comp.testimony.intro1") }}
                 </p>
                 <p class="text-white">
-                    puedes hacerlo por escrito o en video, con tu nombre o de
-                    forma anonima si prefieres hacerlo por escrito, observa
-                    simplemente por que. si es una eleccion, perfecto. y si
-                    descubres que hay algo que te frena... quiza tengas delante
-                    una pequeña oportunidad para experimentar de otra manera 😉
+                    {{ $t("publicaciones.comp.testimony.intro2") }}
                 </p>
                 <p class="text-white">
-                    no necesitas hacer desaparecer el miedo para atreverte a
-                    hacer algo diferente
+                    {{ $t("publicaciones.comp.testimony.intro3") }}
                 </p>
                 <p class="text-white">
-                    gracias por compartir una parte de tu camino
+                    {{ $t("publicaciones.comp.testimony.intro4") }}
                 </p>
                 <q-form
                     ref="formRef"
@@ -42,7 +33,11 @@
                             <q-input
                                 v-model="form.name_to_show"
                                 name="name_to_show"
-                                placeholder="nombre que quieres que salga en el testimonio"
+                                :placeholder="
+                                    $t(
+                                        'publicaciones.comp.testimony.name_placeholder',
+                                    )
+                                "
                                 required
                                 dense
                                 rounded
@@ -61,7 +56,11 @@
                                 unchecked-icon="mdi-circle-outline"
                                 class="checkbox-white"
                                 dense
-                                label="marca esta casilla si quieres hacer un testimonio anonimo, aunque es preferible que utilices un pseudonimo o solo tu nombre o diminutivo"
+                                :label="
+                                    $t(
+                                        'publicaciones.comp.testimony.anonymous_label',
+                                    )
+                                "
                             />
                         </div>
                         <div
@@ -75,11 +74,19 @@
                             <q-input
                                 v-model="form.title"
                                 name="title"
-                                placeholder="titulo del testimonio"
+                                :placeholder="
+                                    $t(
+                                        'publicaciones.comp.testimony.title_placeholder',
+                                    )
+                                "
                                 dense
                                 rounded
                                 outlined
-                                :rules="[(val) => !!val || 'requerido']"
+                                :rules="[
+                                    (val) =>
+                                        !!val ||
+                                        $t('publicaciones.comp.required'),
+                                ]"
                                 bg-color="white"
                                 hide-bottom-space
                             />
@@ -87,10 +94,9 @@
                         <div
                             class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 q-mt-md"
                         >
-                            <span class="text-white"
-                                >aqui tienes dos formas no excluyentes para
-                                subir tu testimonio</span
-                            >
+                            <span class="text-white">{{
+                                $t("publicaciones.comp.testimony.two_ways")
+                            }}</span>
                         </div>
                         <div
                             class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 q-mt-md text-white"
@@ -102,7 +108,11 @@
                                 unchecked-icon="mdi-circle-outline"
                                 dense
                                 class="checkbox-white"
-                                label="escribir el testimonio"
+                                :label="
+                                    $t(
+                                        'publicaciones.comp.testimony.write_label',
+                                    )
+                                "
                             />
                         </div>
                         <div
@@ -116,14 +126,22 @@
                             <q-input
                                 type="textarea"
                                 v-model="form.testimonyText"
-                                placeholder="testimonio"
+                                :placeholder="
+                                    $t(
+                                        'publicaciones.comp.testimony.text_placeholder',
+                                    )
+                                "
                                 name="testimonyText"
                                 required
                                 dense
                                 rounded
                                 outlined
                                 bg-color="white"
-                                :rules="[(val) => !!val || 'requerido']"
+                                :rules="[
+                                    (val) =>
+                                        !!val ||
+                                        $t('publicaciones.comp.required'),
+                                ]"
                                 hide-bottom-space
                             >
                             </q-input>
@@ -138,7 +156,11 @@
                                 checked-icon="mdi-circle"
                                 unchecked-icon="mdi-circle-outline"
                                 dense
-                                label="subir testimonio en forma de video"
+                                :label="
+                                    $t(
+                                        'publicaciones.comp.testimony.video_label',
+                                    )
+                                "
                                 @update:model-value="onChangeTestimonyType"
                             />
                             <br />
@@ -194,7 +216,11 @@
                                 checked-icon="mdi-circle"
                                 unchecked-icon="mdi-circle-outline"
                                 dense
-                                label="adjuntar imagen del testimonio de amazon"
+                                :label="
+                                    $t(
+                                        'publicaciones.comp.testimony.amazon_label',
+                                    )
+                                "
                                 @update:model-value="onChangeTestimonyType"
                             />
                             <br />
@@ -239,15 +265,20 @@
                         <div
                             class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 q-mt-md"
                         >
-                            <span class="text-white"
-                                >seleccione el tomo al cual va dirigido el
-                                testimonio</span
-                            >
+                            <span class="text-white">{{
+                                $t(
+                                    "publicaciones.comp.testimony.select_volume",
+                                )
+                            }}</span>
                             <div class="q-gutter-sm text-white">
                                 <q-radio
                                     v-model="form.book_volume"
                                     val="tomo_1"
-                                    label="tomo I"
+                                    :label="
+                                        $t(
+                                            'publicaciones.comp.testimony.volume_1',
+                                        )
+                                    "
                                     color="white"
                                     class="checkbox-white"
                                     checked-icon="mdi-circle"
@@ -257,7 +288,11 @@
                                 <q-radio
                                     v-model="form.book_volume"
                                     val="tomo_2"
-                                    label="tomo II"
+                                    :label="
+                                        $t(
+                                            'publicaciones.comp.testimony.volume_2',
+                                        )
+                                    "
                                     color="white"
                                     class="checkbox-white"
                                     checked-icon="mdi-circle"
@@ -267,7 +302,11 @@
                                 <q-radio
                                     v-model="form.book_volume"
                                     val="tomo_3"
-                                    label="tomo III"
+                                    :label="
+                                        $t(
+                                            'publicaciones.comp.testimony.volume_3',
+                                        )
+                                    "
                                     color="white"
                                     class="checkbox-white"
                                     checked-icon="mdi-circle"
@@ -280,10 +319,9 @@
                         <div
                             class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 q-mt-md"
                         >
-                            <span class="text-white"
-                                >necesitas aclararnos algo o hablar con nosotros
-                                para ayudarte?</span
-                            >
+                            <span class="text-white">{{
+                                $t("publicaciones.comp.testimony.need_help")
+                            }}</span>
                         </div>
                         <div
                             class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 q-mt-md text-white"
@@ -295,7 +333,11 @@
                                 checked-icon="mdi-circle"
                                 unchecked-icon="mdi-circle-outline"
                                 dense
-                                label="hablar con el administrador del sitio web"
+                                :label="
+                                    $t(
+                                        'publicaciones.comp.testimony.contact_admin',
+                                    )
+                                "
                             />
                         </div>
                         <div
@@ -309,31 +351,32 @@
                             <q-input
                                 type="textarea"
                                 v-model="form.msg_to_admin"
-                                placeholder="mensaje"
+                                :placeholder="
+                                    $t('publicaciones.comp.message')
+                                "
                                 name="msg_to_admin"
                                 required
                                 dense
                                 rounded
                                 outlined
                                 bg-color="white"
-                                :rules="[(val) => !!val || 'requerido']"
+                                :rules="[
+                                    (val) =>
+                                        !!val ||
+                                        $t('publicaciones.comp.required'),
+                                ]"
                                 hide-bottom-space
                             >
                             </q-input>
                         </div>
                     </div>
                     <p class="text-white q-mt-md">
-                        al enviar este testimonio aceptas que pueda ser
-                        publicado dentro de la escuela o utilizado por sbye
-                        transformacion con fines divulgativos o promocionales.
-                        si en algun momento eliminas tu cuenta, el contenido
-                        podra mantenerse desvinculado de tu identidad o asociado
-                        a un perfil anonimo
+                        {{ $t("publicaciones.comp.testimony.legal") }}
                     </p>
                     <q-btn
                         rounded
                         color="black"
-                        label="publicar"
+                        :label="$t('publicaciones.comp.testimony.publish')"
                         no-caps
                         icon="mdi-upload"
                         class="q-mt-md q-ml-xs"
@@ -342,7 +385,7 @@
                     <q-btn
                         rounded
                         color="black"
-                        label="cancelar"
+                        :label="$t('publicaciones.comp.testimony.cancel')"
                         no-caps
                         class="q-mt-md q-ml-xs"
                         icon="mdi-window-close"
@@ -353,7 +396,7 @@
 
             <q-btn
                 ref="btnShowForm"
-                label="sube tu testimonio"
+                :label="$t('publicaciones.comp.testimony.show_form')"
                 rounded
                 color="black"
                 no-caps
@@ -369,11 +412,8 @@
         width="500px"
         title=""
         iconHeader=""
-        question="estas
-    seguro de publicar</br>tu testimonio de forma anonima?"
-        :message="`las personas que todavia no conocen</br>sbye transformacion preferiran ver tu nombre</br>si no
-    quieres ser identificado simplemente usa tu nombre</br>o incluso un diminutivo o un pseudonimo
-    <img src='${$page.props.public_path}images/icon/smile-2.png' width='20px' style='position: absolute; margin-top: 2px' />`"
+        :question="$t('publicaciones.comp.testimony.confirm_question')"
+        :message="confirmMessage"
         @ok="submit"
         @hide="confirm = false"
     />
@@ -382,6 +422,7 @@
 <script setup>
 import { ref, computed, onMounted } from "vue";
 import { useForm, usePage } from "@inertiajs/vue3";
+import { trans } from "laravel-vue-i18n";
 import { errorValidation, error } from "../../helpers/notifications";
 import BtnDeleteComponent from "../btn/BtnDeleteComponent.vue";
 import ConfirmComponent from "../base/ConfirmComponent.vue";
@@ -424,18 +465,26 @@ const form = useForm({
 
 const options = ref([
     {
-        label: "Tomo I",
+        label: trans("publicaciones.comp.testimony.volume_1"),
         value: "tomo_1",
     },
     {
-        label: "Tomo II",
+        label: trans("publicaciones.comp.testimony.volume_2"),
         value: "tomo_2",
     },
     {
-        label: "Tomo III",
+        label: trans("publicaciones.comp.testimony.volume_3"),
         value: "tomo_3",
     },
 ]);
+
+const confirmMessage = computed(() => {
+    return `${trans(
+        "publicaciones.comp.testimony.confirm_message",
+    )} <img src='${
+        usePage().props.public_path
+    }images/icon/smile-2.png' width='20px' style='position: absolute; margin-top: 2px' />`;
+});
 
 onMounted(() => {
     const hash = window.location.hash;
@@ -456,7 +505,7 @@ const onCancel = () => {
 };
 
 const onRejected = () => {
-    error("archivo no admitido");
+    error(trans("publicaciones.comp.testimony.err_file"));
 };
 
 const checkAuth = () => {
@@ -472,7 +521,7 @@ const checkAuth = () => {
             badgeTextColor: "dark",
             classes: "bg-custom-blue",
             type: "info",
-            message: `para subir tu testimonio debes ser usuario registrado. inicia sesion en el <a href="/login">area privada</a> o registrate en <a href="/contactame">contactame</a>`,
+            message: trans("publicaciones.comp.testimony.notify_login"),
             html: true,
             actions: [
                 {
@@ -496,11 +545,11 @@ const onSubmit = () => {
                     form.testimonyText.trim() === "")
             ) {
                 error(
-                    "debe al menos especificar un tipo de testimonio; escrito o video",
+                    trans("publicaciones.comp.testimony.err_type"),
                 );
             } else if (!form.book_volume) {
                 error(
-                    "debe seleccionar el tomo al cual va dirigido el testimonio",
+                    trans("publicaciones.comp.testimony.err_volume"),
                 );
             } else if (form.anonimous) {
                 confirm.value = true;
@@ -509,7 +558,11 @@ const onSubmit = () => {
                 if (volumes && volumes.includes(form.book_volume)) {
                     submit();
                 } else {
-                    error("usted no tiene registrado el volumen seleccionado");
+                    error(
+                        trans(
+                            "publicaciones.comp.testimony.err_not_registered",
+                        ),
+                    );
                 }
             }
         } else {
@@ -524,9 +577,10 @@ const submit = () => {
             form.reset();
             confirm.value = false;
             $q.dialog({
-                title: "info",
-                message:
-                    "revisaremos que tu testimonio cumple con la etica general y tras ello se publicara",
+                title: trans("publicaciones.comp.testimony.info_title"),
+                message: trans(
+                    "publicaciones.comp.testimony.info_message",
+                ),
                 ok: {
                     flat: true,
                 },

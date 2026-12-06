@@ -10,6 +10,7 @@
 
 <script setup>
 import QBtnComponent from "../base/QBtnComponent.vue";
+import { trans } from "laravel-vue-i18n";
 defineOptions({
     name: "BtnShoppinCarComponent",
 });
@@ -17,7 +18,7 @@ defineOptions({
 const props = defineProps({
     tooltips: {
         type: String,
-        default: "seguir comprando",
+        default: trans("componentes.continue_shopping"),
     },
     flat: {
         type: Boolean,

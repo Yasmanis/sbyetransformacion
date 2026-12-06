@@ -12,7 +12,9 @@
             <q-item-label class="text-bold">
                 {{ product.name }}
             </q-item-label>
-            <q-item-label> precio: {{ product.final_price }} € </q-item-label>
+            <q-item-label>
+                {{ $t("tienda.comp.price") }} {{ product.final_price }} €
+            </q-item-label>
         </q-item-section>
     </q-item>
 </template>

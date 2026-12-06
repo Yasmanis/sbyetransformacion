@@ -1,6 +1,6 @@
 <template>
     <q-btn-component
-        label="Mis deseos"
+        :label="$t('tienda.comp.wishes')"
         :color="color"
         :flat="false"
         :round="false"
@@ -12,7 +12,7 @@
         <q-card>
             <dialog-header-component
                 icon="mdi-cards-heart-outline"
-                title="mis deseos"
+                :title="$t('tienda.comp.my_wishes')"
                 closable
                 @close="showDialog = false"
             />
@@ -28,18 +28,24 @@
                         </q-item-section>
                         <q-item-section>
                             <q-item-label class="text-bold">
-                                JUNT@S!
+                                {{ $t("tienda.comp.junts") }}
                             </q-item-label>
-                            <q-item-label>contado</q-item-label>
+                            <q-item-label>{{
+                                $t("tienda.comp.cash")
+                            }}</q-item-label>
                             <q-item-label
                                 ><ul class="q-ma-none q-pl-md text-body2">
-                                    <li>pago inicial 270 €</li>
-                                    <li>4 pagos mensuales de 130 €</li>
+                                    <li>{{ $t("tienda.comp.initial_payment") }}</li>
+                                    <li>
+                                        {{ $t("tienda.comp.monthly_payments") }}
+                                    </li>
                                 </ul></q-item-label
                             >
                         </q-item-section>
                         <q-item-section avatar top>
-                            <basket-sale-component label="comprar" />
+                            <basket-sale-component
+                                :label="$t('tienda.comp.buy')"
+                            />
                             <btn-heart-component class="q-mt-lg" />
                         </q-item-section>
                     </q-item>

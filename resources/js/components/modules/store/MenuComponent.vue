@@ -2,7 +2,7 @@
     <q-list :class="Screen.xs || Screen.sm ? null : 'bg-primary text-white'">
         <q-item clickable>
             <q-item-section>
-                <q-item-label> novedades </q-item-label>
+                <q-item-label> {{ $t("tienda.comp.news") }} </q-item-label>
             </q-item-section>
             <q-item-section avatar></q-item-section>
         </q-item>
@@ -11,7 +11,7 @@
             @click="filter.withOfferOrPromo = !filter.withOfferOrPromo"
         >
             <q-item-section>
-                <q-item-label> ofertas y promociones </q-item-label>
+                <q-item-label> {{ $t("tienda.comp.offers") }} </q-item-label>
             </q-item-section>
             <q-item-section avatar>
                 <q-icon name="check" v-if="filter.withOfferOrPromo" />
@@ -34,7 +34,9 @@
         </q-item>
         <q-item clickable @click="showLegalConditions = true">
             <q-item-section>
-                <q-item-label> terminos y condiciones legales </q-item-label>
+                <q-item-label>
+                    {{ $t("tienda.comp.legal_terms") }}
+                </q-item-label>
             </q-item-section>
         </q-item>
     </q-list>

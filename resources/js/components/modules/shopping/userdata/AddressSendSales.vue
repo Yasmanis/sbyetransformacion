@@ -1,14 +1,14 @@
 <template>
     <btn-edit-component
         @click="showDialog = true"
-        tooltips="editar datos de la compra"
+        :tooltips="$t('tienda.comp.edit_purchase_data')"
     />
 
     <q-dialog v-model="showDialog" persistent>
         <q-card>
             <dialog-header-component
                 icon="mdi-store-edit-outline"
-                title="direccion de envio"
+                :title="$t('tienda.comp.shipping_address')"
                 closable
                 @close="showDialog = false"
             />

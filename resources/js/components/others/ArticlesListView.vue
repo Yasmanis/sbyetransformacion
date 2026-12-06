@@ -31,7 +31,9 @@
                     </q-card-section>
                 </q-card-section>
             </template>
-            <p class="text-caption text-center" v-else>no existen articulos</p>
+            <p class="text-caption text-center" v-else>
+                {{ $t("componentes.no_articles") }}
+            </p>
         </q-card-section>
     </q-card>
 </template>

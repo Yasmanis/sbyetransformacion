@@ -37,7 +37,7 @@ import Pusher from "pusher-js";
 import Swal from "sweetalert2";
 import axios from "axios";
 
-import { i18nVue } from "laravel-vue-i18n";
+import { i18nVue, reset } from "laravel-vue-i18n";
 
 createInertiaApp({
     title: (title) => "SBYE-transformacion",
@@ -78,6 +78,11 @@ createInertiaApp({
                 iconSet: quasarIconSet,
                 lang: getQuasarLang(locale),
             });
+
+        // `createApp` puede crear la instancia compartida de i18n antes de
+        // instalar el plugin real, dejando cacheado el idioma fallback vacío.
+        // La descartamos para que el plugin cargue los mensajes de verdad.
+        reset();
 
         app.use(i18nVue, {
             lang: locale,

@@ -4,6 +4,7 @@
 
 <script setup>
 import QBtnComponent from "../base/QBtnComponent.vue";
+import { trans } from "laravel-vue-i18n";
 defineOptions({
     name: "BtnConfirmComponent",
 });
@@ -11,7 +12,7 @@ defineOptions({
 const props = defineProps({
     tooltips: {
         type: String,
-        default: "confirmar",
+        default: trans("componentes.confirm.action"),
     },
     icon: {
         type: String,

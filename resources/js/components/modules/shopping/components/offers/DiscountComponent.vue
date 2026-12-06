@@ -33,6 +33,7 @@
 
 <script setup>
 import { computed } from "vue";
+import { trans } from "laravel-vue-i18n";
 
 defineOptions({
     name: "DiscountComponent",
@@ -46,9 +47,9 @@ const props = defineProps({
 const period = computed(() => {
     const { start_at, end_at } = props.object;
     if (end_at) {
-        return `hasta ${end_at}`;
+        return `${trans("tienda.comp.until")} ${end_at}`;
     }
-    return `desde ${start_at}`;
+    return `${trans("tienda.comp.since")} ${start_at}`;
 });
 </script>
 

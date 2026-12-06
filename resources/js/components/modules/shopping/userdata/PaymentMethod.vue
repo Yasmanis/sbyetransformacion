@@ -1,5 +1,8 @@
 <template>
-    <btn-edit-component @click="showDialog = true" tooltips="editar" />
+    <btn-edit-component
+        @click="showDialog = true"
+        :tooltips="$t('tienda.comp.edit_payment_method')"
+    />
 
     <q-dialog
         v-model="showDialog"
@@ -10,7 +13,7 @@
         <q-card style="width: 900px; max-width: 100vw">
             <dialog-header-component
                 icon="mdi-credit-card-edit-outline"
-                title="editar metodo de pago"
+                :title="$t('tienda.comp.edit_payment_method')"
                 closable
                 @close="showDialog = false"
             />
@@ -21,7 +24,7 @@
                     >
                         <q-form ref="form" greedy>
                             <text-field
-                                label="nombre"
+                                :label="$t('tienda.comp.card_name')"
                                 name="name"
                                 :model-value="formData.name"
                                 :othersProps="{
@@ -30,10 +33,10 @@
                                 @update="(name, val) => (formData[name] = val)"
                             />
                             <text-field
-                                label="vencimiento"
+                                :label="$t('tienda.comp.card_expiry')"
                                 name="defeat"
                                 mask="##/####"
-                                hint="formato ##/####"
+                                :hint="$t('tienda.comp.card_expiry_hint')"
                                 :model-value="formData.defeat"
                                 :othersProps="{
                                     required: true,
@@ -42,7 +45,9 @@
                                 @update="(name, val) => (formData[name] = val)"
                             />
                             <checkbox-field
-                                label="metodo de pago predeterminado"
+                                :label="
+                                    $t('tienda.comp.default_payment_method')
+                                "
                                 name="predetermined"
                                 class="q-mt-sm"
                                 :model-value="formData.predetermined"
@@ -56,8 +61,7 @@
                                     <q-icon name="mdi-information-outline" />
                                 </q-item-section>
                                 <q-item-section class="text-justify">
-                                    podras ser redireccionado a la aplicación
-                                    del banco para verificar este metodo de pago
+                                    {{ $t("tienda.comp.bank_redirect") }}
                                 </q-item-section>
                             </q-item>
                         </q-form>

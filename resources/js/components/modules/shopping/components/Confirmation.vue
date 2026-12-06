@@ -10,7 +10,7 @@
                         <q-card-section class="q-pa-none">
                             <q-list dense
                                 ><current-billing-information
-                                    text="DIRECCION DE FACTURACION"
+                                    :text="$t('tienda.comp.billing_address')"
                                     bgClass="bg-primary"
                                     textClass="text-white"
                                     :current="billingInformation?.id ?? 0"
@@ -31,7 +31,7 @@
                             <q-list dense
                                 ><q-item class="bg-primary text-white q-mt-md">
                                     <q-item-section class="text-center">
-                                        METODO DE PAGO
+                                        {{ $t("tienda.comp.payment_method") }}
                                     </q-item-section>
                                 </q-item>
                                 <q-item style="padding: 0" class="q-my-xs">
@@ -54,8 +54,7 @@
                                             {{ method.name }}
                                         </q-item-label>
                                         <q-item-label v-if="method.id !== 0">
-                                            tarjeta de credito que termina en
-                                            ••••
+                                            {{ $t("tienda.comp.card_ending") }}
                                             {{ method.number.split(" ")[3] }}
                                         </q-item-label>
                                         <q-item-label
@@ -66,7 +65,11 @@
                                                 name="mdi-alert-outline"
                                                 size="md"
                                             />
-                                            tu medio de pago ha expirado
+                                            {{
+                                                $t(
+                                                    "tienda.comp.payment_expired",
+                                                )
+                                            }}
                                         </q-item-label>
                                     </q-item-section>
                                 </q-item>
@@ -84,7 +87,9 @@
                 <q-card-section class="q-pa-none">
                     <q-list dense>
                         <q-item class="bg-primary text-white">
-                            <q-item-section> subtotal: </q-item-section>
+                            <q-item-section>
+                                {{ $t("tienda.comp.subtotal") }}
+                            </q-item-section>
                             <q-item-section avatar>
                                 {{ subtotalAmount }} €
                             </q-item-section>
@@ -98,20 +103,19 @@
                                     (val) => emits('accepted', val)
                                 "
                             >
-                                acepto los
+                                {{ $t("tienda.comp.accept_terms_prefix") }}
                                 <legal-contracting
-                                    text="<span class='text-bold'>terminos legales</span>"
+                                    :text="$t('tienda.comp.legal_terms_html')"
                                 />
-                                de esta contratacion
+                                {{ $t("tienda.comp.accept_terms_suffix") }}
                             </q-checkbox>
                         </q-item>
                         <q-item>
                             <q-item-section>
                                 <q-item-label caption
-                                    ><i
-                                        >estas realizando una compra 100%
-                                        segura</i
-                                    ></q-item-label
+                                    ><i>{{
+                                        $t("tienda.comp.secure_purchase")
+                                    }}</i></q-item-label
                                 >
                             </q-item-section>
                         </q-item>
@@ -123,7 +127,7 @@
     <q-list dense :separator="products.length > 1">
         <q-item dense class="bg-primary text-white q-mt-md">
             <q-item-section class="text-center">
-                RESUMEN DE TU PEDIDO
+                {{ $t("tienda.comp.order_summary") }}
             </q-item-section>
         </q-item>
 
@@ -155,7 +159,7 @@
         <div class="col">
             <q-btn-component flat no-caps square color="primary">
                 <legal-contracting
-                    text="leer <span class='text-bold'>terminos legales</span> de esta contratacion"
+                    :text="$t('tienda.comp.read_legal_terms')"
                 />
             </q-btn-component>
         </div>

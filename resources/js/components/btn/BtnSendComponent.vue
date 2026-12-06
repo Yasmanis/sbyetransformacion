@@ -12,6 +12,7 @@
 <script setup>
 import QBtnComponent from "../base/QBtnComponent.vue";
 import { Dark } from "quasar";
+import { trans } from "laravel-vue-i18n";
 defineOptions({
     name: "BtnSendComponent",
 });
@@ -19,7 +20,7 @@ defineOptions({
 const props = defineProps({
     tooltips: {
         type: String,
-        default: "enviar",
+        default: trans("componentes.send"),
     },
     flat: {
         type: Boolean,

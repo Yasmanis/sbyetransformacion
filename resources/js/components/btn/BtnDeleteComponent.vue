@@ -10,6 +10,7 @@
 
 <script setup>
 import QBtnComponent from "../base/QBtnComponent.vue";
+import { trans } from "laravel-vue-i18n";
 defineOptions({
     name: "BtnDeleteComponent",
 });
@@ -17,7 +18,7 @@ defineOptions({
 const props = defineProps({
     tooltips: {
         type: String,
-        default: "eliminar",
+        default: trans("componentes.delete"),
     },
     flat: {
         type: Boolean,

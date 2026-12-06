@@ -1,17 +1,17 @@
 <template>
-    <p class="text-center">
-        ES LA PRIMERA VEZ <br />
-        QUE CONTRATO EN SBYETRANSFORMACION APP
-    </p>
-    <q-btn label="INICIAR REGISTRO" color="black" @click="showDialog = true" />
+    <p class="text-center" v-html="$t('tienda.comp.first_time')"></p>
+    <q-btn
+        :label="$t('tienda.comp.start_register')"
+        color="black"
+        @click="showDialog = true"
+    />
     <q-dialog v-model="showDialog" persistent @hide="onHide">
         <q-card style="width: 900px; max-width: 90vw">
             <q-toolbar>
                 <q-icon name="mdi-file-account-outline" size="sm" />
-                <q-toolbar-title style="padding-left: 5px"
-                    >acceso a sbyetransformacion para formalizar la
-                    compra</q-toolbar-title
-                >
+                <q-toolbar-title style="padding-left: 5px">{{
+                    $t("tienda.comp.access_formalize")
+                }}</q-toolbar-title>
                 <car-component only-btn />
             </q-toolbar>
             <q-separator />
@@ -22,7 +22,7 @@
                             class="col-xs-12 col-sm-6 col-md-3 col-lg-3 col-xl-3 q-px-sm"
                         >
                             <text-field
-                                label="nombre"
+                                :label="$t('tienda.comp.form.name')"
                                 name="name"
                                 :model-value="formData.name"
                                 :others-props="{
@@ -35,7 +35,7 @@
                             class="col-xs-12 col-sm-6 col-md-3 col-lg-3 col-xl-3 q-px-sm"
                         >
                             <text-field
-                                label="apellidos"
+                                :label="$t('tienda.comp.form.surnames')"
                                 name="surname"
                                 :model-value="formData.surname"
                                 :others-props="{
@@ -48,17 +48,17 @@
                             class="col-xs-12 col-sm-6 col-md-3 col-lg-3 col-xl-3 q-px-sm"
                         >
                             <select-field
-                                label="genero"
+                                :label="$t('tienda.comp.form.gender')"
                                 name="genre"
                                 :model-value="formData.genre"
                                 :filterable="false"
                                 :options="[
                                     {
-                                        label: 'masculino',
+                                        label: $t('tienda.comp.form.male'),
                                         value: 'M',
                                     },
                                     {
-                                        label: 'femenino',
+                                        label: $t('tienda.comp.form.female'),
                                         value: 'F',
                                     },
                                 ]"
@@ -72,7 +72,7 @@
                             class="col-xs-12 col-sm-6 col-md-3 col-lg-3 col-xl-3 q-px-sm"
                         >
                             <date-field
-                                label="fecha de nacimiento"
+                                :label="$t('tienda.comp.form.birthdate')"
                                 name="birthdate"
                                 v-model="formData.birthdate"
                                 end-now
@@ -87,7 +87,7 @@
                             class="col-xs-12 col-sm-6 col-md-3 col-lg-3 col-xl-3 q-px-sm"
                         >
                             <select-field
-                                label="pais"
+                                :label="$t('tienda.comp.form.country')"
                                 name="country_id"
                                 :model-value="formData.country_id"
                                 :others-props="{
@@ -101,7 +101,7 @@
                             class="col-xs-12 col-sm-6 col-md-3 col-lg-3 col-xl-3 q-px-sm"
                         >
                             <text-field
-                                label="localidad"
+                                :label="$t('tienda.comp.form.city')"
                                 name="city"
                                 :model-value="formData.city"
                                 @update="onUpdateField"
@@ -111,7 +111,7 @@
                             class="col-xs-12 col-sm-6 col-md-3 col-lg-3 col-xl-3 q-px-sm"
                         >
                             <text-field
-                                label="provincia"
+                                :label="$t('tienda.comp.form.province')"
                                 name="province"
                                 :model-value="formData.province"
                                 :others-props="{
@@ -124,7 +124,7 @@
                             class="col-xs-12 col-sm-6 col-md-3 col-lg-3 col-xl-3 q-px-sm"
                         >
                             <text-field
-                                label="codigo postal"
+                                :label="$t('tienda.comp.form.postal_code')"
                                 name="postal_code"
                                 :model-value="formData.postal_code"
                                 @update="onUpdateField"
@@ -136,7 +136,7 @@
                             class="col-xs-12 col-sm-3 col-md-3 col-lg-3 col-xl-3 q-px-sm"
                         >
                             <text-field
-                                label="tipo via"
+                                :label="$t('tienda.comp.form.road_type')"
                                 name="road"
                                 :model-value="formData.road"
                                 @update="onUpdateField"
@@ -146,7 +146,7 @@
                             class="col-xs-12 col-sm-9 col-md-9 col-lg-9 col-xl-9 q-px-sm"
                         >
                             <text-field
-                                label="nombre via, numero, portal, piso, puerta"
+                                :label="$t('tienda.comp.form.address_full')"
                                 name="address"
                                 :model-value="formData.address"
                                 @update="onUpdateField"
@@ -165,7 +165,7 @@
                                 <template #before>
                                     <select-field
                                         name="phone_code"
-                                        label="telefono"
+                                        :label="$t('tienda.comp.form.phone')"
                                         :model-value="formData.phone_code"
                                         :disable="!formData.country_id"
                                         :options="phoneCodes"
@@ -181,7 +181,7 @@
                             class="col-xs-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 q-px-sm"
                         >
                             <text-field
-                                label="email"
+                                :label="$t('tienda.comp.form.email_lower')"
                                 name="email"
                                 :model-value="formData.email"
                                 :others-props="{
@@ -217,16 +217,20 @@
                                 class="text-left"
                                 v-model="formData.conditions"
                             >
-                                he leido y acepto las
+                                {{ $t("tienda.comp.legal_read_accept") }}
                                 <legal-contracting
-                                    title="condiciones generales"
-                                    text="<b>condiciones generales</b>"
+                                    :title="$t('tienda.comp.terms_general')"
+                                    :text="`<b>${$t(
+                                        'tienda.comp.terms_general',
+                                    )}</b>`"
                                     key-name="legal"
                                 />
-                                y la
+                                {{ $t("tienda.comp.legal_and") }}
                                 <legal-contracting
-                                    title="politica de privacidad"
-                                    text="<b>politica de privacidad</b>"
+                                    :title="$t('tienda.comp.privacy_policy')"
+                                    :text="`<b>${$t(
+                                        'tienda.comp.privacy_policy',
+                                    )}</b>`"
                                     key-name="private"
                                 />
                             </q-checkbox>
@@ -236,7 +240,7 @@
             </q-card-section>
             <q-card-actions align="right" class="q-mb-sm">
                 <btn-confirm-component
-                    tooltips="registrarme"
+                    :tooltips="$t('tienda.comp.register_me')"
                     @click="register"
                 />
                 <btn-cancel-component @click="showDialog = false" />
@@ -259,6 +263,7 @@ import LegalContracting from "../../others/LegalContracting.vue";
 import { useQuasar } from "quasar";
 import { useForm, usePage } from "@inertiajs/vue3";
 import { errorValidation, error } from "../../../helpers/notifications";
+import { trans } from "laravel-vue-i18n";
 
 defineOptions({
     name: "FormRegisterComponent",
@@ -342,7 +347,7 @@ const register = () => {
     formRef.value.validate().then((success) => {
         if (success) {
             if (!formData.conditions) {
-                error("debe aceptar los terminos legales");
+                error(trans("tienda.comp.err_accept_legal"));
             } else {
                 submit();
             }

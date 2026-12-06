@@ -1,6 +1,6 @@
 <template>
     <q-btn-component
-        tooltips="guardar"
+        :tooltips="$t('componentes.save')"
         icon="mdi-content-save-outline"
         :size="size"
         @click="onClick"

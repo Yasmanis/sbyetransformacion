@@ -6,13 +6,13 @@
                     <q-item-section />
                     <q-item-section avatar>
                         <btn-shoppin-car-component
-                            tooltips="agregar a la cesta"
+                            :tooltips="$t('tienda.comp.add_to_basket')"
                             icon="mdi-cart-plus"
                             @click="addProductToStorage(product)"
                             v-if="!hasProductInStorage(product)"
                         />
                         <btn-shoppin-car-component
-                            tooltips="quitar de la cesta"
+                            :tooltips="$t('tienda.comp.remove_from_basket')"
                             icon="mdi-cart-minus"
                             @click="removeProductFromStorage(product)"
                             v-else
@@ -62,7 +62,7 @@
                                     readonly
                                 />
                                 <q-btn-component
-                                    label="novedad"
+                                    :label="$t('tienda.comp.new')"
                                     class="full-width"
                                     :round="false"
                                 />

@@ -8,6 +8,7 @@
 
 <script setup>
 import QBtnComponent from "../base/QBtnComponent.vue";
+import { trans } from "laravel-vue-i18n";
 defineOptions({
     name: "BtnReturnSaleComponent",
 });
@@ -15,7 +16,7 @@ defineOptions({
 const props = defineProps({
     tooltips: {
         type: String,
-        default: "gestionar devolucion",
+        default: trans("componentes.manage_return"),
     },
 });
 

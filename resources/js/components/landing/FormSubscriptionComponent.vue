@@ -15,16 +15,19 @@
                             <q-input
                                 v-model="form.email"
                                 name="email"
-                                placeholder="email"
+                                :placeholder="$t('publicaciones.comp.email')"
                                 required
                                 dense
                                 rounded
                                 outlined
                                 bg-color="white"
                                 :rules="[
-                                    (val) => !!val || 'requerido',
+                                    (val) =>
+                                        !!val ||
+                                        $t('publicaciones.comp.required'),
                                     (val, rules) =>
-                                        !!rules.email(val) || 'email no valido',
+                                        !!rules.email(val) ||
+                                        $t('publicaciones.comp.invalid_email'),
                                 ]"
                                 hide-bottom-space
                             />
@@ -40,14 +43,18 @@
                             <q-input
                                 v-model="form.name"
                                 name="name"
-                                placeholder="nombre"
+                                :placeholder="$t('publicaciones.comp.name')"
                                 required
                                 dense
                                 rounded
                                 outlined
                                 bg-color="white"
                                 :class="!screen.xs ? 'q-mr-xs' : ''"
-                                :rules="[(val) => !!val || 'requerido']"
+                                :rules="[
+                                    (val) =>
+                                        !!val ||
+                                        $t('publicaciones.comp.required'),
+                                ]"
                                 hide-bottom-space
                             />
                         </div>
@@ -62,14 +69,18 @@
                             <q-input
                                 v-model="form.surname"
                                 name="surname"
-                                placeholder="apellidos"
+                                :placeholder="$t('publicaciones.comp.surname')"
                                 required
                                 dense
                                 rounded
                                 outlined
                                 bg-color="white"
                                 :class="!screen.xs ? 'q-mr-xs' : ''"
-                                :rules="[(val) => !!val || 'requerido']"
+                                :rules="[
+                                    (val) =>
+                                        !!val ||
+                                        $t('publicaciones.comp.required'),
+                                ]"
                                 hide-bottom-space
                             />
                         </div>
@@ -84,19 +95,35 @@
                                 dense
                             >
                                 <small
-                                    >he leido y acepto las
+                                    >{{
+                                        $t(
+                                            "publicaciones.comp.subscription.legal_prefix",
+                                        )
+                                    }}
                                     <Link
                                         href="/legal"
                                         class="text-white"
                                         style="text-decoration: underline"
-                                        >condiciones generales</Link
+                                        >{{
+                                            $t(
+                                                "publicaciones.comp.subscription.legal_conditions",
+                                            )
+                                        }}</Link
                                     >
-                                    y la
+                                    {{
+                                        $t(
+                                            "publicaciones.comp.subscription.legal_and",
+                                        )
+                                    }}
                                     <Link
                                         href="/private"
                                         class="text-white"
                                         style="text-decoration: underline"
-                                        >politica de privacidad</Link
+                                        >{{
+                                            $t(
+                                                "publicaciones.comp.subscription.privacy_policy",
+                                            )
+                                        }}</Link
                                     ></small
                                 >
                             </q-checkbox>
@@ -105,8 +132,11 @@
                             class="col-xs-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 q-mt-md"
                         >
                             <small>
-                                puede cancelar su subscripcion cuando quiera
-                                mediante el enlace de nuestra newsletter
+                                {{
+                                    $t(
+                                        "publicaciones.comp.subscription.cancel_note",
+                                    )
+                                }}
                             </small>
                         </div>
                         <div
@@ -128,7 +158,7 @@
             </q-card-section>
             <q-card-actions class="q-px-none">
                 <q-btn
-                    label="me apunto!"
+                    :label="$t('publicaciones.comp.subscription.submit')"
                     rounded
                     color="black"
                     no-caps
@@ -146,6 +176,7 @@
 <script setup>
 import { ref, computed } from "vue";
 import { useForm, Link } from "@inertiajs/vue3";
+import { trans } from "laravel-vue-i18n";
 import { errorValidation, error, error500 } from "../../helpers/notifications";
 import { useQuasar, Notify } from "quasar";
 import SubscriptionTest from "./SubscriptionTest.vue";
@@ -181,10 +212,12 @@ const onSubmit = () => {
         if (success) {
             if (!form.privated) {
                 error(
-                    "debe aceptar las condiciones generales y la politica de privacidad",
+                    trans("publicaciones.comp.subscription.err_legal"),
                 );
             } else if (!recaptchaResponse.value) {
-                error("debe confirmar que usted no es un robot");
+                error(
+                    trans("publicaciones.comp.subscription.err_recaptcha"),
+                );
             } else {
                 submit();
             }
@@ -202,11 +235,14 @@ const submit = () => {
                 typeof d === "string" &&
                 d.indexOf("duplicate_parameter") !== -1
             ) {
-                error("ya existe una subscripcion asociada a este correo");
+                error(
+                    trans("publicaciones.comp.subscription.err_duplicate"),
+                );
             } else {
                 Notify.create({
-                    message:
-                        "su subscripcion ha sido agregada correctamente, por favor ayudenos resolviendo el siguiente test",
+                    message: trans(
+                        "publicaciones.comp.subscription.success",
+                    ),
                     position: "top-right",
                     timeout: 0,
                     textColor: "black",

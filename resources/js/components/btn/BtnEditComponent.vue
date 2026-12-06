@@ -13,6 +13,7 @@
 <script setup>
 import QBtnComponent from "../base/QBtnComponent.vue";
 import { Dark } from "quasar";
+import { trans } from "laravel-vue-i18n";
 defineOptions({
     name: "BtnEditComponent",
 });
@@ -20,7 +21,7 @@ defineOptions({
 const props = defineProps({
     tooltips: {
         type: String,
-        default: "editar",
+        default: trans("componentes.edit"),
     },
     color: String,
     disable: Boolean,

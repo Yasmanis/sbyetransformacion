@@ -1,6 +1,6 @@
 <template>
     <q-btn-component
-        :tooltips="cancel ? 'cancelar' : 'cerrar'"
+        :tooltips="cancel ? $t('componentes.cancel') : $t('componentes.close')"
         icon="mdi-cancel"
         :size="size"
         class="fa-rotate-90"

@@ -24,7 +24,11 @@
                     <q-btn
                         color="black"
                         no-caps
-                        :label="inCart ? 'en la cesta' : 'comprar'"
+                        :label="
+                            inCart
+                                ? $t('tienda.comp.in_cart')
+                                : $t('tienda.comp.buy')
+                        "
                         :icon="inCart ? 'check' : 'shopping_cart'"
                         :disable="
                             products.map((p) => p.id).includes(product.id)
@@ -43,6 +47,7 @@ import {
     products,
     updateProductsStorage,
 } from "../../../../../services/shopping";
+import { trans } from "laravel-vue-i18n";
 
 defineOptions({
     name: "OffersComponent",
@@ -56,9 +61,9 @@ const props = defineProps({
 const period = computed(() => {
     const { start_at, end_at } = props.object;
     if (end_at) {
-        return `hasta ${end_at}`;
+        return `${trans("tienda.comp.until")} ${end_at}`;
     }
-    return `desde ${start_at}`;
+    return `${trans("tienda.comp.since")} ${start_at}`;
 });
 
 const inCart = computed(() => {

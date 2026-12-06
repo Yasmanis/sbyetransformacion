@@ -1,6 +1,6 @@
 <template>
     <q-btn-component
-        label="alguna duda? preguntanos"
+        :label="$t('tienda.comp.any_doubt')"
         class="full-width"
         :round="false"
         no-caps
@@ -11,7 +11,9 @@
         <q-card>
             <dialog-header-component
                 icon="mdi-help"
-                :title="`duda sobre ${product?.name ?? 'el producto'}`"
+                :title="`${$t('tienda.comp.doubt_about')} ${
+                    product?.name ?? $t('tienda.comp.the_product')
+                }`"
                 closable
                 @close="showDialog = false"
             />
@@ -19,7 +21,7 @@
                 <q-form ref="formRef" class="q-gutter-sm" greedy>
                     <text-field
                         name="name"
-                        label="Nombre"
+                        :label="$t('tienda.comp.form.name')"
                         :model-value="formData.name"
                         :othersProps="{
                             required: true,
@@ -28,7 +30,7 @@
                     />
                     <text-field
                         name="surname"
-                        label="Apellidos"
+                        :label="$t('tienda.comp.form.surname')"
                         :model-value="formData.surname"
                         :othersProps="{
                             required: true,
@@ -37,20 +39,20 @@
                     />
                     <text-field
                         name="email"
-                        label="Correo"
+                        :label="$t('tienda.comp.form.email')"
                         :model-value="formData.email"
                         :othersProps="{
                             type: 'email',
                             required: true,
                             help: [
-                                'su duda sera respondida al correo que especifique',
+                                $t('tienda.comp.form.question_help'),
                             ],
                         }"
                         @update="(name, val) => (formData[name] = val)"
                     />
                     <text-field
                         name="question"
-                        label="Especifique su duda"
+                        :label="$t('tienda.comp.form.question')"
                         type="textarea"
                         :autogrow="true"
                         :model-value="formData.question"

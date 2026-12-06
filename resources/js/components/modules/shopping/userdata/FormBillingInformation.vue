@@ -1,10 +1,14 @@
 <template>
     <btn-edit-component
         @click="showDialog = true"
-        tooltips="editar"
+        :tooltips="$t('componentes.edit')"
         v-if="object"
     />
-    <btn-add-component @click="showDialog = true" tooltips="adicionar" v-else />
+    <btn-add-component
+        @click="showDialog = true"
+        :tooltips="$t('componentes.add')"
+        v-else
+    />
     <q-dialog
         v-model="showDialog"
         persistent
@@ -16,8 +20,8 @@
                 icon="mdi-card-account-details-outline"
                 :title="
                     object
-                        ? 'editar datos de facturacion'
-                        : 'añadir datos de facturacion'
+                        ? $t('tienda.comp.edit_billing_data')
+                        : $t('tienda.comp.add_billing_data')
                 "
                 closable
                 @close="showDialog = false"
@@ -31,7 +35,7 @@
                         >
                             <text-field
                                 name="name"
-                                label="nombre"
+                                :label="$t('tienda.comp.form.name')"
                                 :model-value="formData.name"
                                 :othersProps="{
                                     required: true,
@@ -45,7 +49,7 @@
                         >
                             <text-field
                                 name="surname"
-                                label="apellidos"
+                                :label="$t('tienda.comp.form.surnames')"
                                 :model-value="formData.surname"
                                 @update="(name, val) => (formData[name] = val)"
                             />
@@ -56,7 +60,7 @@
                         >
                             <text-field
                                 name="nif_cif"
-                                label="nif/cif"
+                                :label="$t('tienda.comp.form.nif')"
                                 :model-value="formData.nif_cif"
                                 @update="(name, val) => (formData[name] = val)"
                             />
@@ -69,7 +73,7 @@
                         >
                             <text-field
                                 name="road"
-                                label="tipo via"
+                                :label="$t('tienda.comp.form.road_type')"
                                 :model-value="formData.road"
                                 :othersProps="{
                                     required: true,
@@ -83,7 +87,7 @@
                         >
                             <text-field
                                 name="address"
-                                label="direccion"
+                                :label="$t('tienda.comp.form.address')"
                                 :model-value="formData.address"
                                 :othersProps="{
                                     required: true,
@@ -99,7 +103,7 @@
                         >
                             <select-field
                                 name="country_id"
-                                label="pais"
+                                :label="$t('tienda.comp.form.country')"
                                 :model-value="formData.country_id"
                                 :othersProps="{
                                     required: true,
@@ -114,7 +118,7 @@
                         >
                             <text-field
                                 name="province"
-                                label="provincia"
+                                :label="$t('tienda.comp.form.province')"
                                 :model-value="formData.province"
                                 :othersProps="{
                                     required: true,
@@ -128,7 +132,7 @@
                         >
                             <text-field
                                 name="postal_code"
-                                label="cp"
+                                :label="$t('tienda.comp.form.postal_code')"
                                 :model-value="formData.postal_code"
                                 :othersProps="{
                                     required: true,
@@ -140,7 +144,7 @@
                     <div class="row">
                         <div class="col">
                             <checkbox-field
-                                label="establecer como predeterminado"
+                                :label="$t('tienda.comp.form.set_default')"
                                 name="predetermined"
                                 class="q-mt-sm"
                                 :model-value="formData.predetermined"

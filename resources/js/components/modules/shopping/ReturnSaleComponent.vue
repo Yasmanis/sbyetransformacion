@@ -5,7 +5,7 @@
         <q-card style="width: 800px; max-width: 90vw">
             <dialog-header-component
                 icon="mdi-credit-card-sync-outline"
-                title="elige los productos a devolver"
+                :title="$t('tienda.comp.choose_return_products')"
                 closable
                 @close="showDialog = false"
             />
@@ -28,19 +28,33 @@
                             </q-item-section>
                             <q-item-section>
                                 <q-item-label class="text-bold">
-                                    JUNT@S!
+                                    {{ $t("tienda.comp.junts") }}
                                 </q-item-label>
-                                <q-item-label>contado</q-item-label>
+                                <q-item-label>{{
+                                    $t("tienda.comp.cash")
+                                }}</q-item-label>
                                 <q-item-label
                                     ><ul class="q-ma-none q-pl-md text-body2">
-                                        <li>pago inicial 270 €</li>
-                                        <li>4 pagos mensuales de 130 €</li>
+                                        <li>
+                                            {{
+                                                $t(
+                                                    "tienda.comp.initial_payment",
+                                                )
+                                            }}
+                                        </li>
+                                        <li>
+                                            {{
+                                                $t(
+                                                    "tienda.comp.monthly_payments",
+                                                )
+                                            }}
+                                        </li>
                                     </ul></q-item-label
                                 >
                             </q-item-section>
                             <q-item-section>
                                 <select-field
-                                    label="porque quieres devolverlo?"
+                                    :label="$t('tienda.comp.return_reason')"
                                     :disable="false"
                                     :othersProps="{
                                         required: true,
@@ -48,7 +62,7 @@
                                     }"
                                 />
                                 <text-field
-                                    label="explicanos que ha sucedido"
+                                    :label="$t('tienda.comp.return_explain')"
                                     autogrow
                                     :disable="false"
                                     :othersProps="{
@@ -63,7 +77,7 @@
             </q-card-section>
             <q-card-actions align="right">
                 <q-btn-component
-                    label="devolver"
+                    :label="$t('tienda.comp.return_action')"
                     padding="5px 10px"
                     :round="false"
                     :flat="false"

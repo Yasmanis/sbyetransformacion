@@ -21,7 +21,7 @@
             anchor="bottom middle"
             :offset="[5, 5]"
         >
-            mostrar cesta
+            {{ $t("tienda.comp.show_basket") }}
         </q-tooltip>
         <q-menu
             v-model="menu"
@@ -37,19 +37,21 @@
                     <q-item dense>
                         <q-item-section avatar>
                             <btn-left-right-component
-                                title="ocultar"
+                                :title="$t('tienda.comp.hide')"
                                 :leftDirection="false"
                                 @click="menu = !menu"
                             />
                         </q-item-section>
                         <q-item-section>
-                            <q-item-label> mi cesta </q-item-label>
+                            <q-item-label>
+                                {{ $t("tienda.comp.my_basket") }}
+                            </q-item-label>
                             <q-item-label
                                 lines="1"
                                 caption
                                 class="text-primary"
                             >
-                                seguir comprando
+                                {{ $t("tienda.comp.continue_shopping") }}
                             </q-item-label>
                         </q-item-section>
                     </q-item>
@@ -77,7 +79,9 @@
                                 <q-item-label class="text-bold" lines="1">
                                     {{ prod.name }}
                                 </q-item-label>
-                                <q-item-label>contado</q-item-label>
+                                <q-item-label>{{
+                                    $t("tienda.comp.cash")
+                                }}</q-item-label>
                                 <q-item-label class="text-bold">
                                     {{ prod.final_price }} €
                                 </q-item-label>
@@ -99,15 +103,15 @@
                     </q-list>
                     <div class="row" v-else>
                         <div class="col text-center q-pa-md">
-                            <span class="text-h6"
-                                >no tienes productos en la cesta</span
-                            >
+                            <span class="text-h6">{{
+                                $t("tienda.comp.empty_basket")
+                            }}</span>
                         </div>
                     </div>
                 </q-card-section>
                 <q-card-actions
                     ><q-btn-component
-                        label="formalizar"
+                        :label="$t('tienda.comp.formalize')"
                         class="full-width"
                         color="black"
                         :flat="false"
@@ -124,7 +128,7 @@
                     />
                     <basket-sale-component
                         :show="showPayment"
-                        label="pagar"
+                        :label="$t('tienda.comp.pay')"
                         class="full-width"
                         v-if="user && products.length > 0"
                     />

@@ -9,6 +9,7 @@
 
 <script setup>
 import QBtnComponent from "../base/QBtnComponent.vue";
+import { trans } from "laravel-vue-i18n";
 defineOptions({
     name: "BtnShareComponent",
 });
@@ -16,7 +17,7 @@ defineOptions({
 const props = defineProps({
     tooltips: {
         type: String,
-        default: "compartir",
+        default: trans("componentes.share"),
     },
 });
 

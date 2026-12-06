@@ -13,31 +13,24 @@
             />
             <q-card-section class="q-pt-none" style="margin-top: -10px">
                 <p class="text-center">
-                    cada mes explorare un aspecto clave de mi libro de forma
-                    simple y profunda, para que lo mas importante se quede
-                    contigo
+                    {{ $t("publicaciones.comp.private.intro1") }}
+                </p>
+                <p
+                    class="text-center"
+                    v-html="$t('publicaciones.comp.private.how')"
+                ></p>
+                <p class="text-center">
+                    {{ $t("publicaciones.comp.private.intro2") }}
                 </p>
                 <p class="text-center">
-                    📌 como lo hare?<br />
-                    ✨️ publicaciones en la seccion <i>posts</i> <br />
-                    📩 newsletter en email y <i>video-news</i>, disponible
-                    despues en <i>newsletter</i> <br />
-                    🎥 conferencia online, que luego podras ver en
-                    <i>conferencias</i>
-                </p>
-                <p class="text-center">
-                    cada recurso te dara una perspectiva unica para que integres
-                    el mensaje con facilidad
-                </p>
-                <p class="text-center">
-                    📲 activa las notificaciones push y no te pierdas nada
+                    {{ $t("publicaciones.comp.private.notifications") }}
                 </p>
             </q-card-section>
             <q-card-actions align="center" class="q-mb-sm">
                 <q-btn
                     no-caps
                     color="black"
-                    label="avisame!"
+                    :label="$t('publicaciones.comp.private.notify')"
                     padding="8px 25px"
                     @click="subscribe"
                 >

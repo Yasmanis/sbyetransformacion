@@ -13,7 +13,7 @@
                         <q-card-section class="text-center">
                             <p class="q-mb-none">
                                 {{ Math.round(course_percentage * 100) / 100 }}%
-                                COMPLETO
+                                {{ $t("componentes.complete") }}
                             </p>
                             <q-linear-progress
                                 :value="course_percentage / 100"
@@ -24,7 +24,9 @@
 
                     <q-card>
                         <q-card-section>
-                            <p class="text-bold">avisos</p>
+                            <p class="text-bold">
+                                {{ $t("componentes.notices") }}
+                            </p>
                         </q-card-section>
                     </q-card>
                 </slot>
@@ -96,7 +98,7 @@
                                 v-if="sections.length > 0"
                             />
                             <div v-else>
-                                aun no existen secciones publicadas
+                                {{ $t("componentes.no_sections") }}
                             </div>
                         </q-card-section>
                     </slot>

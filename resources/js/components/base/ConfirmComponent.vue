@@ -58,6 +58,7 @@ import DialogHeaderComponent from "./DialogHeaderComponent.vue";
 import BtnConfirmComponent from "../btn/BtnConfirmComponent.vue";
 import BtnCancelComponent from "../btn/BtnCancelComponent.vue";
 import { watch, ref } from "vue";
+import { trans } from "laravel-vue-i18n";
 
 defineOptions({
     name: "ConfirmComponent",
@@ -82,11 +83,11 @@ const props = defineProps({
     },
     question: {
         type: String,
-        default: "estas seguro?",
+        default: trans("componentes.confirm.question"),
     },
     message: {
         type: String,
-        default: "confirma realizar esta accion",
+        default: trans("componentes.confirm.message"),
     },
     iconHeader: {
         type: String,
@@ -95,7 +96,7 @@ const props = defineProps({
     iconBody: String,
     title: {
         type: String,
-        default: "confirmar accion",
+        default: trans("componentes.confirm.title"),
     },
     width: {
         type: String,

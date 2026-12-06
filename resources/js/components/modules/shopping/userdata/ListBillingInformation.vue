@@ -1,11 +1,14 @@
 <template>
-    <btn-edit-component @click="showDialog = true" tooltips="editar" />
+    <btn-edit-component
+        @click="showDialog = true"
+        :tooltips="$t('componentes.edit')"
+    />
 
     <q-dialog v-model="showDialog" persistent @before-show="onBeforeShow">
         <q-card>
             <dialog-header-component
                 icon="mdi-credit-card-check-outline"
-                title="selecciona datos de facturacion"
+                :title="$t('tienda.comp.select_billing_data')"
                 closable
                 @close="showDialog = false"
             />
@@ -32,7 +35,13 @@
                                 {{ item.full_name }}
                             </q-item-label>
                             <q-item-label> {{ item.address }} </q-item-label>
-                            <q-item-label> pueblo – ciudad </q-item-label>
+                            <q-item-label>
+                                {{
+                                    $t(
+                                        "tienda.comp.address_placeholder_city",
+                                    )
+                                }}
+                            </q-item-label>
                             <q-item-label>
                                 {{ item.postal_code }} – {{ item.province }} ({{
                                     item.country_str

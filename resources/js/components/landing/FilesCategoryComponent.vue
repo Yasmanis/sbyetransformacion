@@ -2,7 +2,7 @@
     <div class="row" v-if="files.length > 0">
         <div class="col-xl-12 col-lg-12 col-sm-12 text-center">
             <q-btn
-                label="quiero recibir mi newsletter!"
+                :label="$t('publicaciones.comp.newsletter_btn')"
                 rounded
                 color="black"
                 no-caps
@@ -35,7 +35,9 @@
                             rounded
                             size="sm"
                             icon-right="expand_more"
-                            :aria-label="`filtrar por subcategoria en ${group.family.name}`"
+                            :aria-label="`${$t(
+                                'publicaciones.comp.filter_by_subcategory',
+                            )} ${group.family.name}`"
                         >
                             <q-menu
                                 anchor="bottom right"
@@ -57,7 +59,11 @@
                                         "
                                     >
                                         <q-item-section>
-                                            todas las subcategorias
+                                            {{
+                                                $t(
+                                                    "publicaciones.comp.all_subcategories",
+                                                )
+                                            }}
                                         </q-item-section>
                                     </q-item>
                                     <q-separator />
@@ -123,7 +129,8 @@
                             </h6>
                         </div>
                         <div class="col-auto text-caption text-grey">
-                            {{ subGroup.files.length }} elemento(s)
+                            {{ subGroup.files.length }}
+                            {{ $t("publicaciones.comp.elements") }}
                         </div>
                     </div>
                     <span
@@ -142,7 +149,7 @@
 
     <div class="row text-center q-mb-md" v-if="files.length === 0">
         <h3>
-            lo sentimos, aun no se han hecho publicaciones en esta seleccion
+            {{ $t("publicaciones.comp.empty") }}
         </h3>
     </div>
 </template>
@@ -159,6 +166,7 @@ import {
 import GLightbox from "glightbox";
 import "glightbox/dist/css/glightbox.min.css";
 import { usePage } from "@inertiajs/vue3";
+import { trans } from "laravel-vue-i18n";
 import FilesCarousel from "./FilesCarousel.vue";
 
 defineOptions({ name: "FilesCategoryComponent" });
@@ -197,10 +205,12 @@ const realSubcategories = (group) =>
 const subcategoryButtonLabel = (group) => {
     const selected = selectedSubcategoryByFamily.get(groupKey(group));
     if (!selected) {
-        return `subcategorias (${realSubcategories(group).length})`;
+        return `${trans("publicaciones.comp.subcategories")} (${
+            realSubcategories(group).length
+        })`;
     }
     const sub = group.subcategories.find((s) => (s.id ?? "none") === selected);
-    return sub ? sub.name : "subcategorias";
+    return sub ? sub.name : trans("publicaciones.comp.subcategories");
 };
 
 const shouldRenderSubcategoryHeader = (group, subGroup) => {
@@ -211,7 +221,7 @@ const shouldRenderSubcategoryHeader = (group, subGroup) => {
 };
 
 const getSubcategoryName = (sub) =>
-    sub?.name ?? sub?.nombre ?? "Sin subcategoría";
+    sub?.name ?? sub?.nombre ?? trans("publicaciones.comp.no_subcategory");
 const getSubcategoryDescription = (sub) =>
     sub?.description ?? sub?.descripcion ?? null;
 

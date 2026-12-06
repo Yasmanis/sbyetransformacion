@@ -28,7 +28,8 @@
                 </q-menu>
             </q-btn>
             <q-toolbar-title
-                >categorias > {{ current?.name }}
+                >{{ $t("publicaciones.comp.categories") }} >
+                {{ current?.name }}
                 {{
                     $page.props.current_subcategory
                         ? ` > ${page.props.current_subcategory.name}`
@@ -39,7 +40,9 @@
     </q-page-sticky>
     <q-card class="my-card rounded shadow-4 full-width" v-else>
         <q-card-section class="q-pb-none">
-            <p class="q-my-sm text-uppercase">categorias</p>
+            <p class="q-my-sm text-uppercase">
+                {{ $t("publicaciones.comp.categories") }}
+            </p>
             <div style="border-bottom: 2px solid #407492"></div>
             <q-tree
                 id="menu-tree"
@@ -79,7 +82,11 @@
                             <q-item-label>
                                 {{ prop.node.label }}
                                 <q-tooltip-component
-                                    title="click para ver contenido completo"
+                                    :title="
+                                        $t(
+                                            'publicaciones.comp.tip_full_content',
+                                        )
+                                    "
                                     v-if="prop.node.children?.length > 0"
                                 />
                             </q-item-label>
@@ -96,11 +103,15 @@
                                 "
                             />
                             <q-tooltip-component
-                                :title="`click para ${
+                                :title="
                                     expanded.includes(prop.node.key)
-                                        ? 'ocultar'
-                                        : 'ver'
-                                } subcategorias`"
+                                        ? $t(
+                                              'publicaciones.comp.tip_hide_subcategories',
+                                          )
+                                        : $t(
+                                              'publicaciones.comp.tip_show_subcategories',
+                                          )
+                                "
                                 v-if="prop.node.children?.length > 0"
                             />
                         </q-item-section>

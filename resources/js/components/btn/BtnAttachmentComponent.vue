@@ -10,6 +10,7 @@
 
 <script setup>
 import QBtnComponent from "../base/QBtnComponent.vue";
+import { trans } from "laravel-vue-i18n";
 defineOptions({
     name: "BtnAttachmentComponent",
 });
@@ -17,7 +18,7 @@ defineOptions({
 const props = defineProps({
     tooltips: {
         type: String,
-        default: "adjuntos",
+        default: trans("componentes.attachments"),
     },
     size: {
         type: String,

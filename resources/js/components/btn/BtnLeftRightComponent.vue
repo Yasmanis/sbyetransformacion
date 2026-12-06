@@ -1,6 +1,12 @@
 <template>
     <q-btn-component
-        :tooltips="title ? title : leftDirection ? 'anterior' : 'siguiente'"
+        :tooltips="
+            title
+                ? title
+                : leftDirection
+                ? $t('componentes.previous')
+                : $t('componentes.next')
+        "
         :icon="leftDirection ? iconLeft : iconRight"
         :disable="disable"
         flat

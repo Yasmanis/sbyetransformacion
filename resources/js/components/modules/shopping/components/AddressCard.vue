@@ -7,7 +7,7 @@
             <q-item-label>
                 {{ object?.address ?? "-" }}
             </q-item-label>
-            <q-item-label> pueblo – ciudad </q-item-label>
+            <q-item-label> {{ $t("tienda.comp.address_placeholder_city") }} </q-item-label>
             <q-item-label>
                 {{ object?.postal_code }}
                 –

@@ -13,38 +13,30 @@
             />
             <q-card-section class="q-pt-none" style="margin-top: -20px">
                 <p class="text-center">
-                    <b
-                        >tienes mi libro? <br />
-                        accede a mas contenido exclusivo!</b
-                    >
+                    <b v-html="$t('publicaciones.comp.msg.title')"></b>
+                </p>
+                <p
+                    class="text-center"
+                    v-html="$t('publicaciones.comp.msg.body')"
+                ></p>
+                <p
+                    class="text-center"
+                    v-html="$t('publicaciones.comp.msg.requirements')"
+                ></p>
+                <p class="text-center">
+                    {{ $t("publicaciones.comp.msg.review") }}
                 </p>
                 <p class="text-center">
-                    🎥 disfruta de todo el libro en video, leido por mi, dentro
-                    del area privada <br />
-                    📝 descarga plantillas y recursos para practicar
-                    <br />📲 conectate con otras personas y accede a contenido
-                    nuevo con el tiempo
-                </p>
-                <p class="text-center">
-                    <span class="text-bold">🔑 para ingresar necesitas</span>
-                    <br />
-                    ✔️ nombre completo <br />✔️ email <br />✔️ datos de compra
-                    (nombre del comprador, fecha, numero de pedido,
-                    ticket/factura)
-                </p>
-                <p class="text-center">
-                    📢 mas adelante, te pedire una reseña para ayudar a expandir
-                    este mensaje
-                </p>
-                <p class="text-center">
-                    <b>📌 solo una persona por compra puede registrarse</b>
+                    <b>{{
+                        $t("publicaciones.comp.msg.one_per_purchase")
+                    }}</b>
                 </p>
             </q-card-section>
             <q-card-actions align="center" class="q-mb-sm">
                 <q-btn
                     no-caps
                     color="black"
-                    label="me registro! "
+                    :label="$t('publicaciones.comp.msg.register')"
                     padding="14px 25px"
                     @click="router.get('/contactame')"
                 >
@@ -55,8 +47,7 @@
                     padding="2px 25px"
                     @click="hideMsg"
                 >
-                    no volver a mostrar <br />
-                    este mensaje
+                    <span v-html="$t('publicaciones.comp.msg.hide')"></span>
                 </q-btn>
             </q-card-actions>
         </q-card>

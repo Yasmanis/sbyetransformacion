@@ -1,7 +1,7 @@
 <template>
     <btn-add-component
         @click="showDialog = true"
-        tooltips="añadir una nueva tarjeta"
+        :tooltips="$t('tienda.comp.add_card')"
     />
 
     <q-dialog
@@ -13,14 +13,14 @@
         <q-card>
             <dialog-header-component
                 icon="mdi-credit-card-plus-outline"
-                title="nueva tarjeta"
+                :title="$t('tienda.comp.new_card')"
                 closable
                 @close="showDialog = false"
             />
             <q-card-section style="max-height: 50vh" class="scroll">
                 <q-form ref="form" greedy class="q-gutter-sm">
                     <text-field
-                        label="nombre"
+                        :label="$t('tienda.comp.card_name')"
                         name="name"
                         :othersProps="{
                             required: true,
@@ -28,10 +28,10 @@
                         @update="(name, val) => (formData[name] = val)"
                     />
                     <text-field
-                        label="numero"
+                        :label="$t('tienda.comp.card_number')"
                         name="number"
                         mask="#### #### #### ####"
-                        hint="formato #### #### #### ####"
+                        :hint="$t('tienda.comp.card_number_hint')"
                         :othersProps="{
                             required: true,
                             type: 'creditcard',
@@ -39,10 +39,10 @@
                         @update="(name, val) => (formData[name] = val)"
                     />
                     <text-field
-                        label="vencimiento"
+                        :label="$t('tienda.comp.card_expiry')"
                         name="defeat"
                         mask="##/####"
-                        hint="formato ##/####"
+                        :hint="$t('tienda.comp.card_expiry_hint')"
                         :othersProps="{
                             required: true,
                             type: 'monthyear',
@@ -63,7 +63,7 @@
         <q-card style="width: 900px; max-width: 100vw">
             <dialog-header-component
                 icon="mdi-credit-card-plus-outline"
-                title="nueva tarjeta"
+                :title="$t('tienda.comp.new_card')"
                 closable
                 @close="showDialogConfirm = false"
             />
@@ -76,7 +76,11 @@
                         <q-list dense>
                             <q-item style="padding: 0">
                                 <checkbox-field
-                                    label="metodo de pago predeterminado"
+                                    :label="
+                                        $t(
+                                            'tienda.comp.default_payment_method',
+                                        )
+                                    "
                                     name="predetermined"
                                     :dense="false"
                                     @update="
@@ -92,8 +96,7 @@
                                     <q-icon name="mdi-information-outline" />
                                 </q-item-section>
                                 <q-item-section class="text-justify">
-                                    podras ser redireccionado a la aplicación
-                                    del banco para verificar este metodo de pago
+                                    {{ $t("tienda.comp.bank_redirect") }}
                                 </q-item-section>
                             </q-item>
                         </q-list>
@@ -126,7 +129,7 @@
                                                 </div>
                                             </div>
                                             <q-item-label class="q-mt-md">
-                                                tarjeta de debito ****
+                                                {{ $t("tienda.comp.debit_card") }}
                                                 {{
                                                     formData.number.split(
                                                         " "
@@ -148,8 +151,7 @@
                                     <q-icon name="mdi-information-outline" />
                                 </q-item-section>
                                 <q-item-section class="text-justify">
-                                    nos vamos a poner en contacto con el banco
-                                    para obtener la imagen de tu tarjeta
+                                    {{ $t("tienda.comp.bank_contact") }}
                                 </q-item-section>
                             </q-item>
                         </q-list>
@@ -180,6 +182,7 @@ import BtnConfirmComponent from "../../../btn/BtnConfirmComponent.vue";
 import { useForm, usePage } from "@inertiajs/vue3";
 import { Screen } from "quasar";
 import { errorValidation, info } from "../../../../helpers/notifications";
+import { trans } from "laravel-vue-i18n";
 
 import CurrentBillingInformation from "./CurrentBillingInformation.vue";
 
@@ -220,9 +223,7 @@ const onChangeBilling = (billing) => {
 const checkBillingInformation = () => {
     if (user.value.billings_information.length === 0) {
         showDialog.value = false;
-        info(
-            "no se puede agregar un metodo de pago sin tener datos de facturacion"
-        );
+        info(trans("tienda.comp.err_no_billing"));
     }
 };
 
@@ -253,7 +254,7 @@ const store = async () => {
             },
         });
     } else {
-        info("debe especificar los datos de facturación");
+        info(trans("tienda.comp.err_billing_required"));
     }
 };
 </script>

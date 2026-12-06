@@ -147,7 +147,9 @@
                                 : `${$page.props.public_path}storage/${file.path}`
                         "
                         target="_blank"
-                        ><small>ver</small></a
+                        ><small>{{
+                            $t("publicaciones.comp.see")
+                        }}</small></a
                     >
                 </q-item-label>
             </q-card-section>
@@ -171,7 +173,9 @@
             </q-card-section>
             <q-card-section class="text-center">
                 <q-item-label v-if="file.anonimous">
-                    <i>publicado como anonimo</i>
+                    <i>{{
+                        $t("publicaciones.comp.published_anonymous")
+                    }}</i>
                 </q-item-label>
                 <q-item-label v-else-if="file.name_to_show">
                     {{ file.name_to_show }}

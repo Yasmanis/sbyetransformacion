@@ -7,16 +7,15 @@
             <q-img :src="`${$page.props.public_path}images/logo/2.png`" />
         </q-card-section>
         <q-card-section class="q-pa-md">
-            <q-item-label lines="3" class="text-center text-bold"
-                >el nivel intermedio dentro de la metodologia
-                sbyetransformacion</q-item-label
-            >
+            <q-item-label lines="3" class="text-center text-bold">{{
+                $t("tienda.comp.intermediate_level")
+            }}</q-item-label>
         </q-card-section>
         <q-card-section class="q-pa-none">
             <product-information />
             <div class="column items-center">
                 <q-btn-component
-                    label="alguna duda? preguntanos"
+                    :label="$t('tienda.comp.any_doubt')"
                     class="full-width"
                     :round="false"
                     no-caps
@@ -28,7 +27,7 @@
                     icon-selected="star"
                 />
                 <q-btn-component
-                    label="novedad"
+                    :label="$t('tienda.comp.new')"
                     class="full-width"
                     :round="false"
                 />

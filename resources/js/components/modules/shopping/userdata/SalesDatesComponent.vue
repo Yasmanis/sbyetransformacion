@@ -1,14 +1,14 @@
 <template>
     <btn-edit-component
         @click="showDialog = true"
-        tooltips="editar datos de la compra"
+        :tooltips="$t('tienda.comp.edit_purchase_data')"
     />
 
     <q-dialog v-model="showDialog" persistent>
         <q-card style="width: 800px; max-width: 90vw">
             <dialog-header-component
                 icon="mdi-card-account-details-outline"
-                title="mis datos de compra"
+                :title="$t('tienda.comp.my_purchase_data')"
                 closable
                 @close="showDialog = false"
             />
@@ -21,35 +21,51 @@
                             <q-item class="bg-green-11">
                                 <q-item-section>
                                     <q-item-label class="text-center text-bold">
-                                        DIRECCION DE ENVIO
+                                        {{ $t("tienda.comp.shipping_address") }}
                                     </q-item-label>
                                 </q-item-section>
                             </q-item>
                             <q-item>
                                 <q-item-section>
                                     <q-item-label>
-                                        nombre apellido apellido
+                                        {{
+                                            $t(
+                                                "tienda.comp.address_placeholder_name",
+                                            )
+                                        }}
                                     </q-item-label>
                                 </q-item-section>
                             </q-item>
                             <q-item>
                                 <q-item-section>
                                     <q-item-label>
-                                        direccion completa
+                                        {{
+                                            $t(
+                                                "tienda.comp.address_placeholder_street",
+                                            )
+                                        }}
                                     </q-item-label>
                                 </q-item-section>
                             </q-item>
                             <q-item>
                                 <q-item-section>
                                     <q-item-label>
-                                        pueblo – ciudad
+                                        {{
+                                            $t(
+                                                "tienda.comp.address_placeholder_city",
+                                            )
+                                        }}
                                     </q-item-label>
                                 </q-item-section>
                             </q-item>
                             <q-item>
                                 <q-item-section>
                                     <q-item-label>
-                                        cp –provincia (pais)
+                                        {{
+                                            $t(
+                                                "tienda.comp.address_placeholder_zip",
+                                            )
+                                        }}
                                     </q-item-label>
                                 </q-item-section>
                                 <q-item-section avatar>
@@ -69,7 +85,7 @@
                             <q-item class="bg-green-11">
                                 <q-item-section>
                                     <q-item-label class="text-center text-bold">
-                                        METODOS DE PAGO
+                                        {{ $t("tienda.comp.payment_methods") }}
                                     </q-item-label>
                                 </q-item-section>
                             </q-item>
@@ -105,7 +121,7 @@
                                         {{ method.name }}
                                     </q-item-label>
                                     <q-item-label v-if="method.id !== 0">
-                                        tarjeta de credito que termina en ••••
+                                        {{ $t("tienda.comp.card_ending") }}
                                         {{ method.number.split(" ")[3] }}
                                     </q-item-label>
                                     <q-item-label
@@ -116,7 +132,7 @@
                                             name="mdi-alert-outline"
                                             size="md"
                                         />
-                                        tu medio de pago ha expirado
+                                        {{ $t("tienda.comp.payment_expired") }}
                                     </q-item-label>
                                 </q-item-section>
                                 <q-item-section avatar>
