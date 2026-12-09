@@ -17,19 +17,19 @@
                 (numberOfRows) =>
                     `${numberOfRows} ${
                         numberOfRows > 1
-                            ? 'registros seleccionados'
-                            : 'registro seleccionado'
+                            ? $t('table.selected_many')
+                            : $t('table.selected_one')
                     }`
             "
             :no-data-label="
                 $page.props.search
-                    ? 'no existen coincidencias'
-                    : 'no existen datos'
+                    ? $t('table.no_search')
+                    : $t('table.no_data')
             "
-            rows-per-page-label="registros por paginas"
+            :rows-per-page-label="$t('table.rows_per_page')"
             :pagination-label="
                 (firstRowIndex, endRowIndex, totalRowsNumber) =>
-                    `${firstRowIndex} - ${endRowIndex} de ${totalRowsNumber}`
+                    `${firstRowIndex} - ${endRowIndex} ${$t('table.of')} ${totalRowsNumber}`
             "
             @request="onRequest"
         >
@@ -48,7 +48,7 @@
                                 size="22px"
                                 v-if="current_module"
                             />
-                            {{ current_module?.plural_label }}
+                            {{ $t(`modules.${current_module?.plural_label.toLowerCase()}`) }}
                         </div>
                     </section>
                     <q-space />
@@ -77,7 +77,7 @@
                             v-if="selected.length > 0 && has_delete"
                         />
                         <q-btn-component
-                            tooltips="limpiar todo"
+                            :tooltips="$t('table.clear_all')"
                             icon="mdi-eraser"
                             @click="router.get(current_module.base_url)"
                             v-if="
@@ -89,7 +89,7 @@
                         />
                         <q-btn-component
                             :tooltips="
-                                props.inFullscreen ? 'restaurar' : 'maximizar'
+                                props.inFullscreen ? $t('table.restore') : $t('table.maximize')
                             "
                             :icon="
                                 props.inFullscreen
@@ -137,7 +137,15 @@
                     v-if="props.col.type !== 'hidden'"
                     :width="props.col.width"
                 >
-                    {{ props.col.name !== "actions" ? props.col.label : "" }}
+                    {{
+                        props.col.name !== "actions"
+                            ? (props.col.label ??
+                              $t(
+                                  props.col.labelKey ??
+                                      `fields.${props.col.name}`,
+                              ))
+                            : ""
+                    }}
                 </q-th>
             </template>
 
@@ -166,7 +174,7 @@
                             :color="props.value ? 'black' : 'blue-2'"
                             :text-color="props.value ? 'white' : 'black'"
                             :icon="props.value ? 'check' : 'error'"
-                            :label="props.value ? 'Si' : 'No'"
+                            ::label="$t(props.value ? 'values.yes' : 'values.no')"
                         />
                     </template>
                     <template v-else>
@@ -213,7 +221,7 @@
                             >
                                 <q-item-section v-if="col.name !== 'actions'">
                                     <q-item-label v-if="col.type !== 'avatar'">
-                                        {{ col.label }}
+                                        {{ col.label ?? $t(col.labelKey ?? `fields.${col.name}`) }}
                                     </q-item-label>
                                     <q-item-label
                                         v-if="col.type === 'image'"
@@ -245,7 +253,7 @@
                                             :icon="
                                                 col.value ? 'check' : 'error'
                                             "
-                                            :label="col.value ? 'Si' : 'No'"
+                                            ::label="$t(col.value ? 'values.yes' : 'values.no')"
                                         />
                                     </q-item-label>
                                     <q-item-label caption v-else>

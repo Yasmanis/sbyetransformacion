@@ -22,27 +22,27 @@
             <div class="col text-center q-pt-md">
                 <q-btn-component
                     icon="upload"
-                    tooltips="cambiar imagen"
+                    :tooltips="$t('image.change')"
                     @click="fileRef.pickFiles()"
                 />
                 <q-btn-component
                     icon="rotate_left"
-                    tooltips="rotar a la izquierda"
+                    :tooltips="$t('image.rotate_left')"
                     @click="rotateLeft"
                 />
                 <q-btn-component
                     icon="rotate_right"
-                    tooltips="rotar a la derecha"
+                    :tooltips="$t('image.rotate_right')"
                     @click="rotateRight"
                 />
                 <q-btn-component
                     icon="settings_backup_restore"
-                    tooltips="restaurar"
+                    :tooltips="$t('table.restore')"
                     @click="resetCropper"
                 />
                 <btn-cancel-component cancel @click="cancel" />
                 <btn-confirm-component
-                    tooltips="recortar y finalizar"
+                    :tooltips="$t('image.crop_finish')"
                     @click="finish"
                 />
             </div>

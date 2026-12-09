@@ -2,7 +2,7 @@
     <q-input
         v-model="model"
         :name="props.name"
-        :label="props.label"
+        :label="resolvedLabel"
         :rules="fieldRules"
         :error="defaultError || errorMsg"
         :error-message="defaultError ? defaultError : errorMsg"
@@ -103,6 +103,7 @@
 </template>
 
 <script setup>
+import { fieldLabel } from "../../../helpers/fieldLabel";
 import { onBeforeMount, onMounted, computed, watch, ref } from "vue";
 import QBtnComponent from "../../base/QBtnComponent.vue";
 import { validations } from "../../../helpers/validations";
@@ -114,6 +115,7 @@ defineOptions({
 });
 
 const props = defineProps({
+    labelKey: String,
     modelValue: {
         type: String,
         default: null,
@@ -204,4 +206,11 @@ const errorMsg = computed(() => {
             : null
         : null;
 });
+const resolvedLabel = computed(() =>
+    fieldLabel({
+        name: props.name,
+        label: props.label,
+        labelKey: props.labelKey,
+    }),
+);
 </script>

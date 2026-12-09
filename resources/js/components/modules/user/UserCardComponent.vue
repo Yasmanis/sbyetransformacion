@@ -9,7 +9,7 @@
                         <text-field
                             :modelValue="formData.name"
                             name="name"
-                            label="nombre"
+                            :label="$t('fields.name')"
                             :highlighteds="
                                 user?.row_config?.highlighteds_columns ?? null
                             "
@@ -39,7 +39,7 @@
                         class="col-xl-3 col-lg-3 col-md-3 col-sm-6 col-xs-12 q-pb-md"
                     >
                         <select-field
-                            label="rol"
+                            :label="$t('fields.role')"
                             name="roles"
                             :model-value="formData.roles"
                             :multiple="true"
@@ -71,7 +71,7 @@
                         class="col-xl-2 col-lg-2 col-md-2 col-sm-4 col-xs-12 q-pb-md"
                     >
                         <select-field
-                            label="genero"
+                            :label="$t('fields.genre')"
                             name="genre"
                             :model-value="formData.genre"
                             :filterable="false"
@@ -92,7 +92,7 @@
                         class="col-xl-2 col-lg-2 col-md-2 col-sm-4 col-xs-12 q-pb-md"
                     >
                         <date-field
-                            label="fecha de nacimiento"
+                            :label="$t('fields.birthdate')"
                             name="birthdate"
                             v-model="formData.birthdate"
                             end-now
@@ -126,7 +126,7 @@
                         class="col-xl-3 col-lg-3 col-md-3 col-sm-4 col-xs-12 q-pb-md"
                     >
                         <select-field
-                            label="pais"
+                            :label="$t('fields.country')"
                             name="country_id"
                             :model-value="formData.country_id"
                             :others-props="{
@@ -140,7 +140,7 @@
                         class="col-xl-2 col-lg-2 col-md-2 col-sm-4 col-xs-12 q-pb-md"
                     >
                         <text-field
-                            label="codigo postal"
+                            :label="$t('fields.postal_code')"
                             name="postal_code"
                             :model-value="formData.postal_code"
                             @update="onUpdateField"
@@ -152,7 +152,7 @@
                         class="col-xl-2 col-lg-2 col-md-2 col-sm-6 col-xs-12 q-pb-md"
                     >
                         <text-field
-                            label="localidad"
+                            :label="$t('fields.city')"
                             name="city"
                             :model-value="formData.city"
                             @update="onUpdateField"
@@ -162,7 +162,7 @@
                         class="col-xl-2 col-lg-2 col-md-2 col-sm-6 col-xs-12 q-pb-md"
                     >
                         <text-field
-                            label="provincia"
+                            :label="$t('fields.province')"
                             name="province"
                             :model-value="formData.province"
                             @update="onUpdateField"
@@ -201,7 +201,7 @@
                             <template #before>
                                 <select-field
                                     name="phone_code"
-                                    label="telefono"
+                                    :label="$t('fields.phone')"
                                     :model-value="formData.phone_code"
                                     :disable="!formData.country_id"
                                     :options="phoneCodes"
@@ -219,7 +219,7 @@
                         <text-field
                             name="email"
                             :model-value="formData.email"
-                            label="email"
+                            :label="$t('fields.email')"
                             :othersProps="{
                                 required: true,
                                 type: 'email',

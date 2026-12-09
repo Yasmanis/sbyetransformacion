@@ -17,17 +17,17 @@
             (numberOfRows) =>
                 `${numberOfRows} ${
                     numberOfRows > 1
-                        ? 'registros seleccionados'
-                        : 'registro seleccionado'
+                        ? $t('table.selected_many')
+                        : $t('table.selected_one')
                 }`
         "
         :no-data-label="
-            $page.props.search ? 'no existen coincidencias' : 'no existen datos'
+            $page.props.search ? $t('table.no_search') : $t('table.no_data')
         "
-        rows-per-page-label="registros por paginas"
+        :rows-per-page-label="$t('table.rows_per_page')"
         :pagination-label="
             (firstRowIndex, endRowIndex, totalRowsNumber) =>
-                `${firstRowIndex} - ${endRowIndex} de ${totalRowsNumber}`
+                `${firstRowIndex} - ${endRowIndex} ${$t('table.of')} ${totalRowsNumber}`
         "
         @request="onRequest"
     >
@@ -36,7 +36,7 @@
                 <q-space />
                 <div class="col-auto">
                     <form-component
-                        title="adicionar descuento"
+                        :title="$t('discounts.add')"
                         :fields="formFields"
                         :module="currentModule"
                         :axios-request="true"
@@ -133,7 +133,7 @@
                         :color="props.value ? 'black' : 'blue-2'"
                         :text-color="props.value ? 'white' : 'black'"
                         :icon="props.value ? 'check' : 'error'"
-                        :label="props.value ? 'Si' : 'No'"
+                        :label="$t(props.value ? 'values.yes' : 'values.no')"
                     />
                 </template>
                 <template v-else-if="props.col.type === 'date'">
@@ -160,7 +160,7 @@
                 <form-component
                     :object="props.row"
                     :module="currentModule"
-                    title="editar oferta"
+                    :title="$t('discounts.edit')"
                     :fields="formFields"
                     :axios-request="true"
                     size="sm"
@@ -240,7 +240,7 @@
                                             col.value ? 'white' : 'black'
                                         "
                                         :icon="col.value ? 'check' : 'error'"
-                                        :label="col.value ? 'Si' : 'No'"
+                                        :label="$t(col.value ? 'values.yes' : 'values.no')"
                                     />
                                 </q-item-label>
                                 <q-item-label v-else-if="col.type === 'date'">{{
@@ -258,7 +258,7 @@
                                     <form-component
                                         :object="props.row"
                                         :module="currentModule"
-                                        title="editar oferat"
+                                        :title="$t('discounts.edit')"
                                         :fields="formFields"
                                         :axios-request="true"
                                         size="sm"
@@ -302,7 +302,8 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
+import { trans } from "laravel-vue-i18n";
 import FilterComponent from "../../table/actions/FilterComponent.vue";
 import DeleteComponent from "../../table/actions/DeleteComponent.vue";
 import SearchComponent from "../../table/actions/SearchComponent.vue";
@@ -335,43 +336,46 @@ const props = defineProps({
 const $q = useQuasar();
 const { toFormatDate } = useUtils();
 
-const active = {
+const active = computed(() => ({
     field: "active",
     name: "active",
-    label: "activo",
+    label: trans("discounts.active"),
+    labelKey: "discounts.active",
     align: "center",
     type: "boolean",
     othersProps: {
-        help: ["indica si esta o no activo el descuento"],
+        help: [trans("discounts.active_help")],
     },
-};
+}));
 
-const columns = ref([
+const columns = computed(() => [
     {
         name: "code",
         field: "code",
-        label: "codigo",
+        label: trans("discounts.code"),
         sortable: true,
         align: "left",
     },
     {
         name: "percent",
         field: "percent",
-        label: `${props.onlyPercent ? "descuento (%)" : "porciento"}`,
+        label: props.onlyPercent
+            ? trans("discounts.percent_discount")
+            : trans("discounts.percent"),
         sortable: true,
         align: "left",
     },
     {
         name: "income",
         field: "income",
-        label: "descuento",
+        label: trans("discounts.income"),
         sortable: true,
         align: "left",
     },
     {
         name: "offers_income",
         field: "offers_income",
-        label: "descuento a oferta",
+        label: trans("discounts.offers_income"),
         sortable: false,
         type: "boolean",
         align: "center",
@@ -379,7 +383,7 @@ const columns = ref([
     {
         name: "start_at",
         field: "start_at",
-        label: "desde",
+        label: trans("discounts.from"),
         sortable: true,
         align: "left",
         type: "date",
@@ -387,7 +391,7 @@ const columns = ref([
     {
         name: "end_at",
         field: "end_at",
-        label: "hasta",
+        label: trans("discounts.until"),
         sortable: true,
         align: "left",
         type: "date",
@@ -395,11 +399,11 @@ const columns = ref([
     {
         name: "description",
         field: "description",
-        label: "descripcion",
+        label: trans("discounts.description"),
         sortable: false,
         align: "left",
     },
-    active,
+    active.value,
     {
         name: "actions",
         field: "actions",
@@ -414,30 +418,34 @@ const loading = ref(false);
 
 const selected = ref([]);
 
-const filterFields = ref([
+const filterFields = computed(() => [
     {
         name: "start_at",
-        label: "desde",
+        label: trans("discounts.from"),
+        labelKey: "discounts.from",
         type: "date",
     },
     {
         name: "endt_at",
-        label: "hasta",
+        label: trans("discounts.until"),
+        labelKey: "discounts.until",
         type: "date",
     },
     {
         field: "offers_income",
         name: "offers_income",
-        label: "descuento aplicable a ofertas",
+        label: trans("discounts.offers_income_filter"),
+        labelKey: "discounts.offers_income_filter",
         type: "boolean",
     },
-    active,
+    active.value,
 ]);
 const searchFields = ref([]);
-const formFields = ref([
+const formFields = computed(() => [
     {
         name: "code",
-        label: "codigo",
+        label: trans("discounts.code"),
+        labelKey: "discounts.code",
         type: "text",
         othersProps: {
             required: true,
@@ -471,7 +479,8 @@ const formFields = ref([
     {
         name: "description",
         type: "editor",
-        label: "descripcion",
+        label: trans("discounts.description"),
+        labelKey: "discounts.description",
         othersProps: {
             required: true,
         },
@@ -479,23 +488,22 @@ const formFields = ref([
     {
         field: "offers_income",
         name: "offers_income",
-        label: "descuento aplicable a ofertas",
+        label: trans("discounts.offers_income_filter"),
+        labelKey: "discounts.offers_income_filter",
         type: "boolean",
         othersProps: {
-            help: [
-                "señala esta casilla si quieres que este descuento se pueda aplicar a las ofertas vigentes, reduciendo mas el PVP final",
-            ],
+            help: [trans("discounts.offers_income_help")],
         },
     },
-    active,
+    active.value,
 ]);
 
-const currentModule = ref({
+const currentModule = computed(() => ({
     to_str: null,
-    singular_label: "descuento",
-    plural_label: "descuentos",
+    singular_label: trans("discounts.singular"),
+    plural_label: trans("discounts.plural"),
     base_url: props.baseUrl,
-});
+}));
 
 const pagination = ref({
     descending: false,

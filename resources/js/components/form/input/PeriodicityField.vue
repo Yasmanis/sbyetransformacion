@@ -1,6 +1,6 @@
 <template>
     <checkbox-field
-        :label="label"
+        :label="resolvedLabel"
         name="hasPeriodicity"
         v-model="hasPeriodicity"
         @update="onUpdatePeriodicity"
@@ -12,15 +12,15 @@
                 v-model="periodicity.repeat"
                 :options="[
                     {
-                        label: 'diariamente',
+                        label: $t('periodicity.daily'),
                         value: 'day',
                     },
                     {
-                        label: 'semanalmente',
+                        label: $t('periodicity.weekly'),
                         value: 'week',
                     },
                     {
-                        label: 'mensualmente',
+                        label: $t('periodicity.monthly'),
                         value: 'month',
                     },
                 ]"
@@ -34,19 +34,25 @@
                 v-model="periodicity.every"
                 v-if="periodicity?.repeat === 'day'"
                 ><template #before>
-                    <span class="text-subtitle1">repetir cada:</span> </template
+                    <span class="text-subtitle1">{{
+                        $t("periodicity.repeat_every")
+                    }}</span> </template
                 ><template #after>
-                    <span class="text-subtitle1">dias</span>
+                    <span class="text-subtitle1">{{
+                        $t("periodicity.days")
+                    }}</span>
                 </template></q-input
             >
             <div class="column" v-if="periodicity?.repeat === 'week'">
                 <q-input type="number" v-model="periodicity.every" dense
                     ><template #before>
-                        <span class="text-subtitle1"
-                            >repetir cada:</span
-                        > </template
+                        <span class="text-subtitle1">{{
+                            $t("periodicity.repeat_every")
+                        }}</span> </template
                     ><template #after>
-                        <span class="text-subtitle1">semanas en</span>
+                        <span class="text-subtitle1">{{
+                            $t("periodicity.weeks_on")
+                        }}</span>
                     </template></q-input
                 >
                 <checkbox-group-field
@@ -84,11 +90,11 @@
                     v-model="periodicity.month_type"
                     :options="[
                         {
-                            label: 'dias',
+                            label: $t('periodicity.days'),
                             value: 'day',
                         },
                         {
-                            label: 'el',
+                            label: $t('periodicity.the'),
                             value: 'el',
                         },
                     ]"
@@ -124,23 +130,23 @@
                             dense
                             :options="[
                                 {
-                                    label: 'primer',
+                                    label: $t('periodicity.first'),
                                     value: 1,
                                 },
                                 {
-                                    label: 'segundo',
+                                    label: $t('periodicity.second'),
                                     value: 2,
                                 },
                                 {
-                                    label: 'tercer',
+                                    label: $t('periodicity.third'),
                                     value: 3,
                                 },
                                 {
-                                    label: 'cuarto',
+                                    label: $t('periodicity.fourth'),
                                     value: 4,
                                 },
                                 {
-                                    label: 'ultimo',
+                                    label: $t('periodicity.last'),
                                     value: -1,
                                 },
                             ]"
@@ -171,6 +177,8 @@
 </template>
 
 <script setup>
+import { fieldLabel } from "../../../helpers/fieldLabel";
+import { trans } from "laravel-vue-i18n";
 import { computed, onMounted, ref, watch } from "vue";
 import CheckboxField from "./CheckboxField.vue";
 import SelectField from "./SelectField.vue";
@@ -185,6 +193,7 @@ defineOptions({
 const $q = useQuasar();
 
 const props = defineProps({
+    labelKey: String,
     name: {
         type: String,
         required: true,
@@ -203,100 +212,103 @@ const repeatTo = ref(null);
 const monthday = ref(null);
 const repeatAlways = ref(null);
 const periodicity = ref(null);
-const weekDays = [
+const weekDays = computed(() => [
     {
-        label: "domingo",
+        label: trans("periodicity.weekday.sunday"),
         value: 0,
     },
     {
-        label: "lunes",
+        label: trans("periodicity.weekday.monday"),
         value: 1,
     },
     {
-        label: "martes",
+        label: trans("periodicity.weekday.tuesday"),
         value: 2,
     },
     {
-        label: "miercoles",
+        label: trans("periodicity.weekday.wednesday"),
         value: 3,
     },
     {
-        label: "jueves",
+        label: trans("periodicity.weekday.thursday"),
         value: 4,
     },
     {
-        label: "viernes",
+        label: trans("periodicity.weekday.friday"),
         value: 5,
     },
     {
-        label: "sabado",
+        label: trans("periodicity.weekday.saturday"),
         value: 6,
     },
-];
-const months = ref([
+]);
+const months = computed(() => [
     {
-        label: "enero",
+        label: trans("periodicity.month.january"),
         value: 1,
     },
     {
-        label: "febrero",
+        label: trans("periodicity.month.february"),
         value: 2,
     },
     {
-        label: "marzo",
+        label: trans("periodicity.month.march"),
         value: 3,
     },
     {
-        label: "abril",
+        label: trans("periodicity.month.april"),
         value: 4,
     },
     {
-        label: "mayo",
+        label: trans("periodicity.month.may"),
         value: 5,
     },
     {
-        label: "junio",
+        label: trans("periodicity.month.june"),
         value: 6,
     },
     {
-        label: "julio",
+        label: trans("periodicity.month.july"),
         value: 7,
     },
     {
-        label: "agosto",
+        label: trans("periodicity.month.august"),
         value: 8,
     },
     {
-        label: "septiembre",
+        label: trans("periodicity.month.september"),
         value: 9,
     },
     {
-        label: "octubre",
+        label: trans("periodicity.month.october"),
         value: 10,
     },
     {
-        label: "noviembre",
+        label: trans("periodicity.month.november"),
         value: 11,
     },
     {
-        label: "diciembre",
+        label: trans("periodicity.month.december"),
         value: 12,
     },
 ]);
 
-const days = ref([]);
-
-onMounted(() => {
+const days = computed(() => {
+    const items = [];
     for (let i = 1; i <= 31; i++) {
-        days.value.push({
+        items.push({
             label: i < 10 ? `0${i}` : i,
             value: i,
         });
     }
-    days.value.push({
-        label: "ultimo",
+    items.push({
+        label: trans("periodicity.last"),
         value: "last",
     });
+    return items;
+});
+
+onMounted(() => {
     setDefaultData();
 });
 
@@ -363,4 +375,11 @@ const onUpdateRepeatTo = (name, value) => {
     monthday.value = null;
     repeatAlways.value = null;
 };
+const resolvedLabel = computed(() =>
+    fieldLabel({
+        name: "periodicity",
+        label: props.label,
+        labelKey: props.labelKey,
+    }),
+);
 </script>

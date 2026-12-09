@@ -3,7 +3,7 @@
         dense
         v-model="date"
         readonly
-        :label="label"
+        :label="resolvedLabel"
         clearable
         class="full-width"
     >
@@ -55,7 +55,8 @@
 </template>
 
 <script setup>
-import { ref, onMounted, watch } from "vue";
+import { fieldLabel } from "../../../helpers/fieldLabel";
+import { computed, ref, onMounted, watch } from "vue";
 import { date as dateQuasar } from "quasar";
 import BtnCancelComponent from "../../btn/BtnCancelComponent.vue";
 import BtnDeleteComponent from "../../btn/BtnDeleteComponent.vue";
@@ -66,6 +67,7 @@ defineOptions({
 });
 
 const props = defineProps({
+    labelKey: String,
     name: String,
     label: String,
     modelValue: {
@@ -141,4 +143,11 @@ const setNow = () => {
     };
     save();
 };
+const resolvedLabel = computed(() =>
+    fieldLabel({
+        name: props.name,
+        label: props.label,
+        labelKey: props.labelKey,
+    }),
+);
 </script>

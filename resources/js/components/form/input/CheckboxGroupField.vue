@@ -1,5 +1,5 @@
 <template>
-    <label for="" v-if="label">{{ label }}</label>
+    <label for="" v-if="resolvedLabel">{{ resolvedLabel }}</label>
     <q-option-group
         :type="toggle ? 'toggle' : 'checkbox'"
         v-model="model"
@@ -11,13 +11,15 @@
     />
 </template>
 <script setup>
-import { ref, onMounted, watch } from "vue";
+import { fieldLabel } from "../../../helpers/fieldLabel";
+import { computed, ref, onMounted, watch } from "vue";
 
 defineOptions({
     name: "CheckboxGroupField",
 });
 
 const props = defineProps({
+    labelKey: String,
     modelValue: {
         type: Array,
         default: [],
@@ -71,4 +73,11 @@ watch(
 const onUpdate = (val) => {
     emits("update", props.name, val);
 };
+const resolvedLabel = computed(() =>
+    fieldLabel({
+        name: props.name,
+        label: props.label,
+        labelKey: props.labelKey,
+    }),
+);
 </script>

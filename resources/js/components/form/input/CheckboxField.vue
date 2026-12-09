@@ -1,7 +1,7 @@
 <template>
     <q-checkbox
         v-model="model"
-        :label="label"
+        :label="resolvedLabel"
         :left-label="leftLabel"
         :name="name"
         :dense="dense"
@@ -35,7 +35,8 @@
     </div>
 </template>
 <script setup>
-import { ref, onMounted, onBeforeMount, watch } from "vue";
+import { fieldLabel } from "../../../helpers/fieldLabel";
+import { computed, ref, onMounted, onBeforeMount, watch } from "vue";
 import { validations } from "../../../helpers/validations";
 import { isNull } from "lodash";
 
@@ -44,6 +45,7 @@ defineOptions({
 });
 
 const props = defineProps({
+    labelKey: String,
     modelValue: {
         type: Boolean,
         default: false,
@@ -52,10 +54,7 @@ const props = defineProps({
         type: String,
         required: true,
     },
-    label: {
-        type: String,
-        default: "",
-    },
+    label: String,
     leftLabel: {
         type: Boolean,
         default: false,
@@ -102,4 +101,11 @@ watch(
 const onUpdate = (val) => {
     emits("update", props.name, val);
 };
+const resolvedLabel = computed(() =>
+    fieldLabel({
+        name: props.name,
+        label: props.label,
+        labelKey: props.labelKey,
+    }),
+);
 </script>

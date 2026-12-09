@@ -9,7 +9,7 @@
         <q-card class="scroll">
             <dialog-header-component
                 icon="mdi-book-open-page-variant-outline"
-                title="informacion"
+                :title="$t('book_info.title')"
                 closable
                 @close="showDialog = false"
             />
@@ -48,8 +48,8 @@
                                     :icon="props.expand ? 'remove' : 'add'"
                                     :tooltips="
                                         props.expand
-                                            ? 'ocultar adjuntos'
-                                            : 'mostrar adjuntos'
+                                            ? $t('table.hide_attachments')
+                                            : $t('table.show_attachments')
                                     "
                                 />
                             </q-td>
@@ -93,7 +93,7 @@
                                         "
                                         v-else
                                         ><q-tooltip-component
-                                            title="click para ampliar"
+                                            :title="$t('table.click_to_enlarge')"
                                     /></q-img> </template
                                 ><template
                                     v-else-if="col.name === 'book_volumes'"
@@ -148,6 +148,7 @@
 
 <script setup>
 import { computed, ref, onMounted } from "vue";
+import { trans } from "laravel-vue-i18n";
 import DialogHeaderComponent from "../../base/DialogHeaderComponent.vue";
 import BtnBookComponent from "../../btn/BtnBookComponent.vue";
 import QBtnComponent from "../../base/QBtnComponent.vue";
@@ -176,45 +177,45 @@ const props = defineProps({
 
 const showDialog = ref(false);
 
-const columns = ref([
+const columns = computed(() => [
     {
         field: "ticket",
         name: "ticket",
-        label: "ticket",
+        label: trans("book_info.ticket"),
         align: "center",
     },
     {
         field: "msg_title",
         name: "msg_title",
-        label: "titulo",
+        label: trans("book_info.msg_title"),
         align: "left",
         sortable: true,
     },
     {
         field: "message",
         name: "message",
-        label: "mensaje",
+        label: trans("book_info.message"),
         align: "left",
         sortable: true,
     },
     {
         field: "book_date",
         name: "book_date",
-        label: "fecha de compra",
+        label: trans("book_info.book_date"),
         align: "left",
         sortable: true,
     },
     {
         field: "other_people",
         name: "other_people",
-        label: "persona en ticket",
+        label: trans("book_info.other_people"),
         align: "left",
         sortable: true,
     },
     {
         field: "book_volumes",
         name: "book_volumes",
-        label: "tomo",
+        label: trans("book_info.volume"),
         align: "center",
         format: (val) => {
             if (!val) {

@@ -33,9 +33,7 @@
 <script setup>
 import Layout from "../../layouts/AdminLayout.vue";
 import TableComponent from "../../components/table/TableComponent.vue";
-import BtnEditComponent from "../../components/btn/BtnEditComponent.vue";
 import BtnDeleteComponent from "../../components/btn/BtnDeleteComponent.vue";
-import { ref } from "vue";
 
 defineOptions({
     name: "ListPage",
@@ -44,7 +42,6 @@ defineOptions({
 const name = {
     field: "name",
     name: "name",
-    label: "nombre",
     align: "left",
     sortable: true,
     type: "text",
@@ -58,7 +55,6 @@ const name = {
 const description = {
     field: "description",
     name: "description",
-    label: "descripcion",
     align: "left",
     sortable: true,
     type: "text",
@@ -68,7 +64,6 @@ const description = {
 const permissions = {
     field: "permissions",
     name: "permissions",
-    label: "permisos",
     type: "select",
     othersProps: {
         multiple: true,
@@ -79,7 +74,6 @@ const permissions = {
 const is_sbye = {
     field: "is_sbye",
     name: "is_sbye",
-    label: "personal sbye-transformacion",
     align: "center",
     type: "boolean",
 };
@@ -95,7 +89,6 @@ const columns = [
     {
         field: "actions",
         name: "actions",
-        label: "Acciones",
         type: "actions",
         width: "100px",
     },

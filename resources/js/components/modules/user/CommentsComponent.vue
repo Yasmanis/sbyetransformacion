@@ -11,7 +11,7 @@
                 <q-tab
                     name="comments"
                     icon="mdi-comment-processing-outline"
-                    label="comentarios"
+                    :label="$t('comments.tab_comments')"
                     ><q-badge floating v-if="comments.length > 0">{{
                         comments.length
                     }}</q-badge></q-tab
@@ -19,7 +19,7 @@
                 <q-tab
                     name="react"
                     icon="mdi-emoticon-happy-outline"
-                    label="reacciones"
+                    :label="$t('comments.tab_reacts')"
                     ><q-badge floating v-if="reacts.length > 0">{{
                         reacts.length
                     }}</q-badge></q-tab
@@ -27,7 +27,7 @@
                 <q-tab
                     name="highligth"
                     icon="mdi-star-outline"
-                    label="destacados"
+                    :label="$t('comments.tab_highlights')"
                     ><q-badge floating v-if="highligths.length > 0">{{
                         highligths.length
                     }}</q-badge></q-tab
@@ -40,7 +40,7 @@
                         dense
                         :columns="columns"
                         :rows="comments"
-                        rows-per-page-label="filas por pagina"
+                        :rows-per-page-label="$t('table.rows_per_page_short')"
                         :rows-per-page-options="[20, 30, 50, 100, 0]"
                         flat
                         wrap-cells
@@ -53,7 +53,7 @@
                         <template #body-cell-actions="props">
                             <td class="text-right">
                                 <btn-go-component
-                                    tooltips="ir al chat"
+                                    :tooltips="$t('table.go_to_chat')"
                                     :href="`/admin/${props.row.segment}#chat-${props.row.id}-${props.row.topic_id}-${props.row.section_id}`"
                                 />
                             </td>
@@ -88,7 +88,8 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
+import { trans } from "laravel-vue-i18n";
 import axios from "axios";
 import { Dark } from "quasar";
 import BtnGoComponent from "../../btn/BtnGoComponent.vue";
@@ -106,29 +107,29 @@ const props = defineProps({
 
 const tab = ref("comments");
 
-const columns = ref([
+const columns = computed(() => [
     {
         name: "message",
         field: "message",
-        label: "mensaje",
+        label: trans("comments.message"),
         align: "left",
     },
     {
         name: "topic_str",
         field: "topic_str",
-        label: "tema",
+        label: trans("comments.topic"),
         align: "left",
     },
     {
         name: "section_str",
         field: "section_str",
-        label: "seccion",
+        label: trans("comments.section"),
         align: "left",
     },
     {
         name: "segment",
         field: "segment",
-        label: "panel",
+        label: trans("comments.panel"),
         align: "left",
         format: (val) => {
             return panels[val];
@@ -137,16 +138,18 @@ const columns = ref([
     {
         name: "reply_to_msg",
         field: "reply_to_msg",
-        label: "respuesta a",
+        label: trans("comments.reply_to"),
         align: "left",
         format: (val, row) => {
-            return val ? `${val} (enviado por ${row.reply_to_user})` : "";
+            return val
+                ? `${val} (${trans("comments.sent_by")} ${row.reply_to_user})`
+                : "";
         },
     },
     {
         name: "created_at",
         field: "created_at",
-        label: "fecha",
+        label: trans("comments.date"),
         align: "left",
     },
     {

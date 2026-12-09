@@ -24,7 +24,6 @@ defineOptions({
 const name = {
     field: "name",
     name: "name",
-    label: "nombre",
     align: "left",
     sortable: true,
     type: "text",
@@ -38,7 +37,6 @@ const name = {
 const country = {
     field: "country_id",
     name: "country_id",
-    label: "pais",
     type: "select",
     align: "left",
     othersProps: {
@@ -53,7 +51,6 @@ const filterFields = [
     {
         field: "country_id",
         name: "country_id",
-        label: "pais",
         type: "select",
         othersProps: {
             url_to_options: "/countries",
@@ -66,14 +63,12 @@ const columns = [
     {
         field: "country_str",
         name: "country_str",
-        label: "pais",
         align: "left",
         type: "text",
     },
     {
         field: "actions",
         name: "actions",
-        label: "Acciones",
         type: "actions",
         width: "100px",
     },

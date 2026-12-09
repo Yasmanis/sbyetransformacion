@@ -1,7 +1,7 @@
 <template>
     <text-field
         :name="percentName"
-        :label="percentLabel"
+        :label="resolvedPercentLabel"
         :model-value="modelPercentValue"
         :others-props="{
             required: true,
@@ -11,7 +11,7 @@
     />
     <text-field
         :name="incomeName"
-        :label="incomeLabel"
+        :label="resolvedIncomeLabel"
         :model-value="modelIncomeValue"
         :others-props="{
             required: true,
@@ -24,7 +24,8 @@
 </template>
 
 <script setup>
-import { onMounted, ref, watch } from "vue";
+import { fieldLabel } from "../../../helpers/fieldLabel";
+import { computed, onMounted, ref, watch } from "vue";
 import TextField from "./TextField.vue";
 import { error } from "../../../helpers/notifications";
 
@@ -33,6 +34,8 @@ defineOptions({
 });
 
 const props = defineProps({
+    incomeLabelKey: String,
+    percentLabelKey: String,
     percentLabel: {
         type: String,
         default: "porciento",
@@ -118,4 +121,18 @@ const onUpdateField = (name, val) => {
         incomeVal > 0 ? parseFloat(incomeVal) : 0
     );
 };
+const resolvedPercentLabel = computed(() =>
+    fieldLabel({
+        name: props.percentName,
+        label: props.percentLabel,
+        labelKey: props.percentLabelKey,
+    }),
+);
+const resolvedIncomeLabel = computed(() =>
+    fieldLabel({
+        name: props.incomeName,
+        label: props.incomeLabel,
+        labelKey: props.incomeLabelKey,
+    }),
+);
 </script>

@@ -13,7 +13,7 @@
                     :key="`tab-module-${m.id}`"
                     :name="`module-${m.id}`"
                     :icon="m.ico"
-                    :label="m.plural_label"
+                    :label="$t(`modules.${m.plural_label.toLowerCase()}`)"
                     @click="router.get(m.base_url)"
                 />
             </q-tabs>

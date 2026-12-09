@@ -5,8 +5,8 @@
         :iconHeader="data.is_fixed ? 'mdi-pin-off-outline' : 'mdi-pin-outline'"
         :message="
             data.is_fixed
-                ? 'desea dejar de fijar esta idea breve?'
-                : 'desea fijar esta idea breve?'
+                ? $t('pushmessage.unfix_idea')
+                : $t('pushmessage.fix_idea')
         "
         :show="show"
         @ok="fixed"

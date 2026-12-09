@@ -3,7 +3,7 @@
         :rows="rows"
         :columns="columns"
         :row-key="rowKey"
-        :title="label"
+        :title="resolvedLabel"
         :loading="loading"
         :filter="filter"
         color="primary"
@@ -15,7 +15,7 @@
         table-class="q-pt-xs"
     >
         <template v-slot:top-left>
-            <span>{{ label }}</span>
+            <span>{{ resolvedLabel }}</span>
         </template>
         <template v-slot:top-right>
             <q-input
@@ -34,13 +34,15 @@
 </template>
 
 <script setup>
-import { ref, watch, onBeforeMount } from "vue";
+import { fieldLabel } from "../../../helpers/fieldLabel";
+import { computed, ref, watch, onBeforeMount } from "vue";
 
 defineOptions({
     name: "TableField",
 });
 
 const props = defineProps({
+    labelKey: String,
     name: {
         type: String,
         required: true,
@@ -103,4 +105,11 @@ function sameIds(a, b) {
     const setB = new Set(b);
     return a.every((id) => setB.has(id));
 }
+const resolvedLabel = computed(() =>
+    fieldLabel({
+        name: props.name,
+        label: props.label,
+        labelKey: props.labelKey,
+    }),
+);
 </script>

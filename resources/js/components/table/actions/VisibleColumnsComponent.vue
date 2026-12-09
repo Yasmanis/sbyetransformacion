@@ -30,7 +30,7 @@
                 >
                     <q-item-section :class="c.checked ? 'text-primary' : ''">
                         <q-item-label class="text-lowercase">{{
-                            c.label
+                            c.label ?? $t(c.labelKey ?? `fields.${c.name}`)
                         }}</q-item-label>
                     </q-item-section>
                     <q-item-section side>

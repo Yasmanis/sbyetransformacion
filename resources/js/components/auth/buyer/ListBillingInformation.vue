@@ -20,7 +20,7 @@
                         clearable
                         debounce="300"
                         v-model="filter"
-                        placeholder="filtrar"
+                        :placeholder="$t('tienda.comp.filter')"
                     >
                         <template v-slot:append>
                             <q-icon name="search" />
@@ -56,7 +56,7 @@
                     :color="props.value ? 'black' : 'blue-2'"
                     :text-color="props.value ? 'white' : 'black'"
                     :icon="props.value ? 'check' : 'error'"
-                    :label="props.value ? 'Si' : 'No'"
+                    ::label="$t(props.value ? 'values.yes' : 'values.no')"
                 />
             </td>
         </template>
@@ -131,7 +131,7 @@
                                             :icon="
                                                 col.value ? 'check' : 'error'
                                             "
-                                            :label="col.value ? 'Si' : 'No'"
+                                            ::label="$t(col.value ? 'values.yes' : 'values.no')"
                                         />
                                     </q-item-label>
                                     <q-item-label caption v-else>

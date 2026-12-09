@@ -47,7 +47,7 @@
                             <select-field
                                 :model-value="sortFilterColumns['category_id']"
                                 name="category_id"
-                                label="categoria"
+                                :label="$t('fields.category_id')"
                                 :othersProps="{
                                     url_to_options: '/categories',
                                 }"

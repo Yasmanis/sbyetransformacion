@@ -24,7 +24,6 @@ defineOptions({
 const name = {
     field: "name",
     name: "name",
-    label: "nombre",
     align: "left",
     sortable: true,
     type: "text",
@@ -38,7 +37,6 @@ const name = {
 const subtitle = {
     field: "subtitle",
     name: "subtitle",
-    label: "subtitulo",
     align: "left",
     sortable: true,
     type: "text",
@@ -47,7 +45,6 @@ const subtitle = {
 const description = {
     field: "description",
     name: "description",
-    label: "descripcion",
     align: "left",
     sortable: true,
     type: "editor",
@@ -56,7 +53,6 @@ const description = {
 const publicAccess = {
     field: "public_access",
     name: "public_access",
-    label: "acceso publico",
     align: "center",
     type: "boolean",
 };
@@ -64,7 +60,6 @@ const publicAccess = {
 const sortFiles = {
     field: "sort_files",
     name: "sort_files",
-    label: "orden de archivos",
     align: "center",
     type: "select",
     options: [
@@ -82,7 +77,6 @@ const sortFiles = {
 const privateArea = {
     field: "private_area",
     name: "private_area",
-    label: "area privada",
     align: "center",
     type: "boolean",
 };
@@ -100,7 +94,6 @@ const columns = [
     {
         field: "actions",
         name: "actions",
-        label: "Acciones",
         type: "actions",
         width: 200,
     },

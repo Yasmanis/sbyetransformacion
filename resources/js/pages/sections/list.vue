@@ -23,7 +23,6 @@ defineOptions({
 const name = {
     field: "value",
     name: "value",
-    label: "nombre",
     align: "left",
     sortable: true,
     type: "text",
@@ -50,7 +49,6 @@ const columns = [
     {
         field: "actions",
         name: "actions",
-        label: "Acciones",
         type: "actions",
         width: "100px",
     },

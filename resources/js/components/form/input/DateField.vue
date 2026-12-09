@@ -2,7 +2,7 @@
     <q-input
         v-model="displayValue"
         :name="props.name"
-        :label="props.label"
+        :label="resolvedLabel"
         :rules="fieldRules"
         :error="defaultError || errorMsg"
         :error-message="defaultError ? defaultError : errorMsg"
@@ -15,8 +15,8 @@
         hide-bottom-space
         bottom-slots
     >
-        <template #label v-if="label">
-            {{ label }}
+        <template #label v-if="resolvedLabel">
+            {{ resolvedLabel }}
             <span class="text-red" v-if="othersProps?.required">*</span>
         </template>
         <template #hint v-if="fieldHelp?.length > 0">
@@ -41,7 +41,7 @@
                     <q-date
                         v-model="proxy"
                         :today-btn="todayBtn"
-                        :today-btn-label="todayBtn ? 'hoy' : null"
+                        :today-btn-label="todayBtn ? $t('fields.today') : null"
                         :options="options"
                     >
                         <div class="row items-center justify-end q-gutter-sm">
@@ -82,6 +82,7 @@
 </template>
 
 <script setup>
+import { fieldLabel } from "../../../helpers/fieldLabel";
 import { onBeforeMount, onMounted, computed, watch, ref } from "vue";
 import QBtnComponent from "../../base/QBtnComponent.vue";
 import { validations } from "../../../helpers/validations";
@@ -93,6 +94,7 @@ defineOptions({
 });
 
 const props = defineProps({
+    labelKey: String,
     modelValue: {
         type: String,
         default: null,
@@ -329,4 +331,11 @@ const errorMsg = computed(() => {
             : null
         : null;
 });
+const resolvedLabel = computed(() =>
+    fieldLabel({
+        name: props.name,
+        label: props.label,
+        labelKey: props.labelKey,
+    }),
+);
 </script>

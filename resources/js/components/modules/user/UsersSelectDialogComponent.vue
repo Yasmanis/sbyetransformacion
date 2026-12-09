@@ -5,7 +5,7 @@
             v-if="defaultSelected.length > 0 && showLabelWhenSelected"
         >
             <q-item-section>
-                <q-item-label>{{ label }} </q-item-label>
+                <q-item-label>{{ resolvedLabel }} </q-item-label>
             </q-item-section>
         </q-item>
         <q-item style="padding: 0px">
@@ -18,11 +18,11 @@
                     dense
                     readonly
                     hide-bottom-space
-                    :label="label"
+                    :label="resolvedLabel"
                     :rules="rules"
                 >
-                    <template #label v-if="label"
-                        >{{ label }}
+                    <template #label v-if="resolvedLabel"
+                        >{{ resolvedLabel }}
                         <span class="text-red" v-if="required">
                             *</span
                         ></template
@@ -212,6 +212,7 @@
 </template>
 
 <script setup>
+import { fieldLabel } from "../../../helpers/fieldLabel";
 import { ref, watch, computed, onBeforeMount } from "vue";
 import QBtnComponent from "../../base/QBtnComponent.vue";
 import DialogHeaderComponent from "../../base/DialogHeaderComponent.vue";
@@ -229,6 +230,7 @@ defineOptions({
 });
 
 const props = defineProps({
+    labelKey: String,
     label: String,
     name: {
         type: String,
@@ -380,4 +382,11 @@ const errorMsg = computed(() => {
             : null
         : null;
 });
+const resolvedLabel = computed(() =>
+    fieldLabel({
+        name: props.name,
+        label: props.label,
+        labelKey: props.labelKey,
+    }),
+);
 </script>

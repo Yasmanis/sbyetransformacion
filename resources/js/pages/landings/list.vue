@@ -25,7 +25,6 @@ defineOptions({
 const url = {
     field: "url",
     name: "url",
-    label: "url",
     align: "left",
     sortable: true,
     type: "text",
@@ -39,7 +38,6 @@ const url = {
 const text = {
     field: "text",
     name: "text",
-    label: "texto",
     align: "left",
     sortable: true,
     type: "editor",
@@ -49,7 +47,6 @@ const text = {
 const image = {
     field: "image_path",
     name: "image_path",
-    label: "imagen",
     align: "left",
     type: "image",
 };
@@ -57,7 +54,7 @@ const image = {
 const logo = {
     field: "logo",
     name: "logo",
-    label: "mostrar logo",
+    labelKey: "fields.show_logo",
     align: "center",
     type: "boolean",
 };
@@ -65,7 +62,6 @@ const logo = {
 const product = {
     field: "product_id",
     name: "product_id",
-    label: "producto",
     type: "select",
     align: "left",
     othersProps: {
@@ -85,14 +81,12 @@ const columns = [
     {
         field: "product_str",
         name: "product_str",
-        label: "producto",
         align: "left",
         type: "text",
     },
     {
         field: "actions",
         name: "actions",
-        label: "Acciones",
         type: "actions",
         width: "130px",
     },

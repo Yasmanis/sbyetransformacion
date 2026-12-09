@@ -3,7 +3,7 @@
         <q-form class="q-mt-sm" ref="form" greedy>
             <div class="form-field">
                 <select-field
-                    label="tipo"
+                    :label="$t('fields.type')"
                     name="type"
                     :modelValue="formData['type']"
                     :options="[
@@ -26,7 +26,7 @@
                 />
                 <text-field
                     v-model="formData['name']"
-                    label="nombre"
+                    :label="$t('fields.name')"
                     name="name"
                     :othersProps="{
                         required: true,
@@ -37,7 +37,7 @@
                 />
                 <uploader-field
                     ref="uploader"
-                    label="ficheros"
+                    :label="$t('document.files')"
                     name="file"
                     required
                     :url="`/admin/documents`"
@@ -52,7 +52,7 @@
                     autogrow
                     class="q-mt-sm"
                     name="description"
-                    label="descripcion"
+                    :label="$t('fields.description')"
                     :modelValue="formData['description']"
                     @update="onUpdateField"
                 />
@@ -60,7 +60,7 @@
                     autogrow
                     class="q-mt-sm"
                     name="observation"
-                    label="observaciones"
+                    :label="$t('document.observations')"
                     :modelValue="formData['observation']"
                     @update="onUpdateField"
                 />

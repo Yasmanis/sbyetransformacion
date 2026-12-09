@@ -5,7 +5,7 @@
         :rules="fieldRules"
         :ref="modelRef"
         :name="props.name"
-        :label="props.label"
+        :label="resolvedLabel"
         :error="errorMsg !== null"
         :error-message="errorMsg"
         :dense="dense"
@@ -46,6 +46,7 @@
 </template>
 
 <script setup>
+import { fieldLabel } from "../../../helpers/fieldLabel";
 import { onBeforeMount, onMounted, ref, watch, computed, nextTick } from "vue";
 import { validations } from "../../../helpers/validations";
 import { usePage } from "@inertiajs/vue3";
@@ -55,6 +56,7 @@ defineOptions({
 });
 
 const props = defineProps({
+    labelKey: String,
     modelValue: String | Number,
     name: {
         type: String,
@@ -150,4 +152,11 @@ function update(val) {
     model.value = val;
     emits("update", props.name, model.value);
 }
+const resolvedLabel = computed(() =>
+    fieldLabel({
+        name: props.name,
+        label: props.label,
+        labelKey: props.labelKey,
+    }),
+);
 </script>

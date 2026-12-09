@@ -74,7 +74,7 @@
                         :color="props.value ? 'black' : 'blue-2'"
                         :text-color="props.value ? 'white' : 'black'"
                         :icon="props.value ? 'check' : 'error'"
-                        :label="props.value ? 'Si' : 'No'"
+                        ::label="$t(props.value ? 'values.yes' : 'values.no')"
                         v-if="col.name === 'read'"
                     />
                     <template v-else-if="col.name === 'actions'">

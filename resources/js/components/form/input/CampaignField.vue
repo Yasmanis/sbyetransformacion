@@ -23,7 +23,7 @@
     </select-field>
     <select-field
         name="sections_id"
-        label="secciones"
+        :label="$t('fields.sections')"
         :modelValue="campaignSections"
         :multiple="true"
         :othersProps="{
@@ -45,6 +45,7 @@ defineOptions({
 });
 
 const props = defineProps({
+    labelKey: String,
     campaign: Number,
     sections: Array,
     name: {

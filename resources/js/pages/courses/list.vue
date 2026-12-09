@@ -73,7 +73,7 @@
                 <q-form class="q-gutter-sm q-mt-sm" ref="form" greedy>
                     <text-field
                         name="plural_label"
-                        label="nombre"
+                        :label="$t('fields.name')"
                         :model-value="formData.plural_label"
                         :othersProps="{
                             required: true,
@@ -202,7 +202,6 @@ const excludeds = ["Learning", "School", "Reality", "Reflection"];
 const name = {
     field: "plural_label",
     name: "plural_label",
-    label: "nombre",
     align: "left",
     sortable: true,
     type: "text",
@@ -232,7 +231,6 @@ const columns = [
     {
         field: "actions",
         name: "actions",
-        label: "Acciones",
         type: "actions",
         width: "190px",
     },

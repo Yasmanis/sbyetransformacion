@@ -3,7 +3,7 @@
         size="11px"
         icon="mdi-sitemap"
         :color="Dark.isActive ? 'white' : 'black'"
-        tooltips="agregar a subcategoria"
+        :tooltips="$t('file.add_to_subcategory')"
         :disable="!allSameCategory"
         @click="showDialog = true"
     />
@@ -16,7 +16,7 @@
     >
         <q-card style="width: 800px">
             <dialog-header-component
-                title="agregar a subcategoria"
+                :title="$t('file.add_to_subcategory')"
                 icon="mdi-sitemap"
                 closable
                 @close="showDialog = false"
@@ -26,7 +26,7 @@
                     <select-field
                         name="subcategory_id"
                         :model-value="formData.subcategory_id"
-                        label="subcategoria"
+                        :label="$t('fields.subcategory_id')"
                         :others-props="{
                             url_to_options: `/publications-categories/${files[0]?.category_id}`,
                             required: true,
@@ -51,7 +51,7 @@
             <q-separator />
             <q-card-actions align="right">
                 <q-btn-component
-                    tooltips="guardar"
+                    :tooltips="$t('componentes.save')"
                     icon="mdi-content-save-outline"
                     class="r-position"
                     @click="store"

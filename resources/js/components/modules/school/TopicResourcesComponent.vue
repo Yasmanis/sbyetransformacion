@@ -35,7 +35,7 @@
             </q-item-section>
             <q-item-section avatar class="q-ml-none" v-if="principalVideo">
                 <q-btn-component
-                    tooltips="eliminar"
+                    :tooltips="$t('componentes.delete')"
                     color="red"
                     icon="mdi-trash-can-outline"
                     @click="file_video ? (file_video = null) : removeVideo()"
@@ -72,7 +72,7 @@
             </q-item-section>
             <q-item-section side v-if="!r.principal">
                 <q-btn-component
-                    tooltips="eliminar"
+                    :tooltips="$t('componentes.delete')"
                     color="red"
                     icon="mdi-trash-can-outline"
                     @click="removeResource(indexResource)"

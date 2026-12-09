@@ -43,7 +43,7 @@
         :show="showConfirm"
         :cancel="true"
         iconHeader="mdi-check-circle-outline"
-        message="existen datos sin guardar, desea continuar?"
+        :message="$t('componentes.unsaved_confirm')"
         @hide="showConfirm = false"
         @ok="
             {
@@ -59,7 +59,8 @@ defineOptions({
     name: "FormComponent",
 });
 
-import { ref, onMounted, watch } from "vue";
+import { computed, ref, onMounted, watch } from "vue";
+import { trans } from "laravel-vue-i18n";
 import DialogHeaderComponent from "../base/DialogHeaderComponent.vue";
 import BtnAddComponent from "../btn/BtnAddComponent.vue";
 import BtnEditComponent from "../btn/BtnEditComponent.vue";
@@ -136,7 +137,20 @@ const emits = defineEmits([
     "hide",
 ]);
 
-const fullTitle = ref(null);
+const fullTitle = computed(() => {
+    const module = props.module;
+
+    if (props.object?.id) {
+        const label =
+            props.object[module.to_str] ?? module.singular_label.toLowerCase();
+
+        return props.duplicate
+            ? `${trans("componentes.duplicate")} ${label}`
+            : `${trans("componentes.edit")} ${label}`;
+    }
+
+    return `${trans("componentes.add")} ${module.singular_label.toLowerCase()}`;
+});
 const icon = ref(null);
 const showDialog = ref(false);
 const setDefault = ref(false);
@@ -145,11 +159,7 @@ const currentObject = ref(null);
 const showConfirm = ref(false);
 
 onMounted(() => {
-    const module = props.module;
     if (props.object?.id) {
-        fullTitle.value = `editar ${
-            props.object[module.to_str] ?? module.singular_label.toLowerCase()
-        }`;
         icon.value = `img:${page.props.public_path}images/icon/${
             Dark.isActive ? "white" : "black"
         }-edit.png`;
@@ -158,14 +168,9 @@ onMounted(() => {
 
         if (props.duplicate) {
             delete currentObject.value.id;
-            fullTitle.value = `duplicar ${
-                props.object[module.to_str] ??
-                module.singular_label.toLowerCase()
-            }`;
             icon.value = "mdi-content-copy";
         }
     } else {
-        fullTitle.value = `adicionar ${module.singular_label.toLowerCase()}`;
         icon.value = "mdi-plus";
     }
 });

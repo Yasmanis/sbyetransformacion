@@ -57,7 +57,7 @@
                     name="tab-close"
                     style="padding: 0px !important"
                 >
-                    <q-tooltip-component class="text-body2" title="cerrar"
+                    <q-tooltip-component class="text-body2" :title="$t('tienda.comp.close')"
                 /></q-tab>
             </q-tabs>
             <q-separator />
@@ -83,8 +83,7 @@
                             "
                             v-if="filter_result.length === 0"
                         >
-                            no existen coincidencias, cambie la frase para una
-                            nueva busqueda
+                            {{ $t('search.no_matches_hint') }}
                         </p>
                         <q-btn
                             dense

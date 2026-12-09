@@ -1,6 +1,6 @@
 <template>
     <btn-copy-component
-        tooltips="duplicar"
+        :tooltips="$t('componentes.duplicate')"
         @click="showDialog = true"
         v-if="duplicate"
     />
@@ -50,7 +50,7 @@
                     <q-img :src="urlImage" :ratio="16 / 9" fit="fill" />
                 </q-responsive>
                 <q-btn
-                    label="cerrar"
+                    :label="$t('tienda.comp.close')"
                     no-caps
                     color="primary"
                     outline
@@ -79,7 +79,7 @@
                     />
                 </q-responsive>
                 <q-btn
-                    label="cerrar"
+                    :label="$t('tienda.comp.close')"
                     no-caps
                     color="primary"
                     outline

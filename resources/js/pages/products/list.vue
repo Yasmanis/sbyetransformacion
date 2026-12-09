@@ -27,7 +27,6 @@ defineOptions({
 const name = {
     field: "name",
     name: "name",
-    label: "nombre",
     align: "left",
     sortable: true,
     type: "text",
@@ -41,7 +40,6 @@ const name = {
 const price = {
     field: "price",
     name: "price",
-    label: "precio",
     align: "left",
     sortable: true,
     type: "number",
@@ -54,7 +52,6 @@ const price = {
 const description = {
     field: "description",
     name: "description",
-    label: "descripcion",
     align: "left",
     sortable: true,
     type: "editor",
@@ -64,7 +61,6 @@ const description = {
 const image = {
     field: "image_path",
     name: "image_path",
-    label: "imagen",
     align: "left",
     type: "image",
 };
@@ -72,7 +68,6 @@ const image = {
 const valoration = {
     field: "valoration",
     name: "valoration",
-    label: "valoracion",
     align: "center",
     type: "rating",
     othersProps: {
@@ -83,7 +78,6 @@ const valoration = {
 const publicF = {
     field: "public",
     name: "public",
-    label: "alta",
     align: "center",
     type: "boolean",
 };
@@ -91,7 +85,6 @@ const publicF = {
 const clientsValoration = {
     field: "clients_valoration",
     name: "clients_valoration",
-    label: "valoracion clientes",
     align: "center",
     type: "boolean",
 };
@@ -99,7 +92,6 @@ const clientsValoration = {
 const informationToLanding = {
     field: "information_to_landing",
     name: "information_to_landing",
-    label: "informacion en landing",
     align: "center",
     type: "boolean",
 };
@@ -107,7 +99,6 @@ const informationToLanding = {
 const subtitles = {
     field: "subtitles",
     name: "subtitles",
-    label: "subtitulos",
     type: "subtitles",
 };
 
@@ -116,7 +107,6 @@ const depends = {
     fields: [
         {
             name: "category_id",
-            label: "categoria",
             dependsOn: [],
             url: "/product-categories",
             method: "get",
@@ -131,7 +121,6 @@ const depends = {
         },
         {
             name: "subcategory_id",
-            label: "subcategoria",
             dependsOn: ["category_id"],
             url: "/product-subcategories",
             method: "post",
@@ -150,7 +139,6 @@ const depends = {
 const course = {
     field: "course_id",
     name: "course_id",
-    label: "curso",
     type: "select",
     othersProps: {
         url_to_options: "/product-courses",
@@ -173,7 +161,7 @@ const columns = [
         type: "image",
         field: "image_path",
         name: "image_path",
-        label: "",
+        labelKey: "fields.image_column",
         align: "center",
         sortable: false,
         width: "100px",
@@ -187,7 +175,7 @@ const columns = [
     {
         field: "price",
         name: "price",
-        label: "precio real",
+        labelKey: "fields.price_real",
         align: "left",
         sortable: true,
         type: "number",
@@ -195,7 +183,6 @@ const columns = [
     {
         field: "final_price",
         name: "final_price",
-        label: "precio actual",
         align: "left",
         sortable: false,
         type: "number",
@@ -206,7 +193,6 @@ const columns = [
     {
         field: "category_str",
         name: "category_str",
-        label: "categoria",
         align: "left",
         sortable: false,
         type: "text",
@@ -214,7 +200,6 @@ const columns = [
     {
         field: "subcategory_str",
         name: "subcategory_str",
-        label: "subcategoria",
         align: "left",
         sortable: false,
         type: "text",
@@ -222,7 +207,6 @@ const columns = [
     {
         field: "course_str",
         name: "course_str",
-        label: "curso",
         align: "left",
         sortable: false,
         type: "text",
@@ -232,7 +216,6 @@ const columns = [
     {
         field: "actions",
         name: "actions",
-        label: "Acciones",
         type: "actions",
         width: "130px",
     },
@@ -247,7 +230,7 @@ const fields = [
     {
         field: "clients_valoration",
         name: "clients_valoration",
-        label: "habilitar valoracion clientes",
+        labelKey: "fields.enable_clients_valoration",
         align: "center",
         type: "boolean",
     },
@@ -259,7 +242,7 @@ const fields = [
     {
         field: "information_to_landing",
         name: "information_to_landing",
-        label: "vincular landing a mas informacion",
+        labelKey: "fields.link_landing_more_info",
         align: "center",
         type: "boolean",
     },
@@ -268,7 +251,6 @@ const fields = [
     {
         field: "planes",
         name: "planes",
-        label: "planes",
         type: "planes",
     },
 ];

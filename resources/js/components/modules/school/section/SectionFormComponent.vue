@@ -1,7 +1,7 @@
 <template>
     <text-field
         v-model="formData.name"
-        label="nombre"
+        :label="$t('fields.name')"
         name="name"
         :othersProps="{
             required: true,

@@ -19,7 +19,7 @@
             />
         </q-avatar>
         <q-btn-component
-            tooltips="eliminar"
+            :tooltips="$t('componentes.delete')"
             icon="mdi-trash-can-outline"
             :flat="false"
             color="dark"

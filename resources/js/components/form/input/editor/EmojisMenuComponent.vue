@@ -14,7 +14,7 @@
             ref="filterRef"
             dense
             clearable
-            placeholder="Filtrar..."
+            :placeholder="$t('editor.filter')"
             @clear="filter = ''"
         >
             <template v-slot:append>
@@ -33,11 +33,11 @@
         >
             <q-tab
                 name="tab-filter"
-                label="RESULTADOS OBTENIDOS"
+                :label="$t('editor.results')"
                 style="padding: 0px !important"
             ></q-tab>
             <q-tab
-                label="CERRAR"
+                :label="$t('editor.close_upper')"
                 name="tab-close"
                 style="padding: 0px !important"
             >
@@ -64,7 +64,10 @@
                 name="tab-close"
                 style="padding: 0px !important"
             >
-                <q-tooltip-component title="cerrar" class="text-body2" />
+                <q-tooltip-component
+                    :title="$t('tienda.comp.close')"
+                    class="text-body2"
+                />
                 >
             </q-tab>
         </q-tabs>
@@ -87,8 +90,7 @@
                         "
                         v-if="filter_result.length === 0"
                     >
-                        no existen coincidencias, cambie la frase para una nueva
-                        busqueda
+                        {{ $t("editor.no_matches") }}
                     </p>
                     <q-btn
                         dense

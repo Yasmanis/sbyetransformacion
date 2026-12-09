@@ -34,7 +34,6 @@ const segment = computed(() => {
 const campaigns = {
     field: "campaign_id",
     name: "campaign_id",
-    label: "campaña",
     type: "campaign",
     othersProps: {
         url_to_options: "/selects/campaigns",
@@ -45,7 +44,6 @@ const campaigns = {
 const title = {
     field: "title",
     name: "title",
-    label: "titulo",
     align: "left",
     sortable: true,
     type: "text",
@@ -58,7 +56,6 @@ const title = {
 const message = {
     field: "message",
     name: "message",
-    label: "mensaje",
     align: "left",
     sortable: true,
     type: "editor",
@@ -71,7 +68,6 @@ const message = {
 const url = {
     field: "url",
     name: "url",
-    label: "url",
     align: "left",
     sortable: true,
     type: "text",
@@ -84,7 +80,6 @@ const url = {
 const logo = {
     field: "logo",
     name: "logo",
-    label: "logo",
     type: "file",
     othersProps: {
         icon: "mdi-image-outline",
@@ -98,7 +93,6 @@ const logo = {
 const image = {
     field: "image",
     name: "image",
-    label: "imagen adjunta",
     type: "file",
     othersProps: {
         icon: "mdi-image-outline",
@@ -113,7 +107,6 @@ const image = {
 const video = {
     field: "video",
     name: "video",
-    label: "video adjunto",
     type: "file",
     othersProps: {
         icon: "mdi-video-outline",
@@ -127,7 +120,6 @@ const video = {
 const action_title = {
     field: "action_button_title",
     name: "action_button_title",
-    label: "boton de accion titulo",
     align: "left",
     sortable: true,
     type: "text",
@@ -137,7 +129,6 @@ const action_title = {
 const action_url = {
     field: "action_button_url",
     name: "action_button_url",
-    label: "boton de accion url",
     align: "left",
     sortable: true,
     type: "text",
@@ -161,7 +152,6 @@ const datetimerange = {
 const state = {
     field: "status",
     name: "status",
-    label: "estado",
     align: "left",
     type: "select",
     filterable: false,
@@ -177,7 +167,6 @@ const state = {
 const sections = {
     field: "sections_id",
     name: "sections_id",
-    label: "secciones",
     type: "select",
     othersProps: {
         url_to_options: "/category-nomenclatures/section",
@@ -189,7 +178,6 @@ const sections = {
 const sections_str = {
     field: "sections_str",
     name: "sections_str",
-    label: "secciones",
     align: "left",
     type: "text",
 };
@@ -197,7 +185,6 @@ const sections_str = {
 const campaign_str = {
     field: "campaign_str",
     name: "campaign_str",
-    label: "campaña",
     align: "left",
     type: "text",
 };
@@ -230,19 +217,18 @@ onBeforeMount(() => {
         columns.push({
             field: "created_at",
             name: "created_at",
-            label: "alta",
+            labelKey: "fields.push_created_at",
             align: "left",
         });
         columns.push({
             field: "start_at",
             name: "start_at",
-            label: "emitido",
+            labelKey: "fields.sent_at",
             align: "left",
         });
         columns.push({
             field: "next",
             name: "next",
-            label: "proxima",
             align: "left",
         });
         if (usePage().props.auth.user.sa) {
@@ -254,7 +240,6 @@ onBeforeMount(() => {
     columns.push({
         field: "actions",
         name: "actions",
-        label: "Acciones",
         type: "actions",
         width: "200px",
     });

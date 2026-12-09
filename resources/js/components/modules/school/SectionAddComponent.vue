@@ -63,7 +63,7 @@
                     @click="addTopic"
                 />
                 <q-btn-component
-                    tooltips="guardar"
+                    :tooltips="$t('componentes.save')"
                     icon="mdi-content-save-outline"
                     @click="save"
                     class="r-position"

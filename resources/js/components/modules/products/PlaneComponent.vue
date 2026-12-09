@@ -2,7 +2,7 @@
     <checkbox-field v-if="inForm" :name="name" :label="label" />
     <q-btn-component
         icon="attach_money"
-        tooltips="planes"
+        :tooltips="$t('fields.planes')"
         @click="showDialog = true"
         v-else
     />
@@ -15,7 +15,7 @@
         <q-card style="width: 1200px; max-width: 1200vw">
             <dialog-header-component
                 icon="attach_money"
-                title="planes"
+                :title="$t('fields.planes')"
                 closable
                 @close="showDialog = false"
             />
@@ -39,6 +39,7 @@
                                 <checkbox-field
                                     :model-value="plan.active"
                                     name="active"
+                                    label=""
                                     style="
                                         background: transparent;
                                         padding: 0px !important;
@@ -82,7 +83,7 @@
         <q-card>
             <dialog-header-component
                 icon="attach_money"
-                title="modificar plan"
+                :title="$t('planes.edit')"
                 closable
                 @close="formDialog = false"
             />
@@ -98,7 +99,7 @@
                     />
                     <number-field
                         name="price"
-                        label="precio"
+                        :label="$t('fields.price')"
                         :model-value="currentPlan.price"
                         :others-props="{
                             required: true,

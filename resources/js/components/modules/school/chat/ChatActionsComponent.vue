@@ -141,7 +141,7 @@
                     <editor-field
                         v-model="formData.message"
                         name="message"
-                        label="mensaje"
+                        :label="$t('fields.message')"
                         :othersProps="{
                             required: true,
                         }"
@@ -207,7 +207,7 @@
                         "
                     />
                     <uploader-field
-                        label="adjuntos"
+                        :label="$t('componentes.attachments')"
                         :formFields="[
                             {
                                 name: 'msg',

@@ -23,14 +23,12 @@ defineOptions({
 const category = {
     field: "category_str",
     name: "category_str",
-    label: "categoria",
     align: "left",
 };
 
 const subcategory = {
     field: "subcategory_str",
     name: "subcategory_str",
-    label: "subcategoria",
     align: "left",
 };
 
@@ -39,7 +37,6 @@ const cascading = {
     fields: [
         {
             name: "category_id",
-            label: "categoria",
             dependsOn: [],
             url: "/categories",
             method: "get",
@@ -57,7 +54,6 @@ const cascading = {
         },
         {
             name: "subcategory_id",
-            label: "subcategoria",
             dependsOn: ["category_id"],
             url: "/publications-categories",
             method: "post",
@@ -76,7 +72,6 @@ const cascading = {
 const name = {
     field: "name",
     name: "name",
-    label: "nombre",
     align: "left",
     sortable: true,
     type: "text",
@@ -89,7 +84,6 @@ const name = {
 const link = {
     field: "link",
     name: "link",
-    label: "link",
     align: "left",
     sortable: true,
     type: "text",
@@ -102,7 +96,6 @@ const link = {
 const type = {
     field: "type",
     name: "type",
-    label: "tipo",
     align: "left",
     sortable: true,
     type: "text",
@@ -111,7 +104,6 @@ const type = {
 const size = {
     field: "size_str",
     name: "size_str",
-    label: "tamaño",
     align: "left",
     sortable: true,
     type: "text",
@@ -121,14 +113,13 @@ const size = {
 const public_access = {
     field: "public_access",
     name: "public_access",
-    label: "publico",
+    labelKey: "fields.public_access_column",
     align: "center",
     type: "boolean",
 };
 const public_date = {
     field: "public_date",
     name: "public_date",
-    label: "publicacion",
     type: "date",
     sortable: true,
     align: "left",
@@ -137,7 +128,6 @@ const public_date = {
 const fileChange = {
     field: "file",
     name: "file",
-    label: "archivo",
     type: "file",
     sortable: true,
     align: "left",
@@ -152,7 +142,6 @@ const fileChange = {
 const description = {
     field: "description",
     name: "description",
-    label: "descripcion",
     type: "editor",
     sortable: true,
     align: "left",
@@ -172,7 +161,6 @@ const columns = [
     {
         field: "actions",
         name: "actions",
-        label: "Acciones",
         type: "actions",
         width: "190px",
     },
@@ -186,7 +174,6 @@ const fields = [
     {
         field: "public_access",
         name: "public_access",
-        label: "acceso publico",
         align: "center",
         type: "boolean",
         othersProps: {
@@ -206,7 +193,6 @@ const filterFields = [
         fields: [
             {
                 name: "category_id",
-                label: "categoria",
                 dependsOn: [],
                 url: "/categories",
                 method: "get",
@@ -220,7 +206,6 @@ const filterFields = [
             },
             {
                 name: "subcategory_id",
-                label: "subcategoria",
                 dependsOn: ["category_id"],
                 url: "/publications-categories",
                 method: "post",
@@ -237,7 +222,6 @@ const filterFields = [
     {
         field: "type_scope",
         name: "type_scope",
-        label: "tipo",
         type: "select",
         scope: "typeOfFile",
         othersProps: {
@@ -247,7 +231,6 @@ const filterFields = [
     {
         field: "size",
         name: "size",
-        label: "tamaño",
         type: "range_size",
     },
     public_access,

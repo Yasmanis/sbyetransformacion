@@ -1,7 +1,7 @@
 <template>
     <q-radio
         v-model="model"
-        :label="label"
+        :label="resolvedLabel"
         :left-label="leftLabel"
         :name="name"
         :dense="dense"
@@ -12,13 +12,15 @@
     />
 </template>
 <script setup>
-import { ref, onMounted, watch } from "vue";
+import { fieldLabel } from "../../../helpers/fieldLabel";
+import { computed, ref, onMounted, watch } from "vue";
 
 defineOptions({
     name: "RadioField",
 });
 
 const props = defineProps({
+    labelKey: String,
     modelValue: {
         type: Boolean,
         default: false,
@@ -64,4 +66,11 @@ watch(
 const onUpdate = (val) => {
     emits("update", props.name, val);
 };
+const resolvedLabel = computed(() =>
+    fieldLabel({
+        name: props.name,
+        label: props.label,
+        labelKey: props.labelKey,
+    }),
+);
 </script>

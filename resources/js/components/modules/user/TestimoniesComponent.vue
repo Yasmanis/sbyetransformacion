@@ -1,7 +1,7 @@
 <template>
     <q-btn-component
         icon="mdi-video-account"
-        tooltips="testimonios"
+        :tooltips="$t('testimonies.title')"
         color="white"
         @click="showDialog = true"
     />
@@ -15,7 +15,7 @@
         <q-card>
             <dialog-header-component
                 icon="mdi-video-account"
-                title="testimonios"
+                :title="$t('testimonies.title')"
                 closable
                 @close="showDialog = false"
             />
@@ -38,19 +38,19 @@
                         (numberOfRows) =>
                             `${numberOfRows} ${
                                 numberOfRows > 1
-                                    ? 'registros seleccionados'
-                                    : 'registro seleccionado'
+                                    ? $t('table.selected_many')
+                                    : $t('table.selected_one')
                             }`
                     "
                     :no-data-label="
                         $page.props.search
-                            ? 'no existen coincidencias'
-                            : 'no existen datos'
+                            ? $t('table.no_search')
+                            : $t('table.no_data')
                     "
-                    rows-per-page-label="registros por paginas"
+                    :rows-per-page-label="$t('table.rows_per_page')"
                     :pagination-label="
                         (firstRowIndex, endRowIndex, totalRowsNumber) =>
-                            `${firstRowIndex} - ${endRowIndex} de ${totalRowsNumber}`
+                            `${firstRowIndex} - ${endRowIndex} ${$t('table.of')} ${totalRowsNumber}`
                     "
                     style="max-height: 60vh"
                     @request="onRequest"
@@ -162,14 +162,14 @@
                                     "
                                     v-if="props.row.amazon_image"
                                     ><q-tooltip-component
-                                        title="click para ampliar"
+                                        :title="$t('table.click_to_enlarge')"
                                 /></q-img>
                                 <q-icon
                                     name="mdi-help-circle-outline"
                                     size="50px"
                                     v-else
                                     ><q-tooltip-component
-                                        title="no existe imagen para este testimonio"
+                                        :title="$t('table.no_image')"
                                 /></q-icon>
                             </template>
                             <template v-else-if="props.col.type === 'boolean'">
@@ -182,14 +182,14 @@
                                         props.value ? 'white' : 'black'
                                     "
                                     :icon="props.value ? 'check' : 'error'"
-                                    :label="props.value ? 'Si' : 'No'"
+                                    :label="$t(props.value ? 'values.yes' : 'values.no')"
                                 />
                             </template>
                             <template v-else-if="props.col.name === 'message'">
                                 <q-btn-component
                                     icon="mdi-message-video"
                                     color="primary"
-                                    tooltips="reproducir mensaje"
+                                    :tooltips="$t('table.play_message')"
                                     flat
                                     dense
                                     square
@@ -292,14 +292,14 @@
                                                         props.row.amazon_image
                                                     "
                                                     ><q-tooltip-component
-                                                        title="click para ampliar"
+                                                        :title="$t('table.click_to_enlarge')"
                                                 /></q-img>
                                                 <q-icon
                                                     name="mdi-help-circle-outline"
                                                     size="50px"
                                                     v-else
                                                     ><q-tooltip-component
-                                                        title="no existe imagen para este testimonio"
+                                                        :title="$t('table.no_image')"
                                                 /></q-icon>
                                             </q-item-label>
                                             <q-item-label
@@ -329,7 +329,11 @@
                                                             : 'error'
                                                     "
                                                     :label="
-                                                        col.value ? 'Si' : 'No'
+                                                        $t(
+                                                            col.value
+                                                                ? 'values.yes'
+                                                                : 'values.no',
+                                                        )
                                                     "
                                                 />
                                             </q-item-label>
@@ -342,7 +346,7 @@
                                                 <q-btn-component
                                                     icon="mdi-message-video"
                                                     color="primary"
-                                                    tooltips="reproducir mensaje"
+                                                    :tooltips="$t('table.play_message')"
                                                     flat
                                                     dense
                                                     square
@@ -418,6 +422,7 @@
 
 <script setup>
 import { ref, onBeforeMount, onMounted, computed, watch } from "vue";
+import { trans } from "laravel-vue-i18n";
 import { useQuasar, openURL, Loading } from "quasar";
 import DialogHeaderComponent from "../../base/DialogHeaderComponent.vue";
 import BtnReloadComponent from "../../btn/BtnReloadComponent.vue";
@@ -458,47 +463,47 @@ const loading = ref(false);
 
 const showDialog = ref(false);
 
-const searchFields = [
+const searchFields = computed(() => [
     {
         field: "name",
         name: "name",
-        label: "titulo",
+        label: trans("testimonies.title_col"),
         align: "left",
         sortable: true,
         type: "text",
     },
-];
+]);
 
-const filterFields = [
+const filterFields = computed(() => [
     {
         name: "type",
-        label: "tipo",
+        label: trans("testimonies.type"),
         type: "select",
         options: [
             {
-                label: "texto",
+                label: trans("testimonies.type_text"),
                 value: "text",
             },
             {
-                label: "video",
+                label: trans("testimonies.type_video"),
                 value: "video",
             },
         ],
     },
     {
         name: "public_access",
-        label: "publicado",
+        label: trans("testimonies.published"),
         type: "boolean",
     },
     {
         name: "anonimous",
-        label: "anonimo",
+        label: trans("testimonies.anonymous"),
         type: "boolean",
     },
     {
         field: "book_volume",
         name: "book_volume",
-        label: "tomo",
+        label: trans("testimonies.volume"),
         type: "select",
         align: "left",
         options: [
@@ -517,7 +522,7 @@ const filterFields = [
         ],
         filterable: false,
     },
-];
+]);
 
 const volumes = {
     tomo_1: "tomo I",
@@ -529,7 +534,7 @@ const sa = computed(() => {
     return page.props.auth.user.sa;
 });
 
-const columns = ref([
+const columns = computed(() => [
     {
         field: "amazon_image",
         name: "amazon_image",
@@ -540,7 +545,7 @@ const columns = ref([
     {
         field: "name",
         name: "name",
-        label: "titulo",
+        label: trans("testimonies.title_col"),
         align: "left",
         required: true,
         sortable: true,
@@ -549,14 +554,14 @@ const columns = ref([
     {
         field: "message",
         name: "message",
-        label: "mensaje",
+        label: trans("testimonies.message_col"),
         align: "left",
         type: "text",
     },
     {
         field: "book_volume",
         name: "book_volume",
-        label: "tomo",
+        label: trans("testimonies.volume"),
         align: "left",
         type: "text",
         format: (val) => {
@@ -566,40 +571,39 @@ const columns = ref([
     {
         field: "public_access",
         name: "public_access",
-        label: "publicado",
+        label: trans("testimonies.published"),
         type: "boolean",
         align: "center",
     },
     {
         field: "anonimous",
         name: "anonimous",
-        label: "anonimo",
+        label: trans("testimonies.anonymous"),
         type: "boolean",
         align: "center",
     },
     {
         field: "name_to_show",
         name: "name_to_show",
-        label: "nombre mostrar",
+        label: trans("testimonies.name_to_show"),
         align: "left",
         type: "text",
     },
     {
         field: "msg_to_admin",
         name: "msg_to_admin",
-        label: "mensaje admin",
+        label: trans("testimonies.msg_to_admin"),
         align: "left",
         type: "text",
     },
+    {
+        field: "actions",
+        name: "actions",
+        label: trans("table.actions"),
+        type: "actions",
+        width: 130,
+    },
 ]);
-
-columns.value.push({
-    field: "actions",
-    name: "actions",
-    label: "Acciones",
-    type: "actions",
-    width: 130,
-});
 
 const current_module = ref(null);
 

@@ -79,7 +79,7 @@
                     <text-field
                         v-model="formData.msg_title"
                         name="msg_title"
-                        label="titulo"
+                        :label="$t('fields.title')"
                         :others-props="{
                             required: true,
                         }"
@@ -88,7 +88,7 @@
                     <text-field
                         v-model="formData.message"
                         name="message"
-                        label="mensaje"
+                        :label="$t('fields.message')"
                         :others-props="{
                             required: true,
                         }"

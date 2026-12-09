@@ -15,8 +15,8 @@
                 :icon="icon"
                 :title="
                     object
-                        ? `editar ${object[module.toStr]}`
-                        : `adicionar ${module.singular_label.toLowerCase()}`
+                        ? `${$t('files.edit')} ${object[module.toStr]}`
+                        : $t('files.add')
                 "
                 closable
                 @close="showDialog = false"
@@ -35,12 +35,10 @@
                     </div>
                     <div class="form-field">
                         <checkbox-field
-                            label="acceso publico"
+                            :label="$t('files.public_access')"
                             name="public_access"
                             :othersProps="{
-                                help: [
-                                    'marque esta casilla si desea que el/los fichero(s) tengan acceso publico',
-                                ],
+                                help: [$t('files.public_access_help')],
                             }"
                             @update="onUpdateField"
                         />
@@ -48,7 +46,7 @@
                     <div class="form-field">
                         <select-field
                             name="type"
-                            label="tipo"
+                            :label="$t('files.type')"
                             :model-value="type"
                             :clearable="false"
                             :othersProps="{
@@ -56,11 +54,11 @@
                             }"
                             :options="[
                                 {
-                                    label: 'archivo',
+                                    label: $t('files.archive'),
                                     value: 'file',
                                 },
                                 {
-                                    label: 'link',
+                                    label: $t('files.link'),
                                     value: 'link',
                                 },
                             ]"
@@ -71,7 +69,7 @@
                     <div class="form-field" v-if="type === 'file'">
                         <uploader-field
                             ref="uploader"
-                            label="ficheros"
+                            :label="$t('files.files')"
                             name="file"
                             required
                             :formFields="formFields"
@@ -84,7 +82,7 @@
                         <div class="form-field">
                             <text-field
                                 name="name"
-                                label="nombre"
+                                :label="$t('files.name')"
                                 :othersProps="{
                                     required: 'true',
                                 }"
@@ -94,7 +92,7 @@
                         <div class="form-field">
                             <text-field
                                 name="link"
-                                label="link"
+                                :label="$t('files.link')"
                                 :othersProps="{
                                     required: 'true',
                                     type: 'url',
@@ -105,7 +103,7 @@
                         <div class="form-field">
                             <file-field
                                 name="poster"
-                                label="portada"
+                                :label="$t('files.cover')"
                                 :othersProps="{
                                     accept: 'image/*',
                                     icon: 'mdi-image-outline',
@@ -117,7 +115,7 @@
 
                     <div class="form-field">
                         <date-field
-                            label="publicacion"
+                            :label="$t('files.publication')"
                             name="public_date"
                             @update="onUpdateField"
                         />
@@ -125,7 +123,7 @@
 
                     <div class="form-field">
                         <editor-field
-                            label="descripcion"
+                            :label="$t('files.description')"
                             name="description"
                             @update="onUpdateField"
                         />
@@ -146,7 +144,8 @@ defineOptions({
     name: "FormComponent",
 });
 
-import { ref, onMounted, watch } from "vue";
+import { computed, ref, onMounted, watch } from "vue";
+import { trans } from "laravel-vue-i18n";
 import DialogHeaderComponent from "../../base/DialogHeaderComponent.vue";
 import BtnAddComponent from "../../btn/BtnAddComponent.vue";
 import BtnEditComponent from "../../btn/BtnEditComponent.vue";
@@ -199,7 +198,6 @@ const props = defineProps({
 const emits = defineEmits(["save"]);
 
 const upload = ref(false);
-const fullTitle = ref(null);
 const icon = ref(null);
 const showDialog = ref(false);
 const setDefault = ref(false);
@@ -244,13 +242,14 @@ const page = usePage();
 
 const type = ref("file");
 
-const cascading = ref({
+const cascading = computed(() => ({
     name: "location",
     input_type: "cascadingselects",
     fields: [
         {
             name: "category_id",
-            label: "categoria",
+            label: trans("files.category"),
+            labelKey: "files.category",
             dependsOn: [],
             url: "/categories",
             method: "get",
@@ -267,7 +266,8 @@ const cascading = ref({
         },
         {
             name: "subcategory_id",
-            label: "subcategoria",
+            label: trans("files.subcategory"),
+            labelKey: "files.subcategory",
             dependsOn: ["category_id"],
             url: "/publications-categories",
             method: "post",
@@ -280,16 +280,14 @@ const cascading = ref({
             scope: "whereSubcategory",
         },
     ],
-});
+}));
 
 onMounted(() => {
     if (props.object != null) {
-        fullTitle.value = `Editar ${props.title}`;
         icon.value = `img:${page.props.public_path}images/icon/${
             Dark.isActive ? "white" : "black"
         }-edit.png`;
     } else {
-        fullTitle.value = `Adicionar ${props.title}`;
         icon.value = "mdi-plus";
     }
 });
@@ -377,7 +375,7 @@ const save = async () => {
 
 const onUploaded = () => {
     emits("save");
-    success("fichero(s) adicionado(s) correctamente");
+    success(trans("files.uploaded_success"));
     showDialog.value = false;
     initForm();
 };

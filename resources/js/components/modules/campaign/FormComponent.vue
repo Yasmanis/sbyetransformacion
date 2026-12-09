@@ -1,7 +1,7 @@
 <template>
     <q-btn-component
         :tooltips="
-            defaultTooltips ? defaultTooltips : object ? 'editar' : 'adicionar'
+            defaultTooltips ? defaultTooltips : object ? $t('componentes.edit') : $t('componentes.add')
         "
         :icon="defaultIcon ? defaultIcon : icon"
         @click="showDialog = true"
@@ -18,7 +18,7 @@
             <dialog-header-component
                 :icon="icon"
                 :title="
-                    object ? `editar ${object['title']}` : `adicionar campaña`
+                    object ? `${$t('componentes.edit')} ${object['title']}` : $t('campaign.add')
                 "
                 closable
                 @close="showDialog = false"
@@ -28,7 +28,7 @@
                     <div class="row">
                         <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12">
                             <text-field
-                                label="titulo"
+                                :label="$t('fields.title')"
                                 name="title"
                                 :modelValue="formData.title"
                                 :othersProps="{
@@ -37,7 +37,7 @@
                                 @update="onUpdateField"
                             />
                             <text-field
-                                label="url"
+                                :label="$t('fields.url')"
                                 name="url"
                                 :modelValue="formData.url"
                                 :othersProps="{
@@ -58,7 +58,7 @@
                                 height="100px"
                                 width="100px"
                                 name="logo"
-                                label="logo"
+                                :label="$t('fields.logo')"
                                 @change="onUpdateField"
                             />
                         </div>
@@ -66,7 +66,7 @@
                     <div class="row q-mt-none">
                         <select-field
                             name="sections_id"
-                            label="secciones"
+                            :label="$t('fields.sections')"
                             :modelValue="formData.sections_id"
                             :multiple="true"
                             :othersProps="{
@@ -77,15 +77,15 @@
                             @update="onUpdateField"
                         />
                         <users-select-dialog-component
-                            label="usuarios"
+                            :label="$t('campaign.users')"
                             name="assigned_to_id"
                             :model-value="formData.assigned_to_id"
                             @update="onUpdateField"
                         />
                     </div>
                     <date-time-range-field
-                        start-label="fecha y hora de inicio"
-                        end-label="fecha y hora de terminacion"
+                        start-label-key="campaign.start"
+                        end-label-key="campaign.end"
                         :start-value="formData.start_at"
                         :end-value="formData.end_at"
                         :others-start-props="{

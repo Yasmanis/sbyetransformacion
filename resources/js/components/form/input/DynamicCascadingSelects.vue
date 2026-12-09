@@ -8,6 +8,7 @@
             <select-field
                 :name="select.name"
                 :label="select.label"
+                :label-key="select.labelKey"
                 :loading="select.loading"
                 :disable="select.disabled"
                 :options="select.options"

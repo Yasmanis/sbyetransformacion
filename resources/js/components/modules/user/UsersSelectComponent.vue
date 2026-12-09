@@ -17,7 +17,7 @@
                         <q-input
                             outlined
                             v-model="search"
-                            placeholder="filtrar"
+                            :placeholder="$t('tienda.comp.filter')"
                             clearable
                             dense
                         >
@@ -29,7 +29,7 @@
                 <q-item style="padding-right: 0px; padding-left: 0px">
                     <q-item-section>
                         <select-field
-                            label="rol"
+                            :label="$t('fields.role')"
                             :model-value="role"
                             :disable="
                                 selectedRole !== null &&

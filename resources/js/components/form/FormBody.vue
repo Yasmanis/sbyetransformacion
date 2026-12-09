@@ -8,7 +8,7 @@
             >
                 <text-field
                     v-model="formData[f.name]"
-                    :label="f.label"
+                    :label="f.label" :label-key="f.labelKey"
                     :name="f.name"
                     :othersProps="{
                         readonly: true,
@@ -19,7 +19,7 @@
                 <template v-else>
                     <text-field
                         v-model="formData[f.name]"
-                        :label="f.label"
+                        :label="f.label" :label-key="f.labelKey"
                         :name="f.name"
                         :autogrow="f.autogrow ?? false"
                         :othersProps="f.othersProps"
@@ -29,7 +29,7 @@
                     />
                     <number-field
                         v-model="formData[f.name]"
-                        :label="f.label"
+                        :label="f.label" :label-key="f.labelKey"
                         :name="f.name"
                         :othersProps="f.othersProps"
                         :modelValue="formData[f.name]"
@@ -38,7 +38,7 @@
                     />
                     <rating-field
                         v-model="formData[f.name]"
-                        :label="f.label"
+                        :label="f.label" :label-key="f.labelKey"
                         :name="f.name"
                         :modelValue="formData[f.name] ?? 0"
                         :othersProps="f.othersProps"
@@ -47,7 +47,7 @@
                     />
                     <image-field
                         v-model="formData[f.name]"
-                        :label="f.label"
+                        :label="f.label" :label-key="f.labelKey"
                         :name="f.name"
                         :othersProps="f.othersProps"
                         :modelValue="formData[f.name]"
@@ -56,7 +56,7 @@
                     />
                     <editor-field
                         v-model="formData[f.name]"
-                        :label="f.label"
+                        :label="f.label" :label-key="f.labelKey"
                         :name="f.name"
                         :othersProps="f.othersProps"
                         :modelValue="formData[f.name]"
@@ -65,7 +65,7 @@
                     />
                     <file-field
                         v-model="formData[f.name]"
-                        :label="f.label"
+                        :label="f.label" :label-key="f.labelKey"
                         :name="f.name"
                         :othersProps="f.othersProps"
                         :modelValue="formData[f.name]"
@@ -79,7 +79,7 @@
                     />
                     <users-select-dialog-component
                         :name="f.name"
-                        :label="f.label"
+                        :label="f.label" :label-key="f.labelKey"
                         :multiple="f.multiple"
                         :required="f.required"
                         :model-value="formData[f.name]"
@@ -87,7 +87,7 @@
                         v-else-if="f.type === 'users'"
                     />
                     <campaign-field
-                        :label="f.label"
+                        :label="f.label" :label-key="f.labelKey"
                         :name="f.name"
                         :campaign="formData['campaign_id']"
                         :sections="formData['sections_id']"
@@ -95,7 +95,7 @@
                         v-else-if="f.type === 'campaign'"
                     />
                     <subtitle-field
-                        :label="f.label"
+                        :label="f.label" :label-key="f.labelKey"
                         :name="f.name"
                         :objects="formData[f.name]"
                         :parent="object"
@@ -108,7 +108,7 @@
                         v-else-if="f.type === 'subtitles'"
                     />
                     <plane-field
-                        :label="f.label"
+                        :label="f.label" :label-key="f.labelKey"
                         :name="f.name"
                         :parent="formData"
                         @update="onUpdateField"
@@ -116,13 +116,13 @@
                     />
                     <periodicity-field
                         :name="f.name"
-                        :label="f.label"
+                        :label="f.label" :label-key="f.labelKey"
                         :modelValue="formData[f.name]"
                         @update="onUpdateField"
                         v-else-if="f.type === 'periodicity'"
                     />
                     <checkbox-field
-                        :label="f.label"
+                        :label="f.label" :label-key="f.labelKey"
                         :name="f.name"
                         :modelValue="formData[f.name]"
                         :othersProps="f.othersProps"
@@ -130,14 +130,14 @@
                         v-else-if="f.type === 'boolean'"
                     />
                     <uploader-field
-                        :label="f.label"
+                        :label="f.label" :label-key="f.labelKey"
                         :name="f.name"
                         :othersProps="f.othersProps"
                         @update="onUpdateField"
                         v-else-if="f.type === 'uploader'"
                     />
                     <select-field
-                        :label="f.label"
+                        :label="f.label" :label-key="f.labelKey"
                         :name="f.name"
                         :modelValue="formData[f.name]"
                         :options="f.options"
@@ -148,7 +148,7 @@
                         v-else-if="f.type === 'select'"
                     />
                     <date-field
-                        :label="f.label"
+                        :label="f.label" :label-key="f.labelKey"
                         :name="f.name"
                         v-model="formData[f.name]"
                         :othersProps="f.othersProps"
@@ -165,6 +165,8 @@
                         :end-name="f.endName"
                         :start-label="f.startLabel"
                         :end-label="f.endLabel"
+                        :start-label-key="f.startLabelKey"
+                        :end-label-key="f.endLabelKey"
                         :start-value="formData[f.startName]"
                         :end-value="formData[f.endName]"
                         :others-start-props="f.othersStartProps"
@@ -176,13 +178,15 @@
                         :end-name="f.endName"
                         :start-label="f.startLabel"
                         :end-label="f.endLabel"
+                        :start-label-key="f.startLabelKey"
+                        :end-label-key="f.endLabelKey"
                         :others-props="f.othersProps"
                         v-model:start="formData[f.startName]"
                         v-model:end="formData[f.endName]"
                         v-else-if="f.type === 'daterange'"
                     />
                     <password-field
-                        :label="f.label"
+                        :label="f.label" :label-key="f.labelKey"
                         :name="f.name"
                         :othersProps="f.othersProps"
                         @update="onUpdateField"
@@ -208,7 +212,7 @@
 
                     <table-field
                         v-model="formData[f.name]"
-                        :label="f.label"
+                        :label="f.label" :label-key="f.labelKey"
                         :name="f.name"
                         :columns="f.columns"
                         :rows="f.rows"
@@ -333,13 +337,15 @@ const setDefaultData = () => {
         } else if (f.type === "state") {
             let country = {
                 name: f.country?.name ?? "country_id",
-                label: f.country?.label ?? "pais",
+                label: f.country?.label,
+                labelKey: f.country?.labelKey ?? "fields.country",
                 modelValue: null,
                 othersProps: f.country?.othersProps ?? null,
             };
             let state = {
                 name: f.state?.name ?? "state_id",
-                label: f.state?.label ?? "estado",
+                label: f.state?.label,
+                labelKey: f.state?.labelKey ?? "fields.state",
                 modelValue: null,
                 othersProps: f.state?.othersProps ?? null,
             };

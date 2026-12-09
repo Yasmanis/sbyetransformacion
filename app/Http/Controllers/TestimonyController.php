@@ -10,26 +10,41 @@ use Illuminate\Support\Facades\Storage;
 class TestimonyController extends Controller
 {
     public function index(Request $request)
-    {
-        $user = auth()->user();
-        if ($user->hasView('testimony')) {
-            $repository = new TestimonyRepository();
-            $repository->search($request->search);
-            $repository->filters($request->filters);
-            if (!$user->sa) {
-                $repository->where('user_id', '=', $user->id);
-            }
-            $sortBy = $request->sortBy;
-            $sortDirection = $request->sortDirection;
-            if (!isset($sortBy)) {
-                $sortBy = 'order';
-                $sortDirection = 'ASC';
-            }
-            $repository->orderBy($sortBy, $sortDirection);
-            return $this->data_index($repository, $request);
-        }
+{
+    $user = auth()->user();
+
+    if (!$user->hasView('testimony')) {
         return $this->deny_access($request);
     }
+
+    $repository = new TestimonyRepository();
+
+    $search = $request->input('search');
+    if (!empty($search)) {
+        $decoded = is_string($search) ? json_decode($search, true) : $search;
+
+        if (is_array($decoded)) {
+            if (isset($decoded['column']) && $decoded['column'] === 'title') {
+                $decoded['column'] = 'name';
+            }
+            $search = json_encode($decoded);
+        }
+    }
+    $repository->search($search);
+
+    $repository->filters($request->input('filters'));
+
+    if (!$user->sa) {
+        $repository->where('user_id', '=', $user->id);
+    }
+
+    $sortBy = $request->input('sortBy', 'order');
+    $sortDirection = strtoupper($request->input('sortDirection', 'ASC'));
+
+    $repository->orderBy($sortBy, $sortDirection);
+
+    return $this->data_index($repository, $request);
+}
 
     public function store(Request $request)
     {

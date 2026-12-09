@@ -7,8 +7,8 @@
             >
                 <q-input
                     name="old_password"
-                    label="contraseña actual"
-                    :rules="[(val) => !!val || 'requerido']"
+                    :label="resolvedOldLabel"
+                    :rules="[(val) => !!val || $t('validation.required')]"
                     :error="oldPwd !== null"
                     :error-message="oldPwd"
                     :dense="dense"
@@ -29,7 +29,7 @@
                                 margin-bottom: 0px;
                             "
                         >
-                            <li style="list-style: none">requerido</li>
+                            <li style="list-style: none">{{ $t('validation.required') }}</li>
                         </ul>
                     </template>
                     <template v-slot:append>
@@ -51,7 +51,7 @@
             >
                 <q-input
                     :name="props.name"
-                    :label="props.label"
+                    :label="resolvedLabel"
                     :rules="fieldRules"
                     :error="errorPwd !== null"
                     :error-message="errorPwd"
@@ -64,8 +64,8 @@
                     class="full-width"
                     @update:model-value="onChangePassword"
                 >
-                    <template #label v-if="label">
-                        {{ label }}
+                    <template #label v-if="resolvedLabel">
+                        {{ resolvedLabel }}
                         <span class="text-red" v-if="othersProps?.required"
                             >*</span
                         >
@@ -107,11 +107,11 @@
                 <q-input
                     v-model="modelConfirm"
                     name="password_confirm"
-                    label="confirmar contraseña"
+                    :label="resolvedConfirmLabel"
                     :rules="[
-                        (val) => !!val || 'requerido',
+                        (val) => !!val || $t('validation.required'),
                         (val) =>
-                            val === model || 'las contraseñas no coinciden',
+                            val === model || $t('validation.passwords_mismatch'),
                     ]"
                     :error="errorConfirm !== null"
                     :error-message="errorConfirm"
@@ -124,7 +124,7 @@
                     @update:model-value="onChangeConfirm"
                 >
                     <template #label>
-                        confirmar contraseña
+                        {{ resolvedConfirmLabel }}
                         <span class="text-red" v-if="othersProps?.required"
                             >*</span
                         >
@@ -158,8 +158,8 @@
     <template v-else
         ><q-input
             name="old_password"
-            label="contraseña actual"
-            :rules="[(val) => !!val || 'requerido']"
+            :label="resolvedOldLabel"
+            :rules="[(val) => !!val || $t('validation.required')]"
             :error="oldPwd !== null"
             :error-message="oldPwd"
             :dense="dense"
@@ -174,7 +174,7 @@
         >
             <template #hint>
                 <ul style="padding: 0; margin-top: 0px; margin-bottom: 0px">
-                    <li style="list-style: none">requerido</li>
+                    <li style="list-style: none">{{ $t('validation.required') }}</li>
                 </ul>
             </template>
             <template v-slot:append>
@@ -187,7 +187,7 @@
         </q-input>
         <q-input
             :name="props.name"
-            :label="props.label"
+            :label="resolvedLabel"
             :rules="fieldRules"
             :error="errorPwd !== null"
             :error-message="errorPwd"
@@ -200,8 +200,8 @@
             class="full-width"
             @update:model-value="onChangePassword"
         >
-            <template #label v-if="label">
-                {{ label }}
+            <template #label v-if="resolvedLabel">
+                {{ resolvedLabel }}
                 <span class="text-red" v-if="othersProps?.required">*</span>
             </template>
             <template #hint v-if="fieldHelp?.length > 0">
@@ -226,10 +226,10 @@
         <q-input
             v-model="modelConfirm"
             name="password_confirm"
-            label="confirmar contraseña"
+            :label="resolvedConfirmLabel"
             :rules="[
-                (val) => !!val || 'requerido',
-                (val) => val === model || 'las contraseñas no coinciden',
+                (val) => !!val || $t('validation.required'),
+                (val) => val === model || $t('validation.passwords_mismatch'),
             ]"
             :error="errorConfirm !== null"
             :error-message="errorConfirm"
@@ -241,13 +241,13 @@
             class="full-width"
             @update:model-value="onChangeConfirm"
         >
-            <template #label v-if="label">
-                {{ label }}
+            <template #label v-if="resolvedConfirmLabel">
+                {{ resolvedConfirmLabel }}
                 <span class="text-red" v-if="othersProps?.required">*</span>
             </template>
             <template #hint>
                 <ul style="padding: 0; margin-top: 0px; margin-bottom: 0px">
-                    <li style="list-style: none">igual que la anterior</li>
+                    <li style="list-style: none">{{ $t('validation.same_as_previous') }}</li>
                 </ul>
             </template>
             <template v-slot:append>
@@ -261,6 +261,7 @@
 </template>
 
 <script setup>
+import { fieldLabel } from "../../../helpers/fieldLabel";
 import { onBeforeMount, onMounted, ref, computed, watch } from "vue";
 import { validations } from "../../../helpers/validations";
 import { usePage } from "@inertiajs/vue3";
@@ -270,6 +271,7 @@ defineOptions({
 });
 
 const props = defineProps({
+    labelKey: String,
     passwordValue: String,
     confirmValue: String,
     name: {
@@ -384,4 +386,21 @@ const onChangeOldPassword = (val) => {
 };
 
 defineExpose({ reset });
+const resolvedLabel = computed(() =>
+    fieldLabel({
+        name: props.name,
+        label: props.label,
+        labelKey: props.labelKey,
+    }),
+);
+const resolvedOldLabel = computed(() =>
+    fieldLabel({
+        name: "old_password",
+    }),
+);
+const resolvedConfirmLabel = computed(() =>
+    fieldLabel({
+        name: "password_confirm",
+    }),
+);
 </script>

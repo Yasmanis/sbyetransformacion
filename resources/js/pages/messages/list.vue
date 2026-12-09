@@ -31,7 +31,6 @@ const segment = computed(() => {
 const title = {
     field: "title",
     name: "title",
-    label: "titulo",
     align: "left",
     sortable: true,
     type: "text",
@@ -44,7 +43,6 @@ const title = {
 const message = {
     field: "message",
     name: "message",
-    label: "mensaje",
     align: "left",
     sortable: true,
     type: "editor",
@@ -57,7 +55,6 @@ const message = {
 const created = {
     field: "created_at",
     name: "created_at",
-    label: "fecha",
     align: "left",
     sortable: true,
     type: "date",
@@ -78,7 +75,6 @@ const datetimerange = {
 const importance = {
     field: "importance",
     name: "importance",
-    label: "importancia",
     align: "left",
     sortable: true,
     type: "select",
@@ -104,7 +100,6 @@ const importance = {
 const sections = {
     field: "sections_id",
     name: "sections_id",
-    label: "secciones",
     type: "select",
     othersProps: {
         url_to_options: "/category-nomenclatures/panels",
@@ -116,20 +111,17 @@ const sections = {
 const sections_str = {
     field: "sections_str",
     name: "sections_str",
-    label: "secciones",
     align: "left",
     type: "text",
 };
 
 const users = {
     name: "users_id",
-    label: "este aviso es para",
     type: "users",
 };
 
 const client = {
     name: "assigned_to",
-    label: "cliente asociado",
     type: "users",
     multiple: false,
     required: false,
@@ -138,7 +130,6 @@ const client = {
 const actions = {
     field: "actions",
     name: "actions",
-    label: "Acciones",
     type: "actions",
     width: "100px",
 };

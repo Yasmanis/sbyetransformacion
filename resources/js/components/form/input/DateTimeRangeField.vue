@@ -6,7 +6,7 @@
         >
             <date-time-field
                 :name="startName"
-                :label="startLabel"
+                :label="resolvedStartLabel"
                 :modelValue="startDate"
                 :end-date="
                     endDate
@@ -26,7 +26,7 @@
         >
             <date-time-field
                 :name="endName"
-                :label="endLabel"
+                :label="resolvedEndLabel"
                 :modelValue="endDate"
                 :start-date="
                     startDate
@@ -44,6 +44,7 @@
 </template>
 
 <script setup>
+import { fieldLabel } from "../../../helpers/fieldLabel";
 import { ref, onMounted, computed } from "vue";
 import { date } from "quasar";
 import DateTimeField from "./DateTimeField.vue";
@@ -55,6 +56,8 @@ defineOptions({
 });
 
 const props = defineProps({
+    endLabelKey: String,
+    startLabelKey: String,
     startName: {
         type: String,
         default: "start_at",
@@ -119,4 +122,18 @@ const onUpdateDates = () => {
     emits("update", props.startName, startDate.value);
     emits("update", props.endName, endDate.value);
 };
+const resolvedStartLabel = computed(() =>
+    fieldLabel({
+        name: props.startName,
+        label: props.startLabel,
+        labelKey: props.startLabelKey,
+    }),
+);
+const resolvedEndLabel = computed(() =>
+    fieldLabel({
+        name: props.endName,
+        label: props.endLabel,
+        labelKey: props.endLabelKey,
+    }),
+);
 </script>

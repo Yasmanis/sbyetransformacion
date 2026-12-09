@@ -8,7 +8,7 @@
             >
                 <text-field
                     v-model="formData[f.name]"
-                    :label="f.label"
+                    :label="f.label" :label-key="f.labelKey"
                     :name="f.name"
                     :othersProps="f.othersProps"
                     :modelValue="formData[f.name]"
@@ -17,7 +17,7 @@
                 />
                 <editor-field
                     v-model="formData[f.name]"
-                    :label="f.label"
+                    :label="f.label" :label-key="f.labelKey"
                     :name="f.name"
                     :othersProps="f.othersProps"
                     :modelValue="formData[f.name]"
@@ -26,7 +26,7 @@
                 />
                 <file-field
                     v-model="formData[f.name]"
-                    :label="f.label"
+                    :label="f.label" :label-key="f.labelKey"
                     :name="f.name"
                     :othersProps="f.othersProps"
                     :modelValue="formData[f.name]"
@@ -40,7 +40,7 @@
                 />
                 <users-select-dialog-component
                     :name="f.name"
-                    :label="f.label"
+                    :label="f.label" :label-key="f.labelKey"
                     :multiple="f.multiple"
                     :required="f.required"
                     :model-value="formData[f.name]"
@@ -48,7 +48,7 @@
                     v-else-if="f.type === 'users'"
                 />
                 <campaign-field
-                    :label="f.label"
+                    :label="f.label" :label-key="f.labelKey"
                     :name="f.name"
                     :campaign="formData['campaign_id']"
                     :sections="formData['sections_id']"
@@ -57,13 +57,13 @@
                 />
                 <periodicity-field
                     :name="f.name"
-                    :label="f.label"
+                    :label="f.label" :label-key="f.labelKey"
                     :modelValue="formData[f.name]"
                     @update="onUpdateField"
                     v-else-if="f.type === 'periodicity'"
                 />
                 <checkbox-field
-                    :label="f.label"
+                    :label="f.label" :label-key="f.labelKey"
                     :name="f.name"
                     :modelValue="formData[f.name]"
                     :othersProps="f.othersProps"
@@ -71,14 +71,14 @@
                     v-else-if="f.type === 'boolean'"
                 />
                 <uploader-field
-                    :label="f.label"
+                    :label="f.label" :label-key="f.labelKey"
                     :name="f.name"
                     :othersProps="f.othersProps"
                     @update="onUpdateField"
                     v-else-if="f.type === 'uploader'"
                 />
                 <select-field
-                    :label="f.label"
+                    :label="f.label" :label-key="f.labelKey"
                     :name="f.name"
                     :modelValue="formData[f.name]"
                     :options="f.options"
@@ -89,7 +89,7 @@
                     v-else-if="f.type === 'select'"
                 />
                 <date-field
-                    :label="f.label"
+                    :label="f.label" :label-key="f.labelKey"
                     :name="f.name"
                     v-model="formData[f.name]"
                     :othersProps="f.othersProps"
@@ -100,6 +100,8 @@
                     :end-name="f.endName"
                     :start-label="f.startLabel"
                     :end-label="f.endLabel"
+                    :start-label-key="f.startLabelKey"
+                    :end-label-key="f.endLabelKey"
                     :start-value="formData[f.startName]"
                     :end-value="formData[f.endName]"
                     :others-start-props="f.othersStartProps"
@@ -107,7 +109,7 @@
                     v-else-if="f.type === 'datetimerangefield'"
                 />
                 <password-field
-                    :label="f.label"
+                    :label="f.label" :label-key="f.labelKey"
                     :name="f.name"
                     :othersProps="f.othersProps"
                     @update="onUpdateField"

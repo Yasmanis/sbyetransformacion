@@ -1,7 +1,7 @@
 <template>
     <q-btn-component
         icon="grid_view"
-        tooltips="familias"
+        :tooltips="$t('publication_subcategory.families')"
         :disable="!hasFamilies"
         @click="showDialog = true"
     />
@@ -16,7 +16,7 @@
         <q-card style="width: 800px">
             <dialog-header-component
                 icon="grid_view"
-                title="familias"
+                :title="$t('publication_subcategory.families')"
                 closable
                 @close="showDialog = false"
             >
@@ -28,7 +28,7 @@
                 <q-form ref="formRef" greedy class="q-gutter-y-md">
                     <select-field
                         name="family_id"
-                        label="familia"
+                        :label="$t('publication_subcategory.family')"
                         option-label="name"
                         option-value="id"
                         :model-value="formData.family_id"
@@ -58,7 +58,7 @@
                     <template v-else>
                         <text-field
                             name="name"
-                            label="familia"
+                            :label="$t('publication_subcategory.family')"
                             :model-value="formData.name"
                             :othersProps="{
                                 required: true,
@@ -67,7 +67,7 @@
                         >
                             <template #after>
                                 <q-btn-component
-                                    tooltips="volver"
+                                    :tooltips="$t('publication_subcategory.back')"
                                     icon="mdi-keyboard-backspace"
                                     @click="onAlternateFam"
                                 />
@@ -76,7 +76,7 @@
 
                         <editor-field
                             name="description"
-                            label="descripcion"
+                            :label="$t('fields.description')"
                             :model-value="formData.description"
                             @update="(name, val) => (formData[name] = val)"
                         />
@@ -99,7 +99,7 @@
             <q-separator />
             <q-card-actions align="right">
                 <q-btn-component
-                    tooltips="guardar"
+                    :tooltips="$t('componentes.save')"
                     icon="mdi-content-save-outline"
                     class="r-position"
                     @click="save"

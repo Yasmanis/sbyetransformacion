@@ -23,7 +23,7 @@
                                     name="mdi-file-account-outline"
                                     size="22px"
                                 />
-                                modulos
+                                {{ $t("modules.modulos") }}
                             </div>
                         </section>
                         <q-input
@@ -60,7 +60,10 @@
                             @click="handleSort(col.name)"
                             class="cursor-pointer"
                         >
-                            {{ col.label }}
+                            {{
+                                col.label ??
+                                $t(col.labelKey ?? `fields.${col.name}`)
+                            }}
                             <q-icon
                                 :name="
                                     sortOrder === 'asc'
@@ -126,7 +129,11 @@
                                         :name="getIcon(props.row)"
                                         size="xs"
                                     />
-                                    {{ props.row.plural_label }}
+                                    {{
+                                        $t(
+                                            `modules.${props.row.plural_label.toLowerCase()}`,
+                                        )
+                                    }}
                                 </span>
                             </div>
                         </q-td>
@@ -160,7 +167,6 @@ const loading = ref(false);
 const columns = [
     {
         name: "plural_label",
-        label: "nombre",
         align: "left",
     },
 ];

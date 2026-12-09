@@ -21,13 +21,13 @@
                 >
                     <div class="doc-card-title bg-primary text-white">
                         <q-icon name="mdi-file-account-outline" size="22px" />
-                        mis documentos
+                        $t('documents.mine')
                     </div>
                 </section>
                 <q-input
                     v-model="filters.name"
                     dense
-                    placeholder="buscar archivos..."
+                    :placeholder="$t('documents.search_placeholder')"
                     class="col"
                     clearable
                     style="max-width: 300px"
@@ -58,12 +58,12 @@
                 />
                 <q-btn-component
                     icon="mdi-expand-all-outline"
-                    tooltips="expandir todo"
+                    :tooltips="$t('documents.expand_all')"
                     @click="expandAll"
                 />
                 <q-btn-component
                     icon="mdi-collapse-all-outline"
-                    tooltips="contraer todo"
+                    :tooltips="$t('documents.collapse_all')"
                     @click="collapseAll"
                 /><filter-component
                     :fields="filterFields"
@@ -71,7 +71,7 @@
                     v-if="filterFields.length > 0"
                 />
                 <q-btn-component
-                    :tooltips="props.inFullscreen ? 'restaurar' : 'maximizar'"
+                    :tooltips="props.inFullscreen ? $t('table.restore') : $t('table.maximize')"
                     :icon="
                         props.inFullscreen ? 'fullscreen_exit' : 'fullscreen'
                     "
@@ -91,7 +91,7 @@
                     @click="handleSort(col.name)"
                     class="cursor-pointer"
                 >
-                    {{ col.label }}
+                    {{ col.label ?? $t(col.labelKey ?? `fields.${col.name}`) }}
                     <q-icon
                         v-if="sortBy === col.name"
                         :name="
@@ -339,18 +339,18 @@ const columns = [
     },
     {
         name: "name",
-        label: "nombre",
+        labelKey: "fields.name",
         align: "left",
         width: "250px",
     },
     {
         name: "size",
-        label: "tamaño",
+        labelKey: "fields.size_str",
         align: "left",
     },
     {
         name: "updated_at",
-        label: "modificado",
+        labelKey: "fields.updated_at",
         align: "left",
     },
     {
@@ -366,13 +366,13 @@ const filterFields = [
     {
         field: "created_at",
         name: "created_at",
-        label: "fecha",
+        labelKey: "fields.created_at",
         type: "date",
     },
     {
         field: "size",
         name: "size",
-        label: "tamaño",
+        labelKey: "fields.size_str",
         type: "range_size",
     },
 ];

@@ -1,7 +1,7 @@
 <template>
     <select-field
         :name="parent.name"
-        :label="parent.label"
+        :label="parent.label" :label-key="parent.labelKey"
         :modelValue="parentModel"
         :othersProps="parent.othersProps ?? null"
         @update="onUpdateParent"
@@ -9,7 +9,7 @@
     <select-field
         :disable="!parentModel"
         :name="child.name"
-        :label="child.label"
+        :label="child.label" :label-key="child.labelKey"
         :modelValue="childModel"
         :othersProps="{
             ...child.othersProps,

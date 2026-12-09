@@ -1,7 +1,7 @@
 <template>
     <q-btn-component
         icon="mdi-image-outline"
-        tooltips="portada"
+        :tooltips="$t('files.cover')"
         :disable="object?.type?.startsWith('image/')"
         @click="showDialog = true"
     />
@@ -15,7 +15,7 @@
         <q-card style="width: 350px">
             <dialog-header-component
                 icon="mdi-image-outline"
-                title="portada"
+                :title="$t('files.cover')"
                 closable
                 @close="showDialog = false"
             />
@@ -24,7 +24,7 @@
                     <image-field
                         name="poster"
                         :ratio="16 / 9"
-                        :label="isInTheMedia ? 'poster publico' : null"
+                        ::label="isInTheMedia ? $t('files.public_poster') : null"
                         :modelValue="
                             object.poster
                                 ? `${page.props.public_path}storage/${object.poster}`
@@ -34,7 +34,7 @@
                     />
                     <image-field
                         name="poster_2"
-                        label="poster privado"
+                        :label="$t('files.private_poster')"
                         :ratio="16 / 9"
                         :modelValue="
                             object.poster_2

@@ -37,7 +37,7 @@
             <q-item-section avatar>
                 <q-icon name="mdi-home" />
             </q-item-section>
-            <q-item-section class="text-lowercase">Inicio</q-item-section>
+            <q-item-section class="text-lowercase">{{ $t('menu.home') }}</q-item-section>
             <q-tooltip-component
                 title="Inicio"
                 anchor="center right"
@@ -87,7 +87,7 @@
                     </q-item-section>
                     <q-item-section>
                         <q-item-label lines="1">
-                            {{ prop.node.plural_label }}
+                            {{ $t(`modules.${prop.node.plural_label.toLowerCase()}`) }}
                             <q-tooltip-component
                                 title="liberacion emocional la puerta para vivir en plenitud"
                                 v-if="prop.node.plural_label === 'video-libro'"
@@ -114,7 +114,6 @@
 import { computed, onBeforeMount, onMounted, ref, watch } from "vue";
 import QTooltipComponent from "../base/QTooltipComponent.vue";
 import { router, usePage } from "@inertiajs/vue3";
-import { logout } from "../../services/auth";
 import { Dark, Screen } from "quasar";
 import {
     getActiveModule,

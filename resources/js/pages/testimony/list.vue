@@ -22,7 +22,6 @@ defineOptions({
 const title = {
     field: "title",
     name: "title",
-    label: "titulo",
     align: "left",
     sortable: true,
     type: "text",
@@ -31,7 +30,6 @@ const title = {
 const volumes = {
     field: "book_volume",
     name: "book_volume",
-    label: "tomo",
     type: "select",
     align: "left",
     options: [
@@ -56,7 +54,6 @@ const searchFields = [
     {
         field: "name_to_show",
         name: "name_to_show",
-        label: "nombre a mostrar",
         type: "text",
     },
 ];
@@ -64,7 +61,6 @@ const searchFields = [
 const filterFields = [
     {
         name: "type",
-        label: "tipo",
         type: "select",
         options: [
             {
@@ -79,12 +75,11 @@ const filterFields = [
     },
     {
         name: "public_access",
-        label: "publicado",
+        labelKey: "fields.published",
         type: "boolean",
     },
     {
         name: "anonimous",
-        label: "anonimo",
         type: "boolean",
     },
     volumes,
@@ -93,7 +88,6 @@ const filterFields = [
 if (usePage().props.auth.user.sa) {
     filterFields.push({
         name: "user_id",
-        label: "usuario",
         type: "select",
         othersProps: {
             url_to_options: "/users",

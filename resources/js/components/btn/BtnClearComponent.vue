@@ -1,5 +1,9 @@
 <template>
-    <q-btn-component :tooltips="tooltips" icon="mdi-eraser" @click="onClick" />
+    <q-btn-component
+        :tooltips="tooltips ?? $t('table.clear_all')"
+        icon="mdi-eraser"
+        @click="onClick"
+    />
 </template>
 
 <script setup>
@@ -11,7 +15,7 @@ defineOptions({
 const props = defineProps({
     tooltips: {
         type: String,
-        default: "limpiar todo",
+        default: undefined,
     },
 });
 

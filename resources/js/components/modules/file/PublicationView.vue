@@ -3,7 +3,7 @@
         <q-card style="width: 350px">
             <dialog-header-component
                 icon="mdi-eye-outline"
-                title="vista de publicacion"
+                :title="$t('file.publication_view')"
                 closable
                 @close="dialogModel = false"
             />

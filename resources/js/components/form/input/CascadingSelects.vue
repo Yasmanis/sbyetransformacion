@@ -2,7 +2,7 @@
     <div class="row full-width">
         <div v-for="select in selects" :key="select.name" class="col-12">
             <select-field
-                :label="select.label"
+                :label="select.label" :label-key="select.labelKey"
                 :name="select.name"
                 :othersProps="select.othersProps"
                 :filterable="true"

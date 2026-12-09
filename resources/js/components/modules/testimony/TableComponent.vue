@@ -17,19 +17,19 @@
                 (numberOfRows) =>
                     `${numberOfRows} ${
                         numberOfRows > 1
-                            ? 'registros seleccionados'
-                            : 'registro seleccionado'
+                            ? $t('table.selected_many')
+                            : $t('table.selected_one')
                     }`
             "
             :no-data-label="
                 $page.props.search
-                    ? 'no existen coincidencias'
-                    : 'no existen datos'
+                    ? $t('table.no_search')
+                    : $t('table.no_data')
             "
-            rows-per-page-label="registros por paginas"
+            :rows-per-page-label="$t('table.rows_per_page')"
             :pagination-label="
                 (firstRowIndex, endRowIndex, totalRowsNumber) =>
-                    `${firstRowIndex} - ${endRowIndex} de ${totalRowsNumber}`
+                    `${firstRowIndex} - ${endRowIndex} ${$t('table.of')} ${totalRowsNumber}`
             "
             @request="onRequest"
         >
@@ -40,7 +40,7 @@
                     >
                         <div class="doc-card-title bg-primary text-white">
                             <q-icon :name="current_module?.ico" size="22px" />
-                            {{ current_module?.plural_label }}
+                            {{ $t(`modules.${current_module?.plural_label.toLowerCase()}`) }}
                         </div>
                     </section>
                     <q-space />
@@ -53,7 +53,7 @@
                         />
                         <sort-elements-component
                             model="Testimony"
-                            tooltips="ordenar testimonios"
+                            :tooltips="$t('table.sort_testimonies')"
                             v-if="has_edit"
                         />
                         <btn-reload-component @click="onRequest" />
@@ -124,7 +124,15 @@
                     v-if="props.col.type !== 'hidden'"
                     :width="props.col.width"
                 >
-                    {{ props.col.name !== "actions" ? props.col.label : "" }}
+                    {{
+                        props.col.name !== "actions"
+                            ? (props.col.label ??
+                              $t(
+                                  props.col.labelKey ??
+                                      `fields.${props.col.name}`,
+                              ))
+                            : ""
+                    }}
                 </q-th>
             </template>
 
@@ -148,14 +156,14 @@
                                 )
                             "
                             v-if="props.row.amazon_image"
-                            ><q-tooltip-component title="click para ampliar"
+                            ><q-tooltip-component :title="$t('table.click_to_enlarge')"
                         /></q-img>
                         <q-icon
                             name="mdi-help-circle-outline"
                             size="50px"
                             v-else
                             ><q-tooltip-component
-                                title="no existe imagen para este testimonio"
+                                :title="$t('table.no_image')"
                         /></q-icon>
                     </template>
                     <template v-else-if="props.col.type === 'boolean'">
@@ -166,14 +174,14 @@
                             :color="props.value ? 'black' : 'blue-2'"
                             :text-color="props.value ? 'white' : 'black'"
                             :icon="props.value ? 'check' : 'error'"
-                            :label="props.value ? 'Si' : 'No'"
+                            ::label="$t(props.value ? 'values.yes' : 'values.no')"
                         />
                     </template>
                     <template v-else-if="props.col.name === 'message'">
                         <q-btn-component
                             icon="mdi-message-video"
                             color="primary"
-                            tooltips="reproducir mensaje"
+                            :tooltips="$t('table.play_message')"
                             flat
                             dense
                             square
@@ -236,7 +244,7 @@
                             >
                                 <q-item-section v-if="col.name !== 'actions'">
                                     <q-item-label v-if="col.type !== 'avatar'">
-                                        {{ col.label }}
+                                        {{ col.label ?? $t(col.labelKey ?? `fields.${col.name}`) }}
                                     </q-item-label>
                                     <q-item-label
                                         v-if="col.type === 'avatar'"
@@ -256,14 +264,14 @@
                                             "
                                             v-if="props.row.amazon_image"
                                             ><q-tooltip-component
-                                                title="click para ampliar"
+                                                :title="$t('table.click_to_enlarge')"
                                         /></q-img>
                                         <q-icon
                                             name="mdi-help-circle-outline"
                                             size="50px"
                                             v-else
                                             ><q-tooltip-component
-                                                title="no existe imagen para este testimonio"
+                                                :title="$t('table.no_image')"
                                         /></q-icon>
                                     </q-item-label>
                                     <q-item-label
@@ -282,7 +290,7 @@
                                             :icon="
                                                 col.value ? 'check' : 'error'
                                             "
-                                            :label="col.value ? 'Si' : 'No'"
+                                            ::label="$t(col.value ? 'values.yes' : 'values.no')"
                                         />
                                     </q-item-label>
                                     <q-item-label
@@ -292,7 +300,7 @@
                                         <q-btn-component
                                             icon="mdi-message-video"
                                             color="primary"
-                                            tooltips="reproducir mensaje"
+                                            :tooltips="$t('table.play_message')"
                                             flat
                                             dense
                                             square
@@ -413,7 +421,7 @@ const columns = ref([
     {
         field: "name",
         name: "name",
-        label: "titulo",
+        labelKey: "fields.title",
         align: "left",
         required: true,
         sortable: true,
@@ -422,14 +430,14 @@ const columns = ref([
     {
         field: "message",
         name: "message",
-        label: "mensaje",
+        labelKey: "fields.message",
         align: "left",
         type: "longtext",
     },
     {
         field: "book_volume",
         name: "book_volume",
-        label: "tomo",
+        labelKey: "fields.book_volume",
         align: "left",
         type: "text",
         format: (val) => {
@@ -439,28 +447,28 @@ const columns = ref([
     {
         field: "public_access",
         name: "public_access",
-        label: "publicado",
+        labelKey: "fields.published",
         type: "boolean",
         align: "center",
     },
     {
         field: "anonimous",
         name: "anonimous",
-        label: "anonimo",
+        labelKey: "fields.anonimous",
         type: "boolean",
         align: "center",
     },
     {
         field: "name_to_show",
         name: "name_to_show",
-        label: "nombre mostrar",
+        labelKey: "fields.name_to_show",
         align: "left",
         type: "text",
     },
     {
         field: "msg_to_admin",
         name: "msg_to_admin",
-        label: "mensaje admin",
+        labelKey: "fields.msg_to_admin",
         align: "left",
         type: "text",
     },
@@ -470,7 +478,7 @@ if (sa.value) {
     columns.value.push({
         field: "user_name",
         name: "user_name",
-        label: "usuario",
+        labelKey: "fields.username",
         align: "left",
         type: "text",
     });
@@ -479,7 +487,7 @@ if (sa.value) {
 columns.value.push({
     field: "actions",
     name: "actions",
-    label: "Acciones",
+    labelKey: "fields.actions",
     type: "actions",
     width: 130,
 });

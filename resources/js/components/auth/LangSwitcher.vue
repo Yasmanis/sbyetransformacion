@@ -15,7 +15,7 @@
                     </q-item-section>
                     <q-item-section>
                         <q-item-label>
-                            {{ l.label }}
+                            {{ $t(`language.${l.value}`) }}
                         </q-item-label>
                     </q-item-section>
                 </q-item>
@@ -126,9 +126,7 @@ watch(
 );
 
 onMounted(() => {
-    const locale = normalizeLocale(
-        getActiveLanguage() || page.props.locale,
-    );
+    const locale = normalizeLocale(getActiveLanguage() || page.props.locale);
 
     currentLocale.value = locale;
     persistLocale(locale);

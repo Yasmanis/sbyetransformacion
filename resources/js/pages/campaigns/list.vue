@@ -24,7 +24,7 @@ defineOptions({
 const logo = {
     field: "logo",
     name: "logo",
-    label: "",
+    labelKey: "fields.campaign_logo",
     align: "left",
     type: "image",
 };
@@ -32,7 +32,6 @@ const logo = {
 const name = {
     field: "title",
     name: "title",
-    label: "titulo",
     align: "left",
     sortable: true,
     type: "text",
@@ -46,7 +45,6 @@ const name = {
 const start = {
     field: "start_at",
     name: "start_at",
-    label: "inicio",
     align: "left",
     sortable: true,
     type: "date",
@@ -55,7 +53,6 @@ const start = {
 const end = {
     field: "end_at",
     name: "end_at",
-    label: "fin",
     align: "left",
     sortable: true,
     type: "date",
@@ -64,7 +61,6 @@ const end = {
 const sections = {
     field: "sections",
     name: "sections",
-    label: "secciones",
     align: "left",
     type: "text",
 };
@@ -72,7 +68,6 @@ const sections = {
 const created = {
     field: "created_by",
     name: "created_by",
-    label: "creada por",
     align: "left",
     type: "select",
     othersProps: {
@@ -94,7 +89,6 @@ const columns = [
     {
         field: "actions",
         name: "actions",
-        label: "Acciones",
         type: "actions",
         width: 100,
     },

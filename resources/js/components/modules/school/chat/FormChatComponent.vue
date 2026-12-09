@@ -121,11 +121,11 @@
                     <editor-field
                         v-model="formData.message"
                         name="message"
-                        label="mensaje"
+                        :label="$t('fields.message')"
                         @update="onUpdateField"
                     />
                     <uploader-field
-                        label="adjuntos"
+                        :label="$t('componentes.attachments')"
                         :formFields="[
                             {
                                 name: 'msg',

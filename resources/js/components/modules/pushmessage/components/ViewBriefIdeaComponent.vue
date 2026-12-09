@@ -8,7 +8,7 @@
                     data.title
                 }}</q-toolbar-title>
                 <q-btn-component
-                    tooltips="configurar notificacion"
+                    :tooltips="$t('pushmessage.configure_notification')"
                     icon="mdi-cog-outline"
                 >
                     <q-menu ref="menuConfig">
@@ -23,7 +23,7 @@
                                     <text-field
                                         name="by"
                                         type="number"
-                                        label="por"
+                                        :label="$t('pushmessage.by')"
                                         :model-value="formData.config.by"
                                         @update="onUpdate"
                                         :othersProps="{
@@ -34,7 +34,7 @@
                                         name="period"
                                         :model-value="formData.config.period"
                                         class="q-mt-sm"
-                                        label="periodo"
+                                        :label="$t('pushmessage.period')"
                                         dense
                                         :filterable="false"
                                         options-dense
@@ -67,7 +67,7 @@
                                 <q-btn
                                     class="full-width"
                                     no-caps
-                                    label="desactivar"
+                                    :label="$t('pushmessage.deactivate')"
                                     color="primary"
                                     @click="disableNotification"
                                 />
@@ -110,7 +110,7 @@
                         <q-btn-component
                             icon="mdi-video"
                             class="absolute-bottom-right q-ma-xs"
-                            tooltips="ver video"
+                            :tooltips="$t('pushmessage.watch_video')"
                             @click="dialogVideo = true"
                             v-if="data.video"
                         />
@@ -122,7 +122,7 @@
 
     <confirm-component
         iconHeader="mdi-bell-off-outline"
-        title="desactivar notificaciones"
+        :title="$t('pushmessage.deactivate_notifications')"
         message="contempla la opcion de silenciar estas notificaciones <br/> las ideas breves de sbye transformacion son una forma<br/> sencilla y facil de aprender lo mas importante"
         :show="show"
         width="500px"
@@ -142,7 +142,7 @@
                     />
                 </q-responsive>
                 <q-btn
-                    label="cerrar"
+                    :label="$t('tienda.comp.close')"
                     no-caps
                     color="primary"
                     outline

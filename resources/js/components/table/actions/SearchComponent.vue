@@ -5,7 +5,7 @@
             dense
             options-dense
             :options="columns"
-            label="columna"
+            :label="$t('search.column')"
             emit-value
             map-options
             option-value="name"
@@ -18,7 +18,11 @@
             dense
             options-dense
             :options="conditions"
-            :label="columns.length == 1 ? columns[0].label : 'condicion'"
+            :label="
+                columns.length == 1
+                    ? columns[0].label
+                    : $t('search.condition')
+            "
             emit-value
             map-options
             hide-bottom-space
@@ -30,7 +34,7 @@
             v-model="currentQuery"
             :error="querySearchError"
             :error-message="querySearchMsg"
-            label="frase"
+            :label="$t('search.phrase')"
             dense
             hide-bottom-space
             @keyup.enter="search"
@@ -43,13 +47,16 @@
                     class="cursor-pointer"
                     @click="reset"
                 >
-                    <q-tooltip-component class="bg-brown" title="limpiar" />
+                    <q-tooltip-component
+                        class="bg-brown"
+                        :title="$t('tienda.comp.clear')"
+                    />
                 </q-icon>
             </template>
             <template v-slot:after>
                 <q-btn-component
                     :round="false"
-                    tooltips="buscar"
+                    :tooltips="$t('search.action')"
                     flat
                     dense
                     size="md"
@@ -62,7 +69,7 @@
     <q-btn-group v-else outline>
         <q-btn-component
             :round="false"
-            tooltips="buscar"
+            :tooltips="$t('search.action')"
             outline
             icon="search"
             size="md"
@@ -74,7 +81,10 @@
             v-if="$page.props.search"
             @click="reset"
         >
-            <q-tooltip-component class="bg-brown" title="limpiar" />
+            <q-tooltip-component
+                class="bg-brown"
+                :title="$t('tienda.comp.clear')"
+            />
         </q-btn>
     </q-btn-group>
 
@@ -82,7 +92,7 @@
         <q-card>
             <dialog-header-component
                 icon="search"
-                title="configuracion de busqueda"
+                :title="$t('search.configuration')"
                 closable
                 @close="showDialog = false"
             />
@@ -92,7 +102,7 @@
                     dense
                     options-dense
                     :options="columns"
-                    label="columna"
+                    :label="$t('search.column')"
                     emit-value
                     map-options
                     style="min-width: 150px"
@@ -105,7 +115,9 @@
                     options-dense
                     :options="conditions"
                     :label="
-                        columns.length == 1 ? columns[0].label : 'condicion'
+                        columns.length == 1
+                            ? columns[0].label
+                            : $t('search.condition')
                     "
                     emit-value
                     map-options
@@ -114,7 +126,7 @@
                 />
                 <q-input
                     v-model="currentQuery"
-                    label="frase"
+                    :label="$t('search.phrase')"
                     dense
                     style="min-width: 150px"
                     :error="querySearchError"
@@ -127,17 +139,22 @@
                 <q-btn
                     flat
                     color="secondary"
-                    label="buscar"
+                    :label="$t('search.action')"
                     @click="search()"
                 />
                 <q-btn
                     flat
-                    label="limpiar"
+                    :label="$t('tienda.comp.clear')"
                     color="brown"
                     @click="reset"
                     v-if="searched"
                 />
-                <q-btn flat label="cerrar" color="red" v-close-popup />
+                <q-btn
+                    flat
+                    :label="$t('tienda.comp.close')"
+                    color="red"
+                    v-close-popup
+                />
             </q-card-actions>
         </q-card>
     </q-dialog>
@@ -151,6 +168,8 @@ import QTooltipComponent from "../../base/QTooltipComponent.vue";
 import { useQuasar } from "quasar";
 import { errorValidation } from "../../../helpers/notifications";
 import { usePage } from "@inertiajs/vue3";
+import { trans } from "laravel-vue-i18n";
+import { fieldLabel } from "../../../helpers/fieldLabel";
 defineOptions({
     name: "SearchComponent",
 });
@@ -173,42 +192,50 @@ const showDialog = ref(false);
 
 const page = usePage();
 
-const conditions = [
+const conditions = computed(() => [
     {
-        label: "igual",
+        label: trans("search.equals"),
         value: "=",
     },
     {
-        label: "diferente",
+        label: trans("search.not_equals"),
         value: "!=",
     },
     {
-        label: "comienza con",
+        label: trans("search.starts_with"),
         value: "start",
     },
     {
-        label: "termina en",
+        label: trans("search.ends_with"),
         value: "end",
     },
     {
-        label: "contiene",
+        label: trans("search.contains"),
         value: "like",
     },
     {
-        label: "no contiene",
+        label: trans("search.not_contains"),
         value: "not like",
     },
-];
-const columns = ref([]);
+]);
+const columns = computed(() =>
+    props.fields.map((f) => ({
+        label: fieldLabel({
+            name: f.name,
+            label: f.label,
+            labelKey: f.labelKey,
+        }),
+        value: f.name,
+    })),
+);
 const currentColumn = ref(null);
-const currentCondition = ref({
-    label: "contiene",
-    value: "like",
-});
+const currentCondition = ref(
+    conditions.value.find((c) => c.value === "like"),
+);
 const currentQuery = ref(null);
 
 const querySearchError = ref(false);
-const querySearchMsg = ref("requerido");
+const querySearchMsg = computed(() => trans("search.required"));
 
 const searchProps = computed(() => {
     return page.props.search;
@@ -219,23 +246,34 @@ watch(searchProps, (n) => {
 });
 
 onBeforeMount(() => {
-    columns.value = props.fields.map((f) => {
-        return {
-            label: f.label,
-            value: f.name,
-        };
-    });
     setValuesOnLoad();
+});
+
+watch(columns, (cols) => {
+    if (!currentColumn.value) return;
+    const name =
+        typeof currentColumn.value === "object"
+            ? currentColumn.value.value
+            : currentColumn.value;
+    const found = cols.find((c) => c.value === name);
+    if (found) currentColumn.value = found;
+});
+
+watch(conditions, (list) => {
+    if (!currentCondition.value) return;
+    const value =
+        typeof currentCondition.value === "object"
+            ? currentCondition.value.value
+            : currentCondition.value;
+    const found = list.find((c) => c.value === value);
+    if (found) currentCondition.value = found;
 });
 
 const initDefaultValue = () => {
     currentColumn.value = columns.value[0];
     currentQuery.value = null;
     querySearchError.value = false;
-    currentCondition.value = {
-        label: "contiene",
-        value: "like",
-    };
+    currentCondition.value = conditions.value.find((c) => c.value === "like");
 };
 
 const setValuesOnLoad = () => {
@@ -243,7 +281,7 @@ const setValuesOnLoad = () => {
         const { column, condition, query, fullCondition } = page.props.search;
         currentColumn.value = columns.value.find((c) => c.value === column);
         currentQuery.value = query.toString().replaceAll("%", "");
-        currentCondition.value = conditions.find(
+        currentCondition.value = conditions.value.find(
             (c) =>
                 c.value ===
                 (fullCondition["value"]

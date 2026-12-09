@@ -70,7 +70,6 @@ const response_range = computed(() => {
 const message = {
     field: "message",
     name: "message",
-    label: "mensage",
     align: "left",
     sortable: true,
     type: "editor",
@@ -83,7 +82,6 @@ const message = {
 const created_at = {
     field: "created_at",
     name: "created_at",
-    label: "fecha",
     align: "left",
     sortable: true,
     type: "date",
@@ -92,7 +90,6 @@ const created_at = {
 const from_str = {
     field: "from_name",
     name: "from_name",
-    label: "usuario",
     align: "left",
     sortable: false,
     type: "text",
@@ -101,7 +98,6 @@ const from_str = {
 const module_str = {
     field: "module_str",
     name: "module_str",
-    label: "modulo",
     align: "left",
     sortable: false,
     type: "text",
@@ -110,7 +106,6 @@ const module_str = {
 const submodule_str = {
     field: "submodule_str",
     name: "submodule_str",
-    label: "seccion",
     align: "left",
     sortable: false,
     type: "text",
@@ -119,7 +114,6 @@ const submodule_str = {
 const section_str = {
     field: "section_str",
     name: "section_str",
-    label: "categoria",
     align: "left",
     sortable: false,
     type: "text",
@@ -128,7 +122,6 @@ const section_str = {
 const topic_str = {
     field: "topic_str",
     name: "topic_str",
-    label: "tema",
     align: "left",
     sortable: false,
     type: "text",
@@ -147,7 +140,6 @@ const columns = [
     {
         field: "actions",
         name: "actions",
-        label: "Acciones",
         type: "actions",
         width: "190px",
     },
@@ -160,7 +152,6 @@ const filterFields = ref([
     {
         field: "from_id",
         name: "from_id",
-        label: "usuario",
         type: "select",
         othersProps: {
             url_to_options: "/users",
@@ -171,7 +162,6 @@ const filterFields = ref([
         fields: [
             {
                 name: "module",
-                label: "modulo",
                 dependsOn: [],
                 url: "/chat-modules",
                 method: "get",
@@ -185,7 +175,6 @@ const filterFields = ref([
             },
             {
                 name: "submodule",
-                label: "seccion",
                 dependsOn: ["module"],
                 url: "/submodules",
                 method: "post",
@@ -199,7 +188,6 @@ const filterFields = ref([
             },
             {
                 name: "section",
-                label: "categoria",
                 dependsOn: ["submodule"],
                 url: "/chat-module-sections",
                 method: "post",
@@ -213,7 +201,6 @@ const filterFields = ref([
             },
             {
                 name: "topic",
-                label: "tema",
                 dependsOn: ["section", "module"],
                 url: "/chat-section-topics",
                 method: "post",
@@ -229,7 +216,6 @@ const filterFields = ref([
     },
     {
         name: "response",
-        label: "respuestas",
         type: "checkbox",
         modelValue: false,
         scope: "whereResponses",
@@ -240,7 +226,6 @@ onMounted(() => {
     if (react_range.value.min !== 0 || react_range.value.max !== 0) {
         filterFields.value.push({
             name: "react",
-            label: "valoracion",
             type: "range",
             scope: "whereReact",
             value: null,
@@ -250,7 +235,6 @@ onMounted(() => {
     if (highligth_range.value.min !== 0 || highligth_range.value.max !== 0) {
         filterFields.value.push({
             name: "highligth",
-            label: "relevancia",
             type: "range",
             scope: "whereHighligth",
             value: null,

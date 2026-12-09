@@ -161,7 +161,7 @@
                 v-if="attachments.length === 0 || addNewAttachments"
             >
                 <uploader-field
-                    label="adjuntos"
+                    :label="$t('componentes.attachments')"
                     :formFields="[
                         {
                             name: 'id',

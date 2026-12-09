@@ -14,7 +14,7 @@
                 dense
                 v-model="form.email"
                 type="email"
-                label="correo"
+                :label="$t('fields.email')"
                 :error="errors.email !== undefined"
                 :error-message="errors.email"
                 :rules="[

@@ -6,7 +6,7 @@
         round
         v-if="object"
     >
-        <q-tooltip-component title="ver nota" />
+        <q-tooltip-component :title="$t('notes.view')" />
         <q-menu
             v-model="model"
             transition-show="scale"

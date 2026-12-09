@@ -1,8 +1,8 @@
 <template>
     <q-item dense style="padding: 0">
-        <q-item-section avatar v-if="label">
+        <q-item-section avatar v-if="resolvedLabel">
             <q-item-label>
-                {{ label }}
+                {{ resolvedLabel }}
             </q-item-label>
         </q-item-section>
         <q-item-section>
@@ -18,13 +18,15 @@
 </template>
 
 <script setup>
-import { onMounted, ref, watch } from "vue";
+import { fieldLabel } from "../../../helpers/fieldLabel";
+import { computed, onMounted, ref, watch } from "vue";
 
 defineOptions({
     name: "RatingField",
 });
 
 const props = defineProps({
+    labelKey: String,
     name: {
         type: String,
     },
@@ -60,4 +62,11 @@ watch(
 const onUpdate = (val) => {
     emits("update", props.name, val);
 };
+const resolvedLabel = computed(() =>
+    fieldLabel({
+        name: props.name,
+        label: props.label,
+        labelKey: props.labelKey,
+    }),
+);
 </script>

@@ -11,7 +11,7 @@
         <q-card>
             <dialog-header-component
                 :icon="icon"
-                :title="`${object ? 'editar' : 'adicionar'} seccion`"
+                :title="`${object ? $t('componentes.edit') : $t('componentes.add')} ${$t('landings.section')}`"
                 closable
                 @close="showDialog = false"
             />
@@ -24,14 +24,14 @@
                 <q-form class="q-mt-sm" ref="form" greedy>
                     <editor-field
                         name="text"
-                        label="descripcion"
+                        :label="$t('fields.description')"
                         :model-value="formData.text"
                         :othersProps="{ required: true }"
                         @update="(name, val) => (formData[name] = val)"
                     />
                     <checkbox-field
                         name="has_file"
-                        label="agregar video/imagen"
+                        :label="$t('landings.add_video_image')"
                         class="q-mt-md"
                         :model-value="formData.has_file"
                         @update="(name, val) => (formData[name] = val)"
@@ -39,7 +39,7 @@
                     <file-field
                         name="file"
                         icon="mdi-file"
-                        label="video/imagen"
+                        :label="$t('landings.video_image')"
                         :othersProps="{ required: true, icon: 'mdi-file' }"
                         @update="(name, val) => (formData[name] = val)"
                         v-if="formData.has_file"
@@ -47,13 +47,13 @@
                     <br v-if="!formData.has_file" />
                     <checkbox-field
                         name="has_btn"
-                        label="agregar boton"
+                        :label="$t('landings.add_button')"
                         class="q-mt-md"
                         :model-value="formData.has_btn"
                         @update="(name, val) => (formData[name] = val)"
                     />
                     <text-field
-                        label="texto del boton"
+                        :label="$t('landings.button_text')"
                         name="button"
                         :model-value="formData.button"
                         :othersProps="{ required: true }"
@@ -63,7 +63,7 @@
                     <br v-if="!formData.has_btn" />
                     <checkbox-field
                         name="bg_primary"
-                        label="establecer fondo color azul corporativo"
+                        :label="$t('landings.blue_background')"
                         class="q-mt-md"
                         :model-value="formData.bg_primary"
                         @update="(name, val) => (formData[name] = val)"

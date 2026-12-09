@@ -1,7 +1,7 @@
 <template>
     <q-btn-component
         icon="mdi-eye-outline"
-        tooltips="vista previa"
+        :tooltips="$t('table.preview')"
         @click="showPreview"
     />
 
@@ -17,7 +17,7 @@
                     <q-img :src="urlImage" :ratio="16 / 9" fit="fill" />
                 </q-responsive>
                 <q-btn
-                    label="cerrar"
+                    :label="$t('tienda.comp.close')"
                     no-caps
                     color="primary"
                     outline
@@ -46,7 +46,7 @@
                     />
                 </q-responsive>
                 <q-btn
-                    label="cerrar"
+                    :label="$t('tienda.comp.close')"
                     no-caps
                     color="primary"
                     outline

@@ -1,6 +1,6 @@
 <template>
     <q-btn-component
-        tooltips="restaurar"
+        :tooltips="$t('table.restore')"
         icon="mdi-delete-restore"
         @click="restore"
     />

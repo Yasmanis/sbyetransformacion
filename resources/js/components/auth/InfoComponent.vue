@@ -37,7 +37,7 @@
                                 <text-field
                                     :modelValue="formData.name"
                                     name="name"
-                                    label="nombre"
+                                    :label="$t('fields.name')"
                                     :othersProps="{
                                         required: true,
                                     }"
@@ -55,7 +55,7 @@
                                 <text-field
                                     :modelValue="formData.email"
                                     name="email"
-                                    label="correo"
+                                    :label="$t('fields.email')"
                                     :othersProps="{
                                         required: true,
                                     }"
@@ -69,7 +69,7 @@
                                     <template #before>
                                         <select-field
                                             name="phone_code"
-                                            label="telefono"
+                                            :label="$t('fields.phone')"
                                             :model-value="formData.phone_code"
                                             :disable="!formData.country_id"
                                             :options="phoneCodes"
@@ -82,7 +82,7 @@
                                 </text-field>
 
                                 <date-field
-                                    label="fecha de nacimiento"
+                                    :label="$t('fields.birthdate')"
                                     name="birthdate"
                                     v-model="formData.birthdate"
                                     end-now
@@ -92,7 +92,7 @@
                                 />
 
                                 <select-field
-                                    label="genero"
+                                    :label="$t('fields.genre')"
                                     name="genre"
                                     :model-value="formData.genre"
                                     :filterable="false"
@@ -116,7 +116,7 @@
                                 class="col-xs-12 col-sm-6 col-md-6 col-lg-6 col-xl-6 q-gutter-md"
                             >
                                 <select-field
-                                    label="pais"
+                                    :label="$t('fields.country')"
                                     name="country_id"
                                     :model-value="formData.country_id"
                                     :others-props="{
@@ -127,7 +127,7 @@
                                     @update="onUpdateField"
                                 />
                                 <text-field
-                                    label="provincia"
+                                    :label="$t('fields.province')"
                                     name="province"
                                     :model-value="formData.province"
                                     :others-props="{
@@ -136,7 +136,7 @@
                                     @update="onUpdateField"
                                 />
                                 <text-field
-                                    label="localidad"
+                                    :label="$t('fields.city')"
                                     name="city"
                                     :model-value="formData.city"
                                     @update="onUpdateField"
@@ -154,7 +154,7 @@
                                     @update="onUpdateField"
                                 />
                                 <text-field
-                                    label="codigo postal"
+                                    :label="$t('fields.postal_code')"
                                     name="postal_code"
                                     :model-value="formData.postal_code"
                                     @update="onUpdateField"

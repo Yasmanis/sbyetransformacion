@@ -51,6 +51,7 @@ import UsersSelectComponent from "../../modules/user/UsersSelectComponent.vue";
 import QBtnComponent from "../../base/QBtnComponent.vue";
 import { validations } from "../../../helpers/validations";
 import axios from "axios";
+import { trans } from "laravel-vue-i18n";
 import { usePage } from "@inertiajs/vue3";
 import { Loading } from "quasar";
 
@@ -108,7 +109,7 @@ const currentSelected = ref([]);
 
 onBeforeMount(() => {
     if (props.required) {
-        rules.value = [(val) => !!val || "requerido"];
+        rules.value = [(val) => !!val || trans("validation.required")];
     }
 });
 

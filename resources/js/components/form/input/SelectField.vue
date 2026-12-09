@@ -5,7 +5,7 @@
         :dense="dense"
         :options-dense="dense"
         :name="name"
-        :label="label"
+        :label="resolvedLabel"
         :disable="disable"
         :multiple="multiple"
         :clearable="clearable"
@@ -28,8 +28,8 @@
         @filter="filterFn"
         @update:model-value="updateModel"
     >
-        <template #label v-if="label">
-            {{ label }}
+        <template #label v-if="resolvedLabel">
+            {{ resolvedLabel }}
             <span class="text-red" v-if="othersProps?.required">*</span>
         </template>
         <template v-slot:selected-item="scope">
@@ -64,6 +64,7 @@
 </template>
 
 <script setup>
+import { fieldLabel } from "../../../helpers/fieldLabel";
 import { ref, onMounted, watch, computed, onBeforeMount } from "vue";
 import { validations } from "../../../helpers/validations";
 import axios from "axios";
@@ -74,6 +75,7 @@ defineOptions({
 });
 
 const props = defineProps({
+    labelKey: String,
     modelValue: Array | Number | Boolean | String,
     dense: {
         type: Boolean,
@@ -314,4 +316,11 @@ const updateModel = (val) => {
     }
     emits("update", props.name, selected, full_option);
 };
+const resolvedLabel = computed(() =>
+    fieldLabel({
+        name: props.name,
+        label: props.label,
+        labelKey: props.labelKey,
+    }),
+);
 </script>

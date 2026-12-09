@@ -42,7 +42,7 @@
                     <text-field
                         :modelValue="formData.title"
                         name="title"
-                        label="titulo"
+                        :label="$t('fields.title')"
                         :othersProps="{
                             required: true,
                         }"
@@ -50,7 +50,7 @@
                         v-if="!parent"
                     />
                     <editor-field
-                        label="mensaje"
+                        :label="$t('fields.message')"
                         v-model="formData.msg"
                         :modelValue="formData.msg"
                         :othersProps="{

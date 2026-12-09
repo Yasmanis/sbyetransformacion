@@ -2,7 +2,7 @@
     <checkbox-field
         class="q-mt-sm"
         name="file_change"
-        :label="`cambiar ${label}`"
+        :label="`${$t('fields.change')} ${resolvedLabel}`"
         :othersProps="{
             help: [
                 othersProps?.helpCheck ??
@@ -15,7 +15,7 @@
     <q-file
         ref="modelRef"
         :name="props.name"
-        :label="props.label"
+        :label="resolvedLabel"
         :rules="fieldRules"
         :error="errorMsg !== null"
         :error-message="errorMsg"
@@ -33,8 +33,8 @@
         @update:model-value="(val) => update(val)"
         v-if="!hasFile || fileChange"
     >
-        <template #label v-if="label">
-            {{ label }}
+        <template #label v-if="resolvedLabel">
+            {{ resolvedLabel }}
             <span class="text-red" v-if="othersProps?.required">*</span>
         </template>
         <template #hint v-if="fieldHelp?.length > 0">
@@ -59,6 +59,7 @@
 </template>
 
 <script setup>
+import { fieldLabel } from "../../../helpers/fieldLabel";
 import { onBeforeMount, onMounted, ref, watch, computed } from "vue";
 import QBtnComponent from "../../base/QBtnComponent.vue";
 import CheckboxField from "./CheckboxField.vue";
@@ -70,6 +71,7 @@ defineOptions({
 });
 
 const props = defineProps({
+    labelKey: String,
     modelValue: String | Object | Array,
     name: {
         type: String,
@@ -146,4 +148,11 @@ const update = (val) => {
 const onRejected = () => {
     error("fichero no admitido");
 };
+const resolvedLabel = computed(() =>
+    fieldLabel({
+        name: props.name,
+        label: props.label,
+        labelKey: props.labelKey,
+    }),
+);
 </script>

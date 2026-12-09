@@ -2,7 +2,7 @@
     <q-input
         :ref="modelRef"
         :name="props.name"
-        :label="props.label"
+        :label="resolvedLabel"
         :rules="fieldRules"
         :error="errorMsg !== null"
         :error-message="errorMsg"
@@ -18,8 +18,8 @@
         class="full-width"
         @update:model-value="(val) => update(val)"
     >
-        <template #label v-if="label">
-            {{ label }}
+        <template #label v-if="resolvedLabel">
+            {{ resolvedLabel }}
             <span class="text-red" v-if="othersProps?.required">*</span>
         </template>
         <template v-slot:before v-if="$slots.before">
@@ -40,6 +40,7 @@
 </template>
 
 <script setup>
+import { fieldLabel } from "../../../helpers/fieldLabel";
 import { onBeforeMount, onMounted, ref, watch, computed } from "vue";
 import { validations } from "../../../helpers/validations";
 import { usePage } from "@inertiajs/vue3";
@@ -49,6 +50,7 @@ defineOptions({
 });
 
 const props = defineProps({
+    labelKey: String,
     modelValue: Number,
     name: {
         type: String,
@@ -115,4 +117,11 @@ function update(val) {
     model.value = val;
     emits("update", props.name, model.value);
 }
+const resolvedLabel = computed(() =>
+    fieldLabel({
+        name: props.name,
+        label: props.label,
+        labelKey: props.labelKey,
+    }),
+);
 </script>

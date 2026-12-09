@@ -11,7 +11,7 @@
         <template #before>
             <select-field
                 :name="codeName"
-                :label="label"
+                :label="resolvedLabel"
                 :model-value="codeValue"
                 :disable="disable"
                 :options="codes"
@@ -28,6 +28,8 @@
 </template>
 
 <script setup>
+import { computed } from "vue";
+import { fieldLabel } from "../../../helpers/fieldLabel";
 import SelectField from "./SelectField.vue";
 import TextField from "./TextField.vue";
 
@@ -36,6 +38,7 @@ defineOptions({
 });
 
 const props = defineProps({
+    labelKey: String,
     phoneName: {
         type: String,
         default: "phone",
@@ -62,4 +65,11 @@ const props = defineProps({
 });
 
 const emits = defineEmits(["update"]);
+const resolvedLabel = computed(() =>
+    fieldLabel({
+        name: props.phoneName,
+        label: props.label,
+        labelKey: props.labelKey,
+    }),
+);
 </script>

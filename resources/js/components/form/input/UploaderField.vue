@@ -4,7 +4,7 @@
         class="full-width"
         :class="class"
         :field-name="name"
-        :label="label"
+        :label="resolvedLabel"
         :name="name"
         :url="url"
         :form-fields="formFields"
@@ -30,7 +30,7 @@
                     dense
                     flat
                 >
-                    <q-tooltip>limpiar</q-tooltip>
+                    <q-tooltip>{{ $t('tienda.comp.clear') }}</q-tooltip>
                 </q-btn>
                 <q-btn
                     v-if="scope.uploadedFiles.length > 0"
@@ -40,14 +40,14 @@
                     dense
                     flat
                 >
-                    <q-tooltip>eliminar ficheros subidos</q-tooltip>
+                    <q-tooltip>{{ $t('uploader.remove_uploaded') }}</q-tooltip>
                 </q-btn>
                 <q-spinner
                     v-if="scope.isUploading"
                     class="q-uploader__spinner"
                 />
                 <div class="col">
-                    <div class="q-uploader__title">{{ label }}</div>
+                    <div class="q-uploader__title">{{ resolvedLabel }}</div>
                     <div class="q-uploader__subtitle">
                         {{ scope.uploadSizeLabel }} /
                         {{ scope.uploadProgressLabel }}
@@ -63,7 +63,7 @@
                     flat
                 >
                     <q-uploader-add-trigger />
-                    <q-tooltip>adicionar</q-tooltip>
+                    <q-tooltip>{{ $t('componentes.add') }}</q-tooltip>
                 </q-btn>
                 <q-btn
                     v-if="changeFromTopic"
@@ -73,7 +73,7 @@
                     dense
                     flat
                 >
-                    <q-tooltip>cancelar</q-tooltip>
+                    <q-tooltip>{{ $t('componentes.cancel') }}</q-tooltip>
                 </q-btn>
 
                 <q-btn
@@ -84,7 +84,7 @@
                     dense
                     flat
                 >
-                    <q-tooltip>abortar</q-tooltip>
+                    <q-tooltip>{{ $t('uploader.abort') }}</q-tooltip>
                 </q-btn>
             </div>
         </template>
@@ -103,14 +103,15 @@
                         color: color === 'red' ? 'red' : '',
                     }"
                 >
-                    requerido
+                    {{ $t('validation.required') }}
                 </li>
             </ul>
         </div>
     </div>
 </template>
 <script setup>
-import { ref, onMounted, onBeforeMount, watch } from "vue";
+import { fieldLabel } from "../../../helpers/fieldLabel";
+import { computed, ref, onMounted, onBeforeMount, watch } from "vue";
 import { validations } from "../../../helpers/validations";
 import { error } from "../../../helpers/notifications";
 
@@ -119,6 +120,7 @@ defineOptions({
 });
 
 const props = defineProps({
+    labelKey: String,
     accept: String,
     class: String,
     modelValue: {
@@ -262,6 +264,13 @@ const onRemoved = (files) => {
 const onCancel = () => {
     emits("cancel");
 };
+const resolvedLabel = computed(() =>
+    fieldLabel({
+        name: props.name,
+        label: props.label,
+        labelKey: props.labelKey,
+    }),
+);
 </script>
 <style scope>
 .body--dark .text-help {

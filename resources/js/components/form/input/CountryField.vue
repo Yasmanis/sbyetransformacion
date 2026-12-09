@@ -1,6 +1,6 @@
 <template>
     <select-field
-        :label="label"
+        :label="resolvedLabel"
         :name="name"
         :model-value="modelValue"
         :others-props="{
@@ -12,6 +12,8 @@
 </template>
 
 <script setup>
+import { computed } from "vue";
+import { fieldLabel } from "../../../helpers/fieldLabel";
 import SelectField from "./SelectField.vue";
 
 defineOptions({
@@ -19,6 +21,7 @@ defineOptions({
 });
 
 const props = defineProps({
+    labelKey: String,
     modelValue: Array | Number | Boolean | String,
     name: {
         type: String,
@@ -32,4 +35,11 @@ const props = defineProps({
 });
 
 const emits = defineEmits(["update"]);
+const resolvedLabel = computed(() =>
+    fieldLabel({
+        name: props.name,
+        label: props.label,
+        labelKey: props.labelKey,
+    }),
+);
 </script>

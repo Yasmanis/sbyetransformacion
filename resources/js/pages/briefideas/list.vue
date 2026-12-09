@@ -24,7 +24,6 @@ defineOptions({
 const name = {
     field: "title",
     name: "title",
-    label: "titulo",
     align: "left",
     sortable: true,
     type: "text",
@@ -38,7 +37,6 @@ const name = {
 const message = {
     field: "message",
     name: "message",
-    label: "mensaje",
     align: "left",
     type: "editor",
 };
@@ -46,7 +44,6 @@ const message = {
 const sections = {
     field: "sections",
     name: "sections",
-    label: "secciones",
     align: "left",
     type: "text",
 };
@@ -62,7 +59,6 @@ const columns = [
     {
         field: "actions",
         name: "actions",
-        label: "Acciones",
         type: "actions",
         width: 100,
     },

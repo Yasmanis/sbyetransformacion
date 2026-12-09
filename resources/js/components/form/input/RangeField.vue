@@ -1,8 +1,8 @@
 <template>
     <q-list dense style="width: 100%">
-        <q-item style="padding: 0" v-if="label">
+        <q-item style="padding: 0" v-if="resolvedLabel">
             <q-item-section>
-                <q-item-label> {{ label }} {{ range }} </q-item-label>
+                <q-item-label> {{ resolvedLabel }} {{ range }} </q-item-label>
             </q-item-section>
         </q-item>
         <q-item style="padding: 0px; padding-left: 7px; padding-right: 7px">
@@ -35,6 +35,7 @@
     </q-list>
 </template>
 <script setup>
+import { fieldLabel } from "../../../helpers/fieldLabel";
 import { computed, onBeforeMount, ref } from "vue";
 
 defineOptions({
@@ -42,6 +43,7 @@ defineOptions({
 });
 
 const props = defineProps({
+    labelKey: String,
     modelValue: {
         type: Object,
         default: null,
@@ -94,4 +96,11 @@ const clear = () => {
     model.value = null;
     emits("update", props.name, null);
 };
+const resolvedLabel = computed(() =>
+    fieldLabel({
+        name: props.name,
+        label: props.label,
+        labelKey: props.labelKey,
+    }),
+);
 </script>

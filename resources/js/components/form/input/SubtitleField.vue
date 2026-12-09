@@ -23,7 +23,7 @@
                         }-edit.png`"
                         size="12px"
                         @click.stop="onEdit(obj)"
-                        ><q-tooltip-component title="editar" class="bg-black"
+                        ><q-tooltip-component :title="$t('componentes.edit')" class="bg-black"
                     /></q-btn>
                 </q-item-section>
                 <q-item-section avatar>
@@ -37,7 +37,7 @@
                                 confirm = true;
                             }
                         "
-                        ><q-tooltip-component title="eliminar" class="bg-black"
+                        ><q-tooltip-component :title="$t('componentes.delete')" class="bg-black"
                     /></q-btn>
                 </q-item-section>
             </template>
@@ -68,7 +68,7 @@
                     <q-form class="q-gutter-sm q-mt-sm" ref="form" greedy>
                         <div class="form-field">
                             <text-field
-                                label="nombre"
+                                :label="$t('fields.name')"
                                 name="name"
                                 :model-value="formData.name"
                                 :others-props="{
@@ -79,7 +79,7 @@
                         </div>
                         <div class="form-field">
                             <editor-field
-                                label="descripcion"
+                                :label="$t('fields.description')"
                                 name="description"
                                 :model-value="formData.description"
                                 :others-props="{
@@ -124,6 +124,7 @@ defineOptions({
 });
 
 const props = defineProps({
+    labelKey: String,
     parent: Object,
     objects: {
         type: Array,

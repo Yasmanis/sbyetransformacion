@@ -2,7 +2,7 @@
     <q-select
         v-model="model"
         :name="name"
-        :label="label"
+        :label="resolvedLabel"
         :dense="dense"
         :options-dense="dense"
         :clearable="clearable"
@@ -18,13 +18,16 @@
 </template>
 
 <script setup>
-import { ref, onBeforeMount, watch } from "vue";
+import { fieldLabel } from "../../../helpers/fieldLabel";
+import { trans } from "laravel-vue-i18n";
+import { computed, ref, onBeforeMount, watch } from "vue";
 
 defineOptions({
     name: "BooleanSelectField",
 });
 
 const props = defineProps({
+    labelKey: String,
     modelValue: Number | String,
     dense: {
         type: Boolean,
@@ -50,13 +53,13 @@ const emits = defineEmits(["update", "error"]);
 
 const model = ref(null);
 
-const options = ref([
+const options = computed(() => [
     {
-        label: "si",
+        label: trans("values.yes"),
         value: "1",
     },
     {
-        label: "no",
+        label: trans("values.no"),
         value: "0",
     },
 ]);
@@ -86,4 +89,11 @@ const setModelValue = () => {
 const onUpdate = (val) => {
     emits("update", props.name, val);
 };
+const resolvedLabel = computed(() =>
+    fieldLabel({
+        name: props.name,
+        label: props.label,
+        labelKey: props.labelKey,
+    }),
+);
 </script>

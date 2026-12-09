@@ -1,7 +1,7 @@
 <template>
     <select-field
         :name="country?.name ?? 'country_id'"
-        :label="country?.label ?? 'pais'"
+        :label="country?.label ?? $t(country?.labelKey ?? 'fields.country')"
         :modelValue="country?.modelValue ?? null"
         :othersProps="{
             url_to_options: '/countries',
@@ -11,7 +11,7 @@
     />
     <select-field
         :name="state?.name ?? 'state_id'"
-        :label="state?.label ?? 'pais'"
+        :label="state?.label ?? $t(state?.labelKey ?? 'fields.state')"
         :modelValue="state?.modelValue ?? null"
         :othersProps="{
             url_to_options: `/states/${modelCountry}`,

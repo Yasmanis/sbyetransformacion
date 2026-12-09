@@ -4,7 +4,7 @@
             <div class="form-field">
                 <text-field
                     v-model="formData['name']"
-                    label="titulo"
+                    :label="$t('fields.title')"
                     name="name"
                     :othersProps="{
                         required: true,
@@ -13,7 +13,7 @@
                     @update="onUpdateField"
                 />
                 <select-field
-                    label="tipo"
+                    :label="$t('fields.type')"
                     name="type"
                     :modelValue="formData['type']"
                     :options="[
@@ -34,7 +34,7 @@
                 />
                 <editor-field
                     :model-value="formData['message']"
-                    label="mensaje"
+                    :label="$t('fields.message')"
                     name="message"
                     :othersProps="{
                         required: !user.admin,
@@ -43,7 +43,7 @@
                     v-if="formData['type'] === 'text'"
                 />
                 <file-field
-                    label="mensaje"
+                    :label="$t('fields.message')"
                     name="message"
                     :othersProps="{ required: !user.admin, accept: 'video/*' }"
                     :modelValue="formData['message']"
@@ -63,7 +63,7 @@
                 />
 
                 <select-field
-                    label="tomo"
+                    :label="$t('fields.book_volume')"
                     name="book_volume"
                     :modelValue="formData['book_volume']"
                     :options="currentVolumes"

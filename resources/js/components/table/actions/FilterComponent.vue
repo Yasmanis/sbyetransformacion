@@ -39,7 +39,7 @@
                 >
                     <select-field
                         :name="f.name"
-                        :label="f.label"
+                        :label="f.label" :label-key="f.labelKey"
                         :options="f.options"
                         :othersProps="f.othersProps"
                         :modelValue="f.value"
@@ -61,14 +61,14 @@
                     />
                     <boolean-select-field
                         :name="f.name"
-                        :label="f.label"
+                        :label="f.label" :label-key="f.labelKey"
                         :modelValue="f.value"
                         @update="onUpdate"
                         v-else-if="f.type === 'boolean'"
                     />
                     <range-field
                         :name="f.name"
-                        :label="f.label"
+                        :label="f.label" :label-key="f.labelKey"
                         :modelValue="f.value"
                         :min="f.min"
                         :max="f.max"
@@ -77,7 +77,7 @@
                     />
                     <range-size
                         :name="f.name"
-                        :label="f.label"
+                        :label="f.label" :label-key="f.labelKey"
                         :modelValue="f.value"
                         :min="f.min"
                         :max="f.max"
@@ -87,14 +87,14 @@
                     />
                     <date-range-component
                         :name="f.name"
-                        :label="f.label"
+                        :label="f.label" :label-key="f.labelKey"
                         :modelValue="f.value"
                         @update="onUpdate"
                         v-else-if="f.type === 'date'"
                     />
                     <checkbox-field
                         :name="f.name"
-                        :label="f.label"
+                        :label="f.label" :label-key="f.labelKey"
                         :modelValue="f.value"
                         @update="onUpdate"
                         v-else-if="f.type === 'checkbox'"

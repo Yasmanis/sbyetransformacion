@@ -1,7 +1,7 @@
 <template>
     <q-input
         v-model="model"
-        :label="label"
+        :label="resolvedLabel"
         dense
         class="full-width"
         @click="showing = true"
@@ -19,60 +19,60 @@
                 flat
                 icon="edit"
                 size="md"
-                tooltips="valores"
+                :tooltips="$t('range.values')"
             >
                 <q-menu v-model="showing" style="width: 205px !important">
                     <q-form ref="form" greedy>
                         <q-card bordered class="my-card">
                             <q-card-section class="bg-primary text-white">
                                 <div class="text-subtitle2">
-                                    introduzca los valores
+                                    {{ $t('range.enter_values') }}
                                 </div>
                             </q-card-section>
 
                             <q-card-section>
                                 <q-input
                                     v-model="min"
-                                    label="minimo"
+                                    :label="$t('fields.min')"
                                     dense
                                     type="number"
                                     class="full-width"
                                     :rules="[
-                                        (val) => !!val || 'requerido',
+                                        (val) => !!val || $t('validation.required'),
                                         (val) =>
-                                            val >= 0 || 'debe ser mayor que 0',
+                                            val >= 0 || $t('validation.greater_than_zero'),
                                         (val) =>
                                             val <= 1000 ||
-                                            'debe ser menor que 1000',
+                                            $t('validation.less_than_1000'),
                                     ]"
                                 />
                                 <q-input
                                     v-model="max"
-                                    label="maximo"
+                                    :label="$t('fields.max')"
                                     dense
                                     type="number"
                                     class="full-width"
                                     :rules="[
-                                        (val) => !!val || 'requerido',
+                                        (val) => !!val || $t('validation.required'),
                                         (val) =>
-                                            val >= 0 || 'debe ser mayor que 0',
+                                            val >= 0 || $t('validation.greater_than_zero'),
                                         (val) =>
                                             val <= 1000 ||
-                                            'debe ser menor que 1000',
+                                            $t('validation.less_than_1000'),
                                     ]"
                                 />
                             </q-card-section>
                             <q-card-actions>
                                 <q-btn-group>
                                     <q-btn
-                                        label="aceptar"
+                                        :label="$t('range.accept')"
                                         icon="mdi-check"
                                         color="primary"
                                         no-caps
                                         @click="onAccept"
                                     />
                                     <q-btn
-                                        label="cerrar"
+                                        :label="$t('tienda.comp.close')"
                                         icon="mdi-close"
                                         no-caps
                                         color="brown-5"
@@ -90,7 +90,7 @@
                 flat
                 icon="mdi-eraser"
                 size="md"
-                tooltips="limpiar"
+                :tooltips="$t('tienda.comp.clear')"
                 color="danger"
                 @click="clear"
                 v-if="model"
@@ -99,7 +99,8 @@
     </q-input>
 </template>
 <script setup>
-import { onBeforeMount, ref, watch } from "vue";
+import { fieldLabel } from "../../../helpers/fieldLabel";
+import { computed, onBeforeMount, ref, watch } from "vue";
 import QBtnComponent from "../../base/QBtnComponent.vue";
 import { errorValidation } from "../../../helpers/notifications";
 
@@ -108,6 +109,7 @@ defineOptions({
 });
 
 const props = defineProps({
+    labelKey: String,
     modelValue: {
         type: Object,
         default: null,
@@ -234,4 +236,11 @@ const valueFromUnit = (u) => {
     else if (u === "kb") return 1024;
     return 1;
 };
+const resolvedLabel = computed(() =>
+    fieldLabel({
+        name: props.name,
+        label: props.label,
+        labelKey: props.labelKey,
+    }),
+);
 </script>

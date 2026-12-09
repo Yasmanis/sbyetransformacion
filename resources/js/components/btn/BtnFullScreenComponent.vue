@@ -1,6 +1,6 @@
 <template>
     <q-btn-component
-        :tooltips="full ? 'restaurar' : 'maximizar'"
+        :tooltips="full ? $t('table.restore') : $t('table.maximize')"
         :icon="full ? 'fullscreen_exit' : 'fullscreen'"
         flat
         @click="onClick"

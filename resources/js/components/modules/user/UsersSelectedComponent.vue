@@ -102,7 +102,7 @@
             >
                 <text-field
                     name="query"
-                    placeholder="filtrar"
+                    :placeholder="$t('tienda.comp.filter')"
                     :model-value="query"
                     @update="
                         (name, val) => {
@@ -115,7 +115,7 @@
                     </template>
                 </text-field>
                 <select-field
-                    label="rol"
+                    :label="$t('fields.role')"
                     :othersProps="{
                         url_to_options: '/roles',
                     }"

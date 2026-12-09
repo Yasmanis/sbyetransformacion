@@ -3,7 +3,7 @@
         dense
         readonly
         :name="name"
-        :label="label"
+        :label="resolvedLabel"
         :model-value="model"
         v-if="hasInput"
     >
@@ -178,6 +178,7 @@
 </template>
 
 <script setup>
+import { fieldLabel } from "../../../helpers/fieldLabel";
 import { ref, computed, onMounted, watch } from "vue";
 import DialogHeaderComponent from "../../base/DialogHeaderComponent.vue";
 import TextField from "./TextField.vue";
@@ -194,6 +195,7 @@ defineOptions({
 });
 
 const props = defineProps({
+    labelKey: String,
     modelValue: String,
     name: String,
     label: String,
@@ -303,4 +305,11 @@ const saveChanges = async () => {
     emits("change", props.name, model.value);
     showDialog.value = false;
 };
+const resolvedLabel = computed(() =>
+    fieldLabel({
+        name: props.name,
+        label: props.label,
+        labelKey: props.labelKey,
+    }),
+);
 </script>

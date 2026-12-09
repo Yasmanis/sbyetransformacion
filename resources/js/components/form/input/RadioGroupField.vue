@@ -1,5 +1,5 @@
 <template>
-    <label for="" v-if="label">{{ label }}</label>
+    <label for="" v-if="resolvedLabel">{{ resolvedLabel }}</label>
     <q-option-group
         type="radio"
         v-model="model"
@@ -11,13 +11,15 @@
     />
 </template>
 <script setup>
-import { ref, onMounted } from "vue";
+import { fieldLabel } from "../../../helpers/fieldLabel";
+import { computed, ref, onMounted } from "vue";
 
 defineOptions({
     name: "RadioGroupField",
 });
 
 const props = defineProps({
+    labelKey: String,
     modelValue: String | Number | Boolean,
     name: {
         type: String,
@@ -57,4 +59,11 @@ onMounted(() => {
 const onUpdate = (val) => {
     emits("update", props.name, val);
 };
+const resolvedLabel = computed(() =>
+    fieldLabel({
+        name: props.name,
+        label: props.label,
+        labelKey: props.labelKey,
+    }),
+);
 </script>

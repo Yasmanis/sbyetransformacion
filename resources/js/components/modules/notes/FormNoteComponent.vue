@@ -13,7 +13,7 @@
         <q-card style="width: 400px; max-width: 50vw">
             <dialog-header-component
                 icon="mdi-shape-square-rounded-plus"
-                title="nota"
+                :title="$t('notes.note')"
                 closable
                 @close="showDialog = false"
             />
@@ -37,7 +37,7 @@
                 <q-form class="q-col-gutter-sm q-mt-xs" ref="form" greedy>
                     <text-field
                         name="content"
-                        label="contenido"
+                        :label="$t('notes.content')"
                         autogrow
                         :model-value="formData.content"
                         :others-props="{
@@ -47,13 +47,13 @@
                     />
                     <color-picker-field
                         name="t_color"
-                        label="color de texto"
+                        :label="$t('notes.text_color')"
                         :model-value="formData.t_color"
                         @change="(name, val) => (formData[name] = val)"
                     />
                     <color-picker-field
                         name="b_color"
-                        label="color de fondo"
+                        :label="$t('notes.background_color')"
                         :model-value="formData.b_color"
                         @change="(name, val) => (formData[name] = val)"
                     />

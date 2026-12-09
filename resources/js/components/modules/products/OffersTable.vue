@@ -15,17 +15,17 @@
             (numberOfRows) =>
                 `${numberOfRows} ${
                     numberOfRows > 1
-                        ? 'registros seleccionados'
-                        : 'registro seleccionado'
+                        ? $t('table.selected_many')
+                        : $t('table.selected_one')
                 }`
         "
         :no-data-label="
-            $page.props.search ? 'no existen coincidencias' : 'no existen datos'
+            $page.props.search ? $t('table.no_search') : $t('table.no_data')
         "
-        rows-per-page-label="registros por paginas"
+        :rows-per-page-label="$t('table.rows_per_page')"
         :pagination-label="
             (firstRowIndex, endRowIndex, totalRowsNumber) =>
-                `${firstRowIndex} - ${endRowIndex} de ${totalRowsNumber}`
+                `${firstRowIndex} - ${endRowIndex} ${$t('table.of')} ${totalRowsNumber}`
         "
         @request="onRequest"
     >
@@ -34,7 +34,7 @@
                 <q-space />
                 <div class="col-auto">
                     <form-component
-                        title="adicionar oferta"
+                        :title="$t('offers.add')"
                         :fields="formFields"
                         :module="currentModule"
                         :axios-request="true"
@@ -131,7 +131,7 @@
                         :color="props.value ? 'black' : 'blue-2'"
                         :text-color="props.value ? 'white' : 'black'"
                         :icon="props.value ? 'check' : 'error'"
-                        :label="props.value ? 'Si' : 'No'"
+                        :label="$t(props.value ? 'values.yes' : 'values.no')"
                     />
                 </template>
 
@@ -159,7 +159,7 @@
                 <form-component
                     :object="props.row"
                     :module="currentModule"
-                    title="editar oferta"
+                    :title="$t('offers.edit')"
                     :fields="formFields"
                     :axios-request="true"
                     size="sm"
@@ -239,7 +239,7 @@
                                             col.value ? 'white' : 'black'
                                         "
                                         :icon="col.value ? 'check' : 'error'"
-                                        :label="col.value ? 'Si' : 'No'"
+                                        :label="$t(col.value ? 'values.yes' : 'values.no')"
                                     />
                                 </q-item-label>
                                 <q-item-label v-else-if="col.type === 'date'">
@@ -257,7 +257,7 @@
                                     <form-component
                                         :object="props.row"
                                         :module="currentModule"
-                                        title="editar oferat"
+                                        :title="$t('offers.edit')"
                                         :fields="formFields"
                                         :axios-request="true"
                                         size="sm"
@@ -300,7 +300,8 @@
 </template>
 
 <script setup>
-import { onMounted, ref } from "vue";
+import { computed, onMounted, ref } from "vue";
+import { trans } from "laravel-vue-i18n";
 import FilterComponent from "../../table/actions/FilterComponent.vue";
 import DeleteComponent from "../../table/actions/DeleteComponent.vue";
 import SearchComponent from "../../table/actions/SearchComponent.vue";
@@ -328,29 +329,30 @@ const props = defineProps({
 const $q = useQuasar();
 const { toFormatDate } = useUtils();
 
-const active = {
+const active = computed(() => ({
     field: "active",
     name: "active",
-    label: "activa",
+    label: trans("offers.active"),
+    labelKey: "offers.active",
     align: "center",
     type: "boolean",
     othersProps: {
-        help: ["indica si esta o no activa la oferta"],
+        help: [trans("offers.active_help")],
     },
-};
+}));
 
-const columns = [
+const columns = computed(() => [
     {
         name: "price",
         field: "price",
-        label: "precio",
+        label: trans("offers.price"),
         sortable: true,
         align: "left",
     },
     {
         name: "start_at",
         field: "start_at",
-        label: "desde",
+        label: trans("offers.from"),
         sortable: true,
         align: "left",
         type: "date",
@@ -358,7 +360,7 @@ const columns = [
     {
         name: "end_at",
         field: "end_at",
-        label: "hasta",
+        label: trans("offers.until"),
         sortable: true,
         align: "left",
         type: "date",
@@ -366,18 +368,18 @@ const columns = [
     {
         name: "description",
         field: "description",
-        label: "descripcion",
+        label: trans("offers.description"),
         sortable: false,
         align: "left",
     },
-    active,
+    active.value,
     {
         name: "actions",
         field: "actions",
         sortable: true,
         align: "right",
     },
-];
+]);
 
 const rows = ref([]);
 
@@ -385,24 +387,27 @@ const loading = ref(false);
 
 const selected = ref([]);
 
-const filterFields = ref([
+const filterFields = computed(() => [
     {
         name: "start_at",
-        label: "desde",
+        label: trans("offers.from"),
+        labelKey: "offers.from",
         type: "date",
     },
     {
         name: "endt_at",
-        label: "hasta",
+        label: trans("offers.until"),
+        labelKey: "offers.until",
         type: "date",
     },
-    active,
+    active.value,
 ]);
 const searchFields = ref([]);
-const formFields = ref([
+const formFields = computed(() => [
     {
         name: "price",
-        label: "precio",
+        label: trans("offers.price"),
+        labelKey: "offers.price",
         type: "number",
         othersProps: {
             required: true,
@@ -428,20 +433,21 @@ const formFields = ref([
     {
         name: "description",
         type: "editor",
-        label: "descripcion",
+        label: trans("offers.description"),
+        labelKey: "offers.description",
         othersProps: {
             required: true,
         },
     },
-    active,
+    active.value,
 ]);
 
-const currentModule = ref({
+const currentModule = computed(() => ({
     to_str: null,
-    singular_label: "oferta",
-    plural_label: "ofertas",
+    singular_label: trans("offers.singular"),
+    plural_label: trans("offers.plural"),
     base_url: props.baseUrl,
-});
+}));
 
 const pagination = ref({
     descending: false,

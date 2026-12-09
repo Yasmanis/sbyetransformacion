@@ -11,8 +11,12 @@
                 :icon="object ? 'edit' : 'add'"
                 :title="
                     object
-                        ? `editar ${object.type === 'folder' ? 'carpeta' : 'archivo'}`
-                        : 'adicionar carpeta/archivo'
+                        ? `${$t('componentes.edit')} ${
+                              object.type === 'folder'
+                                  ? $t('document.folder')
+                                  : $t('document.file')
+                          }`
+                        : $t('document.add')
                 "
                 closable
                 @close="showDialog = false"

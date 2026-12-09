@@ -1,14 +1,14 @@
 <template>
     <q-btn-component
         icon="mdi-credit-card-clock-outline"
-        tooltips="promociones"
+        :tooltips="$t('offers.title')"
         @click="showDialog = true"
     />
     <q-dialog v-model="showDialog" persistent full-width allow-focus-outside>
         <q-card>
             <dialog-header-component
                 icon="mdi-credit-card-clock-outline"
-                title="promociones"
+                :title="$t('offers.title')"
                 closable
                 @close="showDialog = false"
             />
@@ -20,8 +20,8 @@
                     class="bg-primary text-white shadow-2"
                     :breakpoint="0"
                 >
-                    <q-tab label="ofertas" no-caps name="offers" />
-                    <q-tab label="descuentos" no-caps name="discounts" />
+                    <q-tab :label="$t('offers.plural')" no-caps name="offers" />
+                    <q-tab :label="$t('discounts.plural')" no-caps name="discounts" />
                 </q-tabs>
                 <q-separator />
 

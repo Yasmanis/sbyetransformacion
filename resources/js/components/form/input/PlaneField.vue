@@ -3,7 +3,7 @@
         v-model="showInFormPlanes"
         v-if="inForm"
         :name="name"
-        :label="label"
+        :label="resolvedLabel"
         @update="(name, val) => (showInFormPlanes = val)"
     />
     <q-btn-component
@@ -24,6 +24,7 @@
                     <checkbox-field
                         :model-value="plan.active"
                         name="active"
+                        label=""
                         style="background: transparent; padding: 0px !important"
                         @update="(name, val) => onActivePlan(plan, val)"
                 /></q-item-section>
@@ -82,6 +83,7 @@
                                 <checkbox-field
                                     :model-value="plan.active"
                                     name="active"
+                                    label=""
                                     style="
                                         background: transparent;
                                         padding: 0px !important;
@@ -141,7 +143,7 @@
                     />
                     <number-field
                         name="price"
-                        label="precio"
+                        :label="$t('fields.price')"
                         :model-value="currentPlan.price"
                         :others-props="{
                             required: true,
@@ -161,7 +163,8 @@
 </template>
 
 <script setup>
-import { onMounted, ref, watch } from "vue";
+import { fieldLabel } from "../../../helpers/fieldLabel";
+import { computed, onMounted, ref, watch } from "vue";
 import DialogHeaderComponent from "../../base/DialogHeaderComponent.vue";
 import QBtnComponent from "../../base/QBtnComponent.vue";
 import BtnCancelComponent from "../../btn/BtnCancelComponent.vue";
@@ -177,6 +180,7 @@ defineOptions({
 });
 
 const props = defineProps({
+    labelKey: String,
     parent: Object,
     hasEdit: Boolean,
     name: {
@@ -293,4 +297,11 @@ const saveProductPlan = () => {
         emits("update", props.name, data.length > 0 ? data : null);
     }
 };
+const resolvedLabel = computed(() =>
+    fieldLabel({
+        name: props.name,
+        label: props.label,
+        labelKey: props.labelKey,
+    }),
+);
 </script>

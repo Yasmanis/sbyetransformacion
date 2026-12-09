@@ -19,7 +19,7 @@
             >
                 <q-form class="q-gutter-sm q-mt-sm" ref="form" greedy>
                     <text-field
-                        label="nombre"
+                        :label="$t('fields.name')"
                         name="subject"
                         v-model="formData.subject"
                         :model-value="formData.subject"
@@ -39,7 +39,7 @@
                         @update="onUpdateField"
                     />
                     <uploader-field
-                        label="adjuntos"
+                        :label="$t('componentes.attachments')"
                         name="file"
                         url="/admin/tikets/add-attachment"
                         :formFields="[

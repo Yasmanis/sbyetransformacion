@@ -8,19 +8,19 @@
         @hide="emits('hide')"
     >
         <q-btn
-            label="en linea"
+            :label="$t('editor.inline')"
             @click="emits('change-position', 'text-left')"
         />
         <q-btn
-            label="izquierda"
+            :label="$t('editor.left')"
             @click="emits('change-position', 'float-left')"
         />
         <q-btn
-            label="centro"
+            :label="$t('editor.center')"
             @click="emits('change-position', 'text-center')"
         />
         <q-btn
-            label="derecha"
+            :label="$t('editor.right')"
             @click="emits('change-position', 'float-right')"
         />
     </q-menu>

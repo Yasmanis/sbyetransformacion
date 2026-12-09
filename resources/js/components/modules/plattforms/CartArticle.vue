@@ -20,7 +20,7 @@
                 :color="article.public_access ? 'black' : 'blue-2'"
                 :text-color="article.public_access ? 'white' : 'black'"
                 :icon="article.public_access ? 'check' : 'error'"
-                :label="article.public_access ? 'Si' : 'No'"
+                ::label="$t(article.public_access ? 'values.yes' : 'values.no')"
             />
         </q-item-label>
         <q-item-label caption>

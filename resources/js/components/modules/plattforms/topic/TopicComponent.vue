@@ -20,7 +20,7 @@
     <select-field
         name="subcategory_id"
         :model-value="formData.subcategory_id"
-        label="subcategoria"
+        :label="$t('fields.subcategory_id')"
         :othersProps="{
             url_to_options: `/publications-categories/${$page.props.category.id}`,
         }"
@@ -43,7 +43,7 @@
         >
             <image-field
                 name="poster"
-                :label="isInTheMedia ? 'poster publico' : null"
+                ::label="isInTheMedia ? $t('files.public_poster') : null"
                 :modelValue="
                     formData.poster
                         ? `${$page.props.public_path}storage/${formData.poster}`
@@ -63,7 +63,7 @@
         >
             <image-field
                 name="poster_2"
-                label="poster privado"
+                :label="$t('files.private_poster')"
                 :modelValue="
                     formData.poster_2
                         ? `${$page.props.public_path}storage/${formData.poster_2}`
@@ -137,7 +137,7 @@
                 </div>
                 <text-field
                     name="link"
-                    label="link"
+                    :label="$t('fields.link')"
                     :othersProps="{
                         type: 'url',
                     }"
@@ -205,7 +205,7 @@
                 v-if="attachments.length === 0 || addNewAttachments"
             >
                 <uploader-field
-                    label="adjuntos"
+                    :label="$t('componentes.attachments')"
                     :formFields="[
                         {
                             name: 'parent_id',

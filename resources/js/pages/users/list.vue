@@ -24,7 +24,6 @@ defineOptions({
 const username = {
     field: "username",
     name: "username",
-    label: "usuario",
     align: "left",
     sortable: true,
     type: "text",
@@ -38,7 +37,6 @@ const username = {
 const name = {
     field: "name",
     name: "name",
-    label: "nombre",
     align: "left",
     sortable: true,
     type: "text",
@@ -47,7 +45,6 @@ const name = {
 const surname = {
     field: "surname",
     name: "surname",
-    label: "apellidos",
     align: "left",
     sortable: true,
     type: "text",
@@ -56,7 +53,6 @@ const surname = {
 const email = {
     field: "email",
     name: "email",
-    label: "correo",
     align: "left",
     sortable: true,
     type: "text",
@@ -70,7 +66,6 @@ const email = {
 const password = {
     field: "password",
     name: "password",
-    label: "contraseña",
     type: "password",
     othersProps: {
         required: true,
@@ -81,7 +76,6 @@ const password = {
 const sa = {
     field: "sa",
     name: "sa",
-    label: "super admin",
     align: "center",
     type: "boolean",
     othersProps: {
@@ -94,7 +88,6 @@ const sa = {
 const active = {
     field: "active",
     name: "active",
-    label: "alta",
     align: "center",
     type: "boolean",
     othersProps: {
@@ -107,7 +100,6 @@ const active = {
 const readEditorialNotification = {
     field: "editorial_notification",
     name: "editorial_notification",
-    label: "aviso editorial",
     align: "center",
     type: "boolean",
 };
@@ -115,7 +107,6 @@ const readEditorialNotification = {
 const roles = {
     field: "roles",
     name: "roles",
-    label: "roles",
     type: "select",
     othersProps: {
         multiple: true,
@@ -126,7 +117,6 @@ const roles = {
 const permissions = {
     field: "permissions",
     name: "permissions",
-    label: "permisos",
     type: "select",
     othersProps: {
         multiple: true,
@@ -137,7 +127,6 @@ const permissions = {
 const actions = {
     field: "actions",
     name: "actions",
-    label: "Acciones",
     type: "actions",
     width: "100px",
 };
@@ -147,20 +136,17 @@ const searchFields = [username, name, surname, email];
 const filterFields = [
     {
         name: "active",
-        label: "alta",
         type: "boolean",
         value: null,
     },
     {
         name: "sa",
-        label: "super admin",
         type: "boolean",
         value: null,
     },
     readEditorialNotification,
     {
         name: "role",
-        label: "rol",
         type: "select",
         scope: "whereRole",
         value: null,
@@ -184,7 +170,6 @@ const filterFields = [
         fields: [
             {
                 name: "country",
-                label: "pais",
                 dependsOn: [],
                 url: "/countries",
                 method: "get",
@@ -198,7 +183,6 @@ const filterFields = [
             },
             {
                 name: "province",
-                label: "provincia",
                 dependsOn: ["country"],
                 url: "/provinces",
                 method: "post",
@@ -212,7 +196,6 @@ const filterFields = [
             },
             {
                 name: "city",
-                label: "localidad",
                 dependsOn: ["country", "province"],
                 url: "/cities",
                 method: "post",
@@ -226,7 +209,6 @@ const filterFields = [
             },
             {
                 name: "road",
-                label: "via",
                 dependsOn: ["country", "province", "city"],
                 url: "/roads",
                 method: "post",
@@ -240,7 +222,6 @@ const filterFields = [
             },
             {
                 name: "postal_code",
-                label: "codigo postal",
                 dependsOn: ["country", "province", "city"],
                 url: "/postal-codes",
                 method: "post",
@@ -256,14 +237,12 @@ const filterFields = [
     },
     {
         name: "birthdate",
-        label: "fecha nacimiento",
         type: "date",
         scope: "whereBirthdate",
         value: null,
     },
     {
         name: "age",
-        label: "edad",
         type: "range",
         scope: "whereAge",
         value: null,
@@ -272,7 +251,6 @@ const filterFields = [
     },
     {
         name: "seniority",
-        label: "antigüedad",
         type: "range",
         scope: "whereSeniority",
         value: null,
@@ -281,7 +259,6 @@ const filterFields = [
     },
     {
         name: "genre",
-        label: "genero",
         type: "select",
         scope: "whereGenre",
         value: null,
@@ -298,7 +275,6 @@ const filterFields = [
     },
     {
         name: "books",
-        label: "libros",
         type: "select",
         scope: "whereVolume",
         value: null,
@@ -323,7 +299,6 @@ const columns = [
     {
         name: "note",
         field: "note",
-        label: "",
         type: "notes",
     },
     name,
@@ -332,21 +307,18 @@ const columns = [
     readEditorialNotification,
     {
         name: "roles_str",
-        label: "roles",
         field: "roles_str",
         type: "list",
         align: "left",
     },
     {
         name: "facilitator",
-        label: "facilitador",
         field: "facilitator",
         type: "text",
         align: "left",
     },
     {
         name: "manager",
-        label: "manager",
         field: "gestor",
         type: "text",
         align: "left",

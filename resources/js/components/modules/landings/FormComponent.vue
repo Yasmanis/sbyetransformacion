@@ -54,7 +54,7 @@
                                     class="cursor-pointer"
                                     @click="fileRef.pickFiles()"
                                     ><q-tooltip-component
-                                        title="click para editar"
+                                        :title="$t('table.click_to_edit')"
                                 /></q-img>
                             </div>
                             <div
@@ -83,7 +83,7 @@
                                         />
                                     </q-popup-edit>
                                     <q-tooltip-component
-                                        title="click para editar"
+                                        :title="$t('table.click_to_edit')"
                                     />
                                 </div>
                             </div>
@@ -155,7 +155,7 @@
                                 v-if="s.file.type.startsWith('image')"
                             />
                         </div>
-                        <q-tooltip-component title="click para editar" />
+                        <q-tooltip-component :title="$t('table.click_to_edit')" />
                     </div>
                 </Layout>
             </q-card-section>

@@ -9,8 +9,8 @@
             }`,
         }"
     >
-        <q-item-label v-if="label" @click="fileRef.pickFiles()"
-            >{{ label }}
+        <q-item-label v-if="resolvedLabel" @click="fileRef.pickFiles()"
+            >{{ resolvedLabel }}
         </q-item-label>
         <q-img
             :src="image"
@@ -58,6 +58,7 @@
 </template>
 
 <script setup>
+import { fieldLabel } from "../../../helpers/fieldLabel";
 import { onBeforeMount, onMounted, computed, watch, ref } from "vue";
 import QBtnComponent from "../../base/QBtnComponent.vue";
 import BtnDeleteComponent from "../../btn/BtnDeleteComponent.vue";
@@ -71,6 +72,7 @@ defineOptions({
 });
 
 const props = defineProps({
+    labelKey: String,
     modelValue: String | Object,
     ratio: Number,
     label: String,
@@ -151,4 +153,11 @@ const errorMsg = computed(() => {
             : null
         : null;
 });
+const resolvedLabel = computed(() =>
+    fieldLabel({
+        name: props.name,
+        label: props.label,
+        labelKey: props.labelKey,
+    }),
+);
 </script>
